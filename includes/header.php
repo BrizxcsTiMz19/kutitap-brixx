@@ -31,6 +31,10 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600&display=swap">
 
   <link rel="stylesheet" href="/assets/css/style.css">
+
+  <!-- Adds class "js" to <html> straight away, so CSS knows JavaScript is on.
+       Without JS the menu simply stays open: nobody gets locked out of the nav. -->
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -41,7 +45,12 @@ $currentPage = basename($_SERVER['SCRIPT_NAME']);
       <span class="logo-star" aria-hidden="true">★</span> kutitap
     </a>
 
-    <nav class="main-nav" aria-label="Main">
+    <!-- Mobile menu button: hidden unless JavaScript is on (see main.js and style.css) -->
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav">
+      <span aria-hidden="true">☰</span> Menu
+    </button>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
       <ul>
         <?php foreach ($navItems as $file => $label): ?>
           <li>

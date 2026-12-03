@@ -1,2 +1,163 @@
-// Plain JavaScript for the site. Mobile menu and form checks come in Hour 4.
-console.log('kutitap-brixx loaded');
+// ============================================================
+// main.js: plain JavaScript for kutitap (no libraries)
+//   1. Mobile menu toggle
+//   2. Contact form checks (same rules as contact.php)
+//   3. Back-to-top button
+//
+// Remember: these JavaScript checks are only for convenience.
+// The real protection is the PHP validation in contact.php,
+// because anyone can turn JavaScript off or send data directly.
+// ============================================================
+
+// The script tag is at the end of <body>, so the page HTML is already loaded here.
+
+
+/* ---------- 1. Mobile menu toggle ---------- */
+(function () {
+  const button = document.querySelector('.menu-toggle');
+  const nav = document.getElementById('main-nav');
+  if (!button || !nav) return;
+
+  function setOpen(open) {
+    nav.classList.toggle('is-open', open);
+    // aria-expanded tells screen readers whether the menu is open
+    button.setAttribute('aria-expanded', String(open));
+  }
+
+  button.addEventListener('click', function () {
+    const isOpen = button.getAttribute('aria-expanded') === 'true';
+    setOpen(!isOpen);
+  });
+
+  // Escape key closes the menu and puts focus back on the button
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+      setOpen(false);
+      button.focus();
+    }
+  });
+})();
+
+
+/* ---------- 2. Contact form checks ---------- */
+(function () {
+  const form = document.getElementById('contact-form');
+  if (!form) return;
+
+  // Same limits and messages as contact.php
+  const MAX_NAME = 100;
+  const MAX_MESSAGE = 3000;
+  // Simple email shape check: something@something.something
+  // (PHP's filter_var does the strict check on the server)
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  // Count characters the way PHP's mb_strlen does (emoji count as 1)
+  const length = (text) => Array.from(text).length;
+
+  // Each rule returns an error message, or '' if the value is fine
+  const rules = {
+    name(value) {
+      if (value === '') return 'Please enter your name.';
+      if (length(value) > MAX_NAME) return `Name must be ${MAX_NAME} characters or fewer.`;
+      return '';
+    },
+    email(value) {
+      if (value === '') return 'Please enter your email address.';
+      if (!EMAIL_PATTERN.test(value)) return 'Please enter a valid email address, like name@example.com.';
+      return '';
+    },
+    topic(value) {
+      return value === '' ? 'Please choose what your message is about.' : '';
+    },
+    message(value) {
+      if (value === '') return 'Please write a message.';
+      if (length(value) > MAX_MESSAGE) return `Message must be ${MAX_MESSAGE} characters or fewer.`;
+      return '';
+    },
+  };
+
+  // Show or clear the error under one field.
+  // Uses the same HTML as the PHP errors: <p class="form-error" id="name-error">
+  function showError(field, message) {
+    const errorId = field.id + '-error';
+    let errorEl = document.getElementById(errorId);
+
+    if (message) {
+      if (!errorEl) {
+        errorEl = document.createElement('p');
+        errorEl.className = 'form-error';
+        errorEl.id = errorId;
+        field.insertAdjacentElement('afterend', errorEl);
+      }
+      errorEl.textContent = message;     // textContent, never innerHTML: no HTML injection
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', errorId);
+    } else {
+      if (errorEl) errorEl.remove();
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+    }
+  }
+
+  function checkField(field) {
+    const message = rules[field.name](field.value.trim());
+    showError(field, message);
+    return message === '';
+  }
+
+  // On submit: check every field. If any fail, stop the form and focus the first problem.
+  form.addEventListener('submit', function (event) {
+    let firstInvalid = null;
+
+    Object.keys(rules).forEach(function (name) {
+      const field = form.elements[name];
+      if (field && !checkField(field) && !firstInvalid) {
+        firstInvalid = field;
+      }
+    });
+
+    if (firstInvalid) {
+      event.preventDefault();
+      firstInvalid.focus();
+    }
+  });
+
+  // While typing: once a field has an error, re-check it so the error
+  // disappears as soon as it is fixed (no nagging before the first submit).
+  Object.keys(rules).forEach(function (name) {
+    const field = form.elements[name];
+    if (!field) return;
+    const eventName = field.tagName === 'SELECT' ? 'change' : 'input';
+    field.addEventListener(eventName, function () {
+      if (field.getAttribute('aria-invalid') === 'true') checkField(field);
+    });
+  });
+})();
+
+
+/* ---------- 3. Back-to-top button ---------- */
+(function () {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'back-to-top';
+  button.setAttribute('aria-label', 'Back to top');
+  button.innerHTML = '<span aria-hidden="true">↑</span>';   // fixed text we wrote: safe
+  document.body.appendChild(button);
+
+  // Only show it after scrolling down a bit
+  function update() {
+    button.classList.toggle('is-visible', window.scrollY > 400);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+
+  // Smooth scroll, unless the visitor has asked their device to reduce motion
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  button.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    // Move keyboard focus to the top too, so Tab continues from the start
+    const logo = document.querySelector('.logo');
+    if (logo) logo.focus({ preventScroll: true });
+  });
+})();

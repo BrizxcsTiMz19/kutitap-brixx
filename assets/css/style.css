@@ -344,6 +344,57 @@ textarea { min-height: 8rem; resize: vertical; }
 .copyright { opacity: 0.85; }
 
 
+/* ---------- 9b. Mobile menu and back-to-top (need JavaScript) ---------- */
+/* Without JS (no "js" class on <html>) the button stays hidden and the nav stays visible. */
+.menu-toggle { display: none; }
+
+.js .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-white);
+  background: transparent;
+  border: 2px solid var(--color-white);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.js .menu-toggle[aria-expanded="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+/* On phones (with JS) the menu is closed until the button is pressed */
+.js .main-nav { display: none; width: 100%; }
+.js .main-nav.is-open { display: block; }
+.js .main-nav ul { flex-direction: column; gap: 0; }
+.js .main-nav li { border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.js .main-nav a { display: block; padding: 0.75rem 0; }
+
+.back-to-top {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-text);
+  background: var(--color-accent);
+  border: none;
+  border-radius: 50%;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.back-to-top.is-visible { opacity: 1; visibility: visible; }
+
+
 /* ---------- 10. Tablet (600px and up) ---------- */
 @media (min-width: 600px) {
   .card-grid { grid-template-columns: repeat(2, 1fr); }
@@ -357,6 +408,13 @@ textarea { min-height: 8rem; resize: vertical; }
 
   .header-inner { flex-wrap: nowrap; }
   .hero { padding-block: 5rem; }
+
+  /* Desktop: no menu button, links always visible in one row */
+  .js .menu-toggle { display: none; }
+  .js .main-nav { display: block; width: auto; }
+  .js .main-nav ul { flex-direction: row; gap: 0.25rem 1.5rem; }
+  .js .main-nav li { border-top: none; }
+  .js .main-nav a { padding: 0.5rem 0; }
 
   .card-grid { grid-template-columns: repeat(3, 1fr); }
 

@@ -186,7 +186,7 @@ require __DIR__ . '/includes/header.php';
   <?php endif; ?>
 
   <!-- novalidate: we show our own error messages (PHP now, JavaScript in Hour 4 step 4) -->
-  <form class="form" method="post" action="/contact.php" novalidate>
+  <form class="form" id="contact-form" method="post" action="/contact.php" novalidate>
     <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
 
     <!-- SECURITY 2: honeypot. Hidden from people and screen readers; bots fill it in. -->
