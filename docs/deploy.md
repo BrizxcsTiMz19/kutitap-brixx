@@ -10,17 +10,17 @@ This file is in `docs/`, which is **never uploaded**.
 
 ## A. When the activation email arrives (≈10 min)
 
-- [ ] Log in to the InfinityFree control panel
-- [ ] Write down your **site address**: `________________________________`
+- [x] Log in to the InfinityFree control panel
+- [x] Write down your **site address**: `kutitap-brixx.infinityfreeapp.com`
 - [ ] Write down your **FTP details** (control panel → *FTP Details*):
   - Host: `________________` (often `ftpupload.net`, check your panel)
   - Username: `________________` (looks like `if0_12345678`)
   - Password: in your notebook only
   - Port: `21`
 - [ ] Check **PHP version is 8.x** (control panel → *PHP version* or *Account details*)
-- [ ] **SSL:** control panel → *SSL Certificates* → request a free certificate for your address.
+- [x] **SSL:** (requested, pending) control panel → *SSL Certificates* → request a free certificate for your address.
   It can take a while; carry on while it's pending.
-- [ ] Test the host: open the online **File Manager** → `htdocs` → create `index.php` with
+- [x] Test the host: open the online **File Manager** → `htdocs` → create `index.php` with
   `<?php echo "It works";` → visit your address → you see **It works**
 - [ ] In `htdocs`, **delete** the test `index.php` and any sample files the host put there
   (e.g. `index2.html`). Our files replace them.
@@ -30,10 +30,10 @@ This file is in `docs/`, which is **never uploaded**.
 
 ## B. Connect VS Code to the host (≈10 min)
 
-- [ ] VS Code → Extensions → install **SFTP** (by *Natizyskunk*; works with plain FTP too)
-- [ ] Press `Ctrl+Shift+P` → **SFTP: Config** → it creates `.vscode/sftp.json`
-- [ ] Check `.vscode/` is in `.gitignore` (it is ✅) so the file never reaches GitHub
-- [ ] Replace the file's contents with this, filling in **your** host and username:
+- [x] VS Code → Extensions → install **SFTP** (by *Natizyskunk*; works with plain FTP too)
+- [x] Press `Ctrl+Shift+P` → **SFTP: Config** → it creates `.vscode/sftp.json`
+- [x] Check `.vscode/` is in `.gitignore` (it is ✅) so the file never reaches GitHub
+- [x] Replace the file's contents with this, filling in **your** host and username:
 
 ```json
 {
@@ -89,8 +89,8 @@ This file is in `docs/`, which is **never uploaded**.
 | `router.php` | Only for the local `php -S` server |
 | `README.md` `config.example.php` | Not needed on the server |
 
-- [ ] Right-click the project in the Explorer → **SFTP: Upload Folder** (the `ignore` list skips the "do not upload" items)
-- [ ] Check in the File Manager that `htdocs` has `index.php` at the top level (not inside another folder)
+- [x] Right-click the project in the Explorer → **SFTP: Upload Folder** (the `ignore` list skips the "do not upload" items)
+- [x] Check in the File Manager that `htdocs` has `index.php` at the top level (not inside another folder)
 
 ---
 
@@ -121,7 +121,7 @@ return [
 ];
 ```
 
-- [ ] `config.php` created, with your real address in `site_url`
+- [x] `config.php` created (inside htdocs, messages_dir null), with your real address in `site_url`
 - [ ] Open `http://YOUR-ADDRESS/config.php` in the browser → must show the **404 page**
 
 ---
