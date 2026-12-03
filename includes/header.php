@@ -2,30 +2,56 @@
 require_once __DIR__ . '/init.php';
 
 // Shared header. Each page sets these before including this file:
-//   $pageTitle       - text for the <title> tag
-//   $pageDescription - (optional) text for the meta description
+//   $pageTitle       - text for the <title> tag (must be different on every page)
+//   $pageDescription - (optional) text for the meta description, about 150 characters
+//   $pageNoIndex     - (optional) true = ask search engines not to list this page (e.g. 404)
 $pageTitle       = $pageTitle ?? 'Home';
 $pageDescription = $pageDescription ?? 'Kutitap runs free coding, digital art and computer skills workshops for young people.';
+$pageNoIndex     = $pageNoIndex ?? false;
 
-// The menu: file name => link text. Add a page here and it appears in the nav.
-$navItems = [
-    'index.php'     => 'Home',
-    'about.php'     => 'About',
-    'workshops.php' => 'Workshops',
-    'news.php'      => 'News',
-    'contact.php'   => 'Contact',
-];
+// The menu comes from SITE_PAGES in includes/init.php (also used by sitemap.xml)
+$navItems = SITE_PAGES;
 
-// Which page are we on? Used to highlight the current menu link.
+// Which page are we on? Used to highlight the current menu link and for the canonical address.
 $currentPage = basename($_SERVER['SCRIPT_NAME']);
+$canonicalUrl = isset(SITE_PAGES[$currentPage]) ? pageUrl($currentPage) : null;
+
+$fullTitle = $pageTitle . ' | kutitap';
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= htmlspecialchars($pageTitle) ?> | kutitap</title>
+  <title><?= htmlspecialchars($fullTitle) ?></title>
   <meta name="description" content="<?= htmlspecialchars($pageDescription) ?>">
+  <?php if ($pageNoIndex): ?>
+    <meta name="robots" content="noindex">
+  <?php endif; ?>
+  <?php if ($canonicalUrl): ?>
+    <!-- Canonical: tells Google the one true address (so / and /index.php count as one page) -->
+    <link rel="canonical" href="<?= htmlspecialchars($canonicalUrl) ?>">
+  <?php endif; ?>
+
+  <!-- Open Graph: the preview card when the link is shared on Facebook, Messenger, Viber etc. -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kutitap">
+  <meta property="og:title" content="<?= htmlspecialchars($fullTitle) ?>">
+  <meta property="og:description" content="<?= htmlspecialchars($pageDescription) ?>">
+  <?php if ($canonicalUrl): ?>
+    <meta property="og:url" content="<?= htmlspecialchars($canonicalUrl) ?>">
+  <?php endif; ?>
+  <meta property="og:image" content="<?= htmlspecialchars(siteUrl()) ?>/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="kutitap: free coding and digital art workshops">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicons: SVG for modern browsers, .ico for older ones, PNG for phone home screens -->
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <meta name="theme-color" content="#1E3A8A">
 
   <!-- Fonts: Poppins 600 (headings), Nunito Sans 400/700 (body). See docs/style.md -->
   <link rel="preconnect" href="https://fonts.googleapis.com">

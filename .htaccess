@@ -1,0 +1,38 @@
+# ============================================================
+# .htaccess: rules for the live Apache server (e.g. InfinityFree)
+# The local "php -S" server ignores this file; router.php copies these rules locally.
+# ============================================================
+
+# Our own "page not found" page
+ErrorDocument 404 /404.php
+
+# Don't list folder contents when a folder has no index file
+Options -Indexes
+
+RewriteEngine On
+
+# ---------- HTTPS (turn on in Hour 5 once the SSL certificate works) ----------
+# Remove the # from the 3 lines below AFTER https://your-address opens without a warning.
+# If you turn this on before SSL is ready, the site won't open at all.
+# RewriteCond %{HTTPS} off
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# ---------- Friendly addresses for SEO files ----------
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^robots\.txt$  robots.php  [L]
+
+# ---------- Hide private folders and files (show "not found") ----------
+RewriteRule ^(data|docs|includes|messages)(/|$) - [R=404,L]
+RewriteRule (^|/)\. - [R=404,L]
+RewriteRule ^(config.*\.php|router\.php|README\.md)$ - [R=404,L]
+
+# ---------- Speed: let browsers cache images, CSS and JS ----------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png     "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/x-icon  "access plus 1 month"
+  ExpiresByType text/css      "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+</IfModule>

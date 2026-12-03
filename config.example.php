@@ -7,6 +7,12 @@
 // so nobody can open it in a browser. includes/load-config.php looks there first.
 
 return [
+    // The site's full address, no slash at the end. Used in sitemap.xml, robots.txt,
+    // canonical links and share previews.
+    // '' = work it out automatically (fine locally). On the live site put your real address,
+    // e.g. 'https://kutitap-brixx.example.com'
+    'site_url' => '',
+
     // How contact messages are delivered:
     //   'file' = save to a file (good for local testing and free hosts that block mail())
     //   'mail' = send with PHP mail()
