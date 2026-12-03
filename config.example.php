@@ -1,10 +1,32 @@
 <?php
-// Copy to config.php and fill in real values on the server by hand.
-// config.php is in .gitignore: never commit real passwords.
+// TEMPLATE ONLY: safe to commit because it has no real details.
+//
+// To use: copy this file to config.php and fill in real values.
+// config.php is in .gitignore, so it never goes to GitHub.
+// Best place for config.php: one folder ABOVE the web root (outside htdocs),
+// so nobody can open it in a browser. includes/load-config.php looks there first.
+
 return [
+    // How contact messages are delivered:
+    //   'file' = save to a file (good for local testing and free hosts that block mail())
+    //   'mail' = send with PHP mail()
+    'mail_mode' => 'file',
+
+    // Who receives contact messages
+    'mail_to'   => 'you@example.com',
+
+    // "From" address. Use an address on your own domain, or many hosts reject the mail.
+    'mail_from' => 'no-reply@example.com',
+
+    // Folder for saved messages when mail_mode is 'file'.
+    // null = the messages/ folder in the project (blocked from browsers by its .htaccess).
+    // Better on a live host: a folder outside htdocs, e.g. dirname(__DIR__) . '/messages'
+    'messages_dir' => null,
+
+    // SMTP details: used later if we switch to PHPMailer (Plan B, Hour 5).
+    // Never put real passwords in this example file.
     'smtp_host' => 'smtp.example.com',
     'smtp_user' => 'you@example.com',
     'smtp_pass' => 'CHANGE_ME',
     'smtp_port' => 587,
-    'mail_to'   => 'you@example.com',
 ];

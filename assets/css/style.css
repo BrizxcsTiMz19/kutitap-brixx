@@ -274,6 +274,7 @@ label {
 }
 
 input,
+select,
 textarea {
   width: 100%;
   padding: 0.75rem;
@@ -284,11 +285,24 @@ textarea {
   border-radius: 8px;
 }
 input:focus,
+select:focus,
 textarea:focus {
   border-color: var(--color-primary);
   outline: none;
 }
 textarea { min-height: 8rem; resize: vertical; }
+
+/* Fields with an error get a red border */
+[aria-invalid="true"] { border-color: #B91C1C; }
+
+/* Honeypot: moved off-screen so people never see it (bots still fill it in) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
 
 .form-error {
   color: #B91C1C;              /* dark red: 6.26:1 on cream */
