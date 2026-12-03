@@ -10,7 +10,7 @@ This file is in `docs/`, which is **never uploaded**.
 
 ## A. When the activation email arrives (≈10 min)
 
-- [x] Log in to the InfinityFree control panel
+- [ ] Log in to the InfinityFree control panel
 - [x] Write down your **site address**: `kutitap-brixx.infinityfreeapp.com`
 - [ ] Write down your **FTP details** (control panel → *FTP Details*):
   - Host: `________________` (often `ftpupload.net`, check your panel)
@@ -18,9 +18,9 @@ This file is in `docs/`, which is **never uploaded**.
   - Password: in your notebook only
   - Port: `21`
 - [ ] Check **PHP version is 8.x** (control panel → *PHP version* or *Account details*)
-- [x] **SSL:** (requested, pending) control panel → *SSL Certificates* → request a free certificate for your address.
+- [ ] **SSL:** control panel → *SSL Certificates* → request a free certificate for your address.
   It can take a while; carry on while it's pending.
-- [x] Test the host: open the online **File Manager** → `htdocs` → create `index.php` with
+- [ ] Test the host: open the online **File Manager** → `htdocs` → create `index.php` with
   `<?php echo "It works";` → visit your address → you see **It works**
 - [ ] In `htdocs`, **delete** the test `index.php` and any sample files the host put there
   (e.g. `index2.html`). Our files replace them.
@@ -89,8 +89,8 @@ This file is in `docs/`, which is **never uploaded**.
 | `router.php` | Only for the local `php -S` server |
 | `README.md` `config.example.php` | Not needed on the server |
 
-- [x] Right-click the project in the Explorer → **SFTP: Upload Folder** (the `ignore` list skips the "do not upload" items)
-- [x] Check in the File Manager that `htdocs` has `index.php` at the top level (not inside another folder)
+- [ ] Right-click the project in the Explorer → **SFTP: Upload Folder** (the `ignore` list skips the "do not upload" items)
+- [ ] Check in the File Manager that `htdocs` has `index.php` at the top level (not inside another folder)
 
 ---
 
@@ -121,7 +121,7 @@ return [
 ];
 ```
 
-- [x] `config.php` created (inside htdocs, messages_dir null), with your real address in `site_url`
+- [ ] `config.php` created, with your real address in `site_url`
 - [ ] Open `http://YOUR-ADDRESS/config.php` in the browser → must show the **404 page**
 
 ---
