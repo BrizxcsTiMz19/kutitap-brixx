@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/init.php';
+
 // Shared header. Each page sets these before including this file:
 //   $pageTitle       - text for the <title> tag
 //   $pageDescription - (optional) text for the meta description

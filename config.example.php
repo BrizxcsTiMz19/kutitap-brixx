@@ -19,7 +19,7 @@ return [
     'mail_from' => 'no-reply@example.com',
 
     // Folder for saved messages when mail_mode is 'file'.
-    // null = the messages/ folder in the project (blocked from browsers by its .htaccess).
+    // null = the messages/ folder in the project (locked by .htaccess, and files are saved as .php that show nothing).
     // Better on a live host: a folder outside htdocs, e.g. dirname(__DIR__) . '/messages'
     'messages_dir' => null,
 

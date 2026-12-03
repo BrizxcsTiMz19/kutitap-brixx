@@ -1,3 +1,13 @@
 # Block browsers from opening files in this folder directly.
 # PHP can still read them.
-Require all denied
+
+# Apache 2.4 and newer
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+
+# Older Apache 2.2 (review fix #9)
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

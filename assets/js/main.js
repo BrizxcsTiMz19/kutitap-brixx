@@ -36,6 +36,14 @@
       button.focus();
     }
   });
+
+  // Close the menu when the screen becomes desktop width, so it doesn't
+  // reappear already open when the window is narrowed again (review fix #7).
+  // 900px matches the desktop breakpoint in style.css.
+  const desktop = window.matchMedia('(min-width: 900px)');
+  desktop.addEventListener('change', function (event) {
+    if (event.matches) setOpen(false);
+  });
 })();
 
 
@@ -102,7 +110,17 @@
   function checkField(field) {
     const message = rules[field.name](field.value.trim());
     showError(field, message);
+    updateErrorBanner();
     return message === '';
+  }
+
+  // The server's "Please fix the highlighted fields" banner: hide it once
+  // no field has an error any more (review fix #6).
+  function updateErrorBanner() {
+    const banner = document.getElementById('field-errors-alert');
+    if (banner && !form.querySelector('[aria-invalid="true"]')) {
+      banner.hidden = true;
+    }
   }
 
   // On submit: check every field. If any fail, stop the form and focus the first problem.
