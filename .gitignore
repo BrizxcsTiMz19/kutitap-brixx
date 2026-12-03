@@ -1,0 +1,13 @@
+# Secrets
+config.php
+.env
+
+# Editor / FTP settings (may contain passwords)
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local contact form messages
+messages/
