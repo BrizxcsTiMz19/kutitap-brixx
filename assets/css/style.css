@@ -10,6 +10,10 @@ body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; color: v
 .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1rem; }
 .site-header .container { display: flex; justify-content: space-between; align-items: center; padding-block: 1rem; }
 .logo { font-weight: 700; text-decoration: none; color: var(--color-primary); }
-nav a { margin-left: 1rem; color: var(--color-text); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+nav a { color: var(--color-text); }
+nav a[aria-current="page"] { font-weight: 700; }
+.skip-link { position: absolute; left: -9999px; }
+.skip-link:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; }
 .hero { padding: 3rem 0; }
 .site-footer { margin-top: 3rem; padding: 1rem 0; border-top: 1px solid #e5e7eb; font-size: .9rem; }

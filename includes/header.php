@@ -1,22 +1,59 @@
 <?php
-// Shared header. Set $pageTitle before including this file.
-$pageTitle = $pageTitle ?? 'kutitap';
+// Shared header. Each page sets these before including this file:
+//   $pageTitle       - text for the <title> tag
+//   $pageDescription - (optional) text for the meta description
+$pageTitle       = $pageTitle ?? 'Home';
+$pageDescription = $pageDescription ?? 'Kutitap runs free coding, digital art and computer skills workshops for young people.';
+
+// The menu: file name => link text. Add a page here and it appears in the nav.
+$navItems = [
+    'index.php'     => 'Home',
+    'about.php'     => 'About',
+    'workshops.php' => 'Workshops',
+    'news.php'      => 'News',
+    'contact.php'   => 'Contact',
+];
+
+// Which page are we on? Used to highlight the current menu link.
+$currentPage = basename($_SERVER['SCRIPT_NAME']);
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><?= htmlspecialchars($pageTitle) ?> | kutitap-brixx</title>
+  <title><?= htmlspecialchars($pageTitle) ?> | kutitap</title>
+  <meta name="description" content="<?= htmlspecialchars($pageDescription) ?>">
+
+  <!-- Fonts: Poppins 600 (headings), Nunito Sans 400/700 (body). See docs/style.md -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600&display=swap">
+
   <link rel="stylesheet" href="/assets/css/style.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
 <header class="site-header">
-  <div class="container">
-    <a class="logo" href="/">kutitap</a>
-    <nav aria-label="Main">
-      <a href="/">Home</a>
+  <div class="container header-inner">
+    <a class="logo" href="/">
+      <span class="logo-star" aria-hidden="true">★</span> kutitap
+    </a>
+
+    <nav class="main-nav" aria-label="Main">
+      <ul>
+        <?php foreach ($navItems as $file => $label): ?>
+          <li>
+            <a href="/<?= $file === 'index.php' ? '' : $file ?>"
+               <?= $file === $currentPage ? 'aria-current="page"' : '' ?>>
+              <?= htmlspecialchars($label) ?>
+            </a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
     </nav>
   </div>
 </header>
-<main class="container">
+
+<main id="main" class="container">
