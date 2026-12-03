@@ -1,6 +1,7 @@
 <?php
 $pageTitle = 'Home';
 $pageDescription = 'Free coding, digital art and computer skills workshops for young people.';
+require __DIR__ . '/includes/news.php';
 require __DIR__ . '/includes/header.php';
 ?>
 <!-- PLACEHOLDER text on this page: owner to approve -->
@@ -37,24 +38,21 @@ require __DIR__ . '/includes/header.php';
 
 <section aria-labelledby="latest-news">
   <h2 id="latest-news">Latest news</h2>
-  <!-- Static for now. In Hour 4 this list is loaded from data/news.json -->
-  <ul class="news-list">
-    <li>
-      <p class="meta"><time datetime="2026-12-01">1 December 2026</time></p>
-      <h3>December workshops are open</h3>
-      <p>Sign up for HTML basics and digital art this month.</p>
-    </li>
-    <li>
-      <p class="meta"><time datetime="2026-11-15">15 November 2026</time></p>
-      <h3>Thank you, volunteers!</h3>
-      <p>Twelve volunteers helped 40 students at our November sessions.</p>
-    </li>
-    <li>
-      <p class="meta"><time datetime="2026-10-20">20 October 2026</time></p>
-      <h3>New laptops donated</h3>
-      <p>A local business donated five laptops for our classes.</p>
-    </li>
-  </ul>
+  <!-- The 3 newest items from data/news.json -->
+  <?php $latestNews = getNews(3); ?>
+  <?php if ($latestNews): ?>
+    <ul class="news-list">
+      <?php foreach ($latestNews as $item): ?>
+        <li>
+          <p class="meta"><time datetime="<?= htmlspecialchars($item['date']) ?>"><?= formatNewsDate($item['date']) ?></time></p>
+          <h3><?= htmlspecialchars($item['title']) ?></h3>
+          <p><?= htmlspecialchars($item['summary'] ?? '') ?></p>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+  <?php else: ?>
+    <p>No news yet. Check back soon!</p>
+  <?php endif; ?>
   <a class="btn btn-outline" href="/news.php">See all news →</a>
 </section>
 
