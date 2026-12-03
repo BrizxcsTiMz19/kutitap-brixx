@@ -162,12 +162,25 @@
   button.innerHTML = '<span aria-hidden="true">↑</span>';   // fixed text we wrote: safe
   document.body.appendChild(button);
 
-  // Only show it after scrolling down a bit
+  // Only show it after scrolling down a bit.
+  // requestAnimationFrame waits for the browser's next paint before reading scrollY.
+  // Reading it straight after adding the button forced an extra layout pass
+  // (Lighthouse: "forced reflow"), and it also stops the check running
+  // dozens of times per second while scrolling.
+  let ticking = false;
   function update() {
     button.classList.toggle('is-visible', window.scrollY > 400);
+    ticking = false;
   }
-  window.addEventListener('scroll', update, { passive: true });
-  update();
+  function requestUpdate() {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }
+  // No check on page load: pages open at the top (button hidden), and if the browser
+  // restores an earlier scroll position it fires a 'scroll' event, which runs the check.
+  window.addEventListener('scroll', requestUpdate, { passive: true });
 
   // Smooth scroll, unless the visitor has asked their device to reduce motion
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

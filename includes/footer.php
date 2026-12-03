@@ -22,6 +22,7 @@
   </div>
 </footer>
 
-<script src="/assets/js/main.js"></script>
+<!-- defer: download in the background, run after the page is ready -->
+<script src="<?= asset('assets/js/main.js') ?>" defer></script>
 </body>
 </html>

@@ -27,12 +27,20 @@ RewriteRule ^(data|docs|includes|messages)(/|$) - [R=404,L]
 RewriteRule (^|/)\. - [R=404,L]
 RewriteRule ^(config.*\.php|router\.php|README\.md)$ - [R=404,L]
 
+# ---------- Speed: compress text files (Lighthouse: "enable text compression") ----------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/javascript text/javascript image/svg+xml
+</IfModule>
+
 # ---------- Speed: let browsers cache images, CSS and JS ----------
+# Safe to cache CSS/JS for a long time: asset() in includes/init.php adds ?v=<time changed>,
+# so after you edit a file the address changes and browsers fetch the new one.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/png     "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType image/x-icon  "access plus 1 month"
-  ExpiresByType text/css      "access plus 1 week"
-  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/css      "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
 </IfModule>

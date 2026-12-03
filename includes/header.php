@@ -56,9 +56,18 @@ $fullTitle = $pageTitle . ' | kutitap';
   <!-- Fonts: Poppins 600 (headings), Nunito Sans 400/700 (body). See docs/style.md -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600&display=swap">
+  <!-- media="print" + onload: the font file loads in the background without blocking the page.
+       Text shows straight away in the fallback font, then switches when the font arrives.
+       (Lighthouse fix: "render-blocking resources") -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600&display=swap">
+  </noscript>
 
-  <link rel="stylesheet" href="/assets/css/style.css">
+  <!-- asset() adds ?v=<last changed time>, so browsers fetch the new file after every change
+       even though .htaccess tells them to cache it -->
+  <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
 
   <!-- Adds class "js" to <html> straight away, so CSS knows JavaScript is on.
        Without JS the menu simply stays open: nobody gets locked out of the nav. -->

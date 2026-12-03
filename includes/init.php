@@ -44,6 +44,18 @@ function siteUrl(): string
     return $url = ($https ? 'https' : 'http') . '://' . $host;
 }
 
+/**
+ * Link to a CSS/JS file with a version number, e.g. /assets/css/style.css?v=1764765432
+ * The number is the file's last-changed time, so it changes whenever you edit the file.
+ * Browsers can then cache files for a long time but still get updates straight away.
+ */
+function asset(string $path): string
+{
+    $file = dirname(__DIR__) . '/' . $path;
+    $version = is_file($file) ? filemtime($file) : 0;
+    return '/' . $path . '?v=' . $version;
+}
+
 /** Address of a page: 'index.php' => https://site/ , 'about.php' => https://site/about.php */
 function pageUrl(string $file): string
 {
