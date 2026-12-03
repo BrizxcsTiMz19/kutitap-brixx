@@ -4,6 +4,12 @@
 // Dates and times in Philippine time
 date_default_timezone_set('Asia/Manila');
 
+// On the live site, never show PHP errors to visitors (they can reveal file paths).
+// Errors still go to the server's error log. Locally we keep showing them, to help fix bugs.
+$isLocal = in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1', '::1'], true);
+ini_set('display_errors', $isLocal ? '1' : '0');
+ini_set('log_errors', '1');
+
 // The site's pages: file name => menu text.
 // Used by the menu (header/footer) AND sitemap.xml, so they always match.
 const SITE_PAGES = [
