@@ -88,7 +88,7 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
     <article class="card"><h4>Customer Relationship Management</h4><p>Run the CRM system for customer interactions and data.</p></article>
     <article class="card"><h4>E-Commerce</h4><p>Help expand online presence and sales.</p></article>
   </div>
-  <p><a href="<?= $izar['program'] ?>" target="_blank" rel="noopener">Full track details and job descriptions ↗<?= $newTab ?></a></p>
+  <p><a class="tap-link" href="<?= $izar['program'] ?>" target="_blank" rel="noopener">Full track details and job descriptions ↗<?= $newTab ?></a></p>
 </section>
 
 <section aria-labelledby="who-can-apply">
@@ -102,7 +102,7 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
     <li>You have a computer for video meetings, internet, basic software like MS Office, and a phone that runs WhatsApp, Viber and Telegram.</li>
   </ul>
   <p class="note">Some universities have their own arrangement: check the full eligibility page before applying.</p>
-  <p><a href="<?= $izar['eligibility'] ?>" target="_blank" rel="noopener">Full eligibility criteria ↗<?= $newTab ?></a></p>
+  <p><a class="tap-link" href="<?= $izar['eligibility'] ?>" target="_blank" rel="noopener">Full eligibility criteria ↗<?= $newTab ?></a></p>
 </section>
 
 <div class="cta-band">

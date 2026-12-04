@@ -1844,6 +1844,9 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 }
 
 
+/* A link on its own line: tall enough to tap easily (at least 24px) */
+.tap-link { display: inline-block; padding-block: 0.4rem; }
+
 /* Speed: the browser skips styling and laying out page sections until they are near the screen.
    The first screen (title and welcome) is left alone so it shows straight away. */
 main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry) {   /* loop-band: its corner star and shadow poke outside */
