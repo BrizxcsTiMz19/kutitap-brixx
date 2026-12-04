@@ -496,11 +496,96 @@ textarea { min-height: 8rem; resize: vertical; }
 
 /* ---------- 8. Footer ---------- */
 .site-footer {
+  position: relative;
+  overflow: hidden;
   margin-top: 3rem;
-  padding-block: 2.5rem;
-  background: var(--color-ink);
+  padding-top: 3rem;
   color: var(--color-on-dark);
   font-size: 0.95rem;
+  /* a few fixed stars painted into the background (no extra elements, no animation) */
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 231, 163, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 34% 62%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 58% 14%, rgba(255, 255, 255, 0.7) 0 1px, transparent 2px),
+    radial-gradient(circle at 76% 48%, rgba(255, 231, 163, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 91% 22%, rgba(255, 255, 255, 0.6) 0 1px, transparent 2px),
+    radial-gradient(circle at 5% 70%, rgba(255, 255, 255, 0.5) 0 1px, transparent 2px),
+    var(--color-ink);
+}
+.site-footer::before {               /* a strip in the six programme colours along the top */
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: linear-gradient(90deg, #FFC93C 0 16.6%, #A799FF 0 33.3%, #34D399 0 50%, #F472B6 0 66.6%, #38BDF8 0 83.3%, #FB923C 0);
+}
+.footer-inner { position: relative; z-index: 1; }
+.footer-cities { gap: 0.4rem !important; margin: 0.35rem 0; }
+.footer-cities li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.7rem 0.2rem 0.25rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+.footer-cities b {
+  padding: 0.05rem 0.4rem;
+  font-size: 0.7rem;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-radius: 999px;
+}
+.site-footer .footer-mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-radius: 999px;
+  transition: transform 0.15s ease;
+}
+.site-footer .footer-mail:hover { color: var(--color-ink); transform: translateY(-2px); }
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-block: 0.15rem;
+  text-decoration: none;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.footer-col a:hover { transform: translateX(4px); }
+.footer-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+}
+.footer-word {
+  position: relative;
+  margin: 1rem 0 -0.18em !important;
+  font-family: var(--font-heading);
+  font-size: clamp(4.5rem, 21vw, 15rem);
+  font-weight: 700;
+  line-height: 0.8;
+  text-align: center;
+  letter-spacing: -0.03em;
+  user-select: none;
+  pointer-events: none;
+}
+.footer-word::before {
+  content: attr(data-word);
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 201, 60, 0.35);
 }
 .footer-inner {
   display: grid;
@@ -516,7 +601,7 @@ textarea { min-height: 8rem; resize: vertical; }
 .site-footer a { color: var(--color-on-dark); }
 .site-footer a:hover { color: var(--color-accent); }
 .site-footer p { margin: 0; }
-.copyright { opacity: 0.85; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.copyright { display: grid; gap: 0.25rem; opacity: 0.85; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.85rem; }
 .footer-col ul { flex-direction: column; gap: 0.4rem; }
 .footer-heading {
   margin-bottom: 0.6rem !important;
@@ -2824,7 +2909,7 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .city-grid { grid-template-columns: repeat(2, 1fr); }
   .goal-grid { grid-template-columns: repeat(2, 1fr); }
   .loop-row { grid-template-columns: 1fr auto; }
-  .copyright { grid-column: 1 / -1; }
+  .copyright { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 1rem; }
   .channel-screen { aspect-ratio: 16 / 9; }
 }
 
