@@ -4,17 +4,12 @@ $pageDescription = 'Content and personal branding, creator training, talent mana
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/services-list.php';
 ?>
-<!-- Text from the Kutitap Collective site: owner to approve before launch -->
+<!-- Kutitap Collective information: owner to approve before launch -->
 
 <div class="page-header">
-  <h1>Support at every stage of a creator’s career.</h1>
-  <p>Here’s the lowdown, straight from our funky, techie, but heart-ful core.</p>
-</div>
-
-<section aria-labelledby="what-we-do">
-  <p class="eyebrow">What do we do?</p>
-  <h2 id="what-we-do">Five ways we help you shine.</h2>
-
+  <p class="chip"><span aria-hidden="true">✦</span> Services</p>
+  <h1>Support at every stage of your creator career</h1>
+  <p>From your first stream to your first big brand deal: here’s how Kutitap helps.</p>
   <nav aria-label="Services on this page">
     <ul class="pill-list">
       <?php foreach (SERVICES as $i => $service): ?>
@@ -22,22 +17,25 @@ require __DIR__ . '/includes/services-list.php';
       <?php endforeach; ?>
     </ul>
   </nav>
+</div>
 
+<section aria-labelledby="services-heading">
+  <h2 id="services-heading" class="visually-hidden">Our five services</h2>
   <div class="card-grid">
-    <?php foreach (SERVICES as $i => $service): $n = sprintf('%02d', $i + 1); ?>
-      <article class="card" id="service-<?= $n ?>">
-        <span class="num" aria-hidden="true"><?= $n ?></span>
-        <p class="eyebrow"><?= htmlspecialchars($service['label']) ?></p>
+    <?php foreach (SERVICES as $i => $service): ?>
+      <article class="card" id="service-<?= sprintf('%02d', $i + 1) ?>">
+        <span class="card-icon" aria-hidden="true"><?= $service['icon'] ?></span>
+        <p class="label"><?= htmlspecialchars($service['label']) ?></p>
         <h3><?= htmlspecialchars($service['title']) ?></h3>
         <p><?= htmlspecialchars($service['text']) ?></p>
       </article>
     <?php endforeach; ?>
+    <article class="card highlight">
+      <h3>Not sure where to start?</h3>
+      <p>Send us a message and tell us where you are in your creator journey.</p>
+      <a class="btn btn-secondary" href="/contact.php?topic=creator#contact-form">Talk to us</a>
+    </article>
   </div>
-</section>
-
-<section aria-labelledby="next-creator">
-  <h2 id="next-creator">Want to be our next creator?</h2>
-  <a class="btn btn-primary" href="/contact.php?topic=creator#contact-form">Get updates on applications</a>
 </section>
 
 <?php require __DIR__ . '/includes/whats-next.php'; ?>

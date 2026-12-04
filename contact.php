@@ -357,7 +357,8 @@ require __DIR__ . '/includes/header.php';
 <!-- Text from the Kutitap Collective site: owner to approve before launch -->
 
 <div class="page-header">
-  <h1>For now, stay connected.</h1>
+  <p class="chip"><span aria-hidden="true">✦</span> Contact Us</p>
+  <h1>Let’s talk, bida!</h1>
   <p>We’re here to make sure your digital dreams become reality. Sa Kutitap, ikaw ang bida!</p>
 </div>
 
@@ -366,18 +367,18 @@ require __DIR__ . '/includes/header.php';
   <h2 id="get-in-touch">Say hello to Kutitap.</h2>
   <div class="card-grid">
     <article class="card">
-      <p class="eyebrow">Email</p>
+      <p class="label">Email</p>
       <h3><a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></h3>
       <p>For creators, brands and partners, parents and guardians, and everyone else.</p>
     </article>
     <article class="card">
-      <p class="eyebrow">Internships</p>
+      <p class="label">Internships</p>
       <h3>Izar Connect Institute</h3>
       <p>Internships and training, run with Izar Connect.</p>
       <a href="/izar-connect.php">About the joint internship →</a>
     </article>
     <article class="card">
-      <p class="eyebrow">Registered</p>
+      <p class="label">Registered</p>
       <h3>Philippines &amp; United Kingdom</h3>
       <ul>
         <li>Securities and Exchange Commission (SEC)</li>

@@ -11,7 +11,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 <div class="page-header">
   <h1>Oops! Page not found</h1>
-  <p>This star seems to have twinkled away. The page may have moved, or the address might have a typo.</p>
+  <p>This page seems to have twinkled away. The page may have moved, or the address might have a typo.</p>
 </div>
 
 <section aria-labelledby="try-these">

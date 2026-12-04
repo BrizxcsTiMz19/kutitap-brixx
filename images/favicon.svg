@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Kutitap Collective: gold sparkle ("to twinkle") on berry -->
-  <rect width="64" height="64" rx="14" fill="#762D43"/>
-  <path d="M32 8 L36.2 27.8 L56 32 L36.2 36.2 L32 56 L27.8 36.2 L8 32 L27.8 27.8 Z" fill="#D5B77A"/>
+  <!-- kutitap-brixx: yellow sparkle ("to twinkle") on violet -->
+  <rect width="64" height="64" rx="14" fill="#4C2BD4"/>
+  <path d="M32 8 L36.2 27.8 L56 32 L36.2 36.2 L32 56 L27.8 36.2 L8 32 L27.8 27.8 Z" fill="#FFC93C"/>
 </svg>

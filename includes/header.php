@@ -51,18 +51,18 @@ $fullTitle = $pageTitle . ' | ' . SITE_NAME;
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <meta name="theme-color" content="#762D43">
+  <meta name="theme-color" content="#1B1530">
 
-  <!-- Fonts: Fraunces 600 (headings), Plus Jakarta Sans 400/700 (body): the Kutitap Collective brand fonts -->
+  <!-- Fonts: Space Grotesk 700 (headings), DM Sans 400/700 (body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- media="print" + onload: the font file loads in the background without blocking the page.
        Text shows straight away in the fallback font, then switches when the font arrives.
        (Lighthouse fix: "render-blocking resources") -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;700&display=swap"
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap"
         media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap">
   </noscript>
 
   <!-- asset() adds ?v=<last changed time>, so browsers fetch the new file after every change

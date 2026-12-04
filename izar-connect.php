@@ -18,6 +18,7 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
 <!-- Information summarised from izarconnect.com (December 2026): owner to approve, and re-check before launch -->
 
 <div class="page-header">
+  <p class="chip"><span aria-hidden="true">✦</span> IZAR Connect</p>
   <h1>Internships and training, run with Izar Connect.</h1>
   <p>The Izar Connect Institute is one of Kutitap’s many faces: our home for internships and training.</p>
 </div>
@@ -33,8 +34,8 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
     <p>Kutitap’s internships and training are run together with Izar Connect, through the Izar Connect Institute.</p>
     <a href="<?= $izar['kutitap'] ?>" target="_blank" rel="noopener">Kutitap on Izar Connect ↗<?= $newTab ?></a>
   </div>
-  <div class="definition">
-    <p class="word">3 restaurants, 1 kitchen</p>
+  <div class="highlight">
+    <h3>3 restaurants, 1 kitchen</h3>
     <p>The joint internship works like three restaurants sharing one kitchen: the three organisations share one internship programme, so everyone gets more for less.</p>
   </div>
 </section>
