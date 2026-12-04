@@ -47,14 +47,13 @@ if ($formAvailable && $canStoreFiles) {
     session_start();
 }
 
-// Allowed choices for "What is it about?" (key => label).
+// Allowed choices for "I’m interested as a…" (key => label).
 // The server only accepts these keys, whatever the browser sends.
 $topics = [
-    'html'      => 'Workshop: Intro to HTML & CSS',
-    'art'       => 'Workshop: Digital art basics',
-    'basics'    => 'Workshop: Computer basics & online safety',
-    'volunteer' => 'I want to volunteer',
-    'other'     => 'Something else',
+    'creator' => 'Streamer or content creator',
+    'brand'   => 'Brand or partner',
+    'parent'  => 'Parent or guardian',
+    'other'   => 'Something else',
 ];
 
 // Limits
@@ -96,7 +95,7 @@ $errors = [];        // field name => error message
 $old    = [          // values to put back in the form if there are errors
     'name'    => '',
     'email'   => '',
-    'topic'   => textValue($_GET, 'topic'),   // pre-select from workshops.php links
+    'topic'   => textValue($_GET, 'topic'),   // pre-select from links like contact.php?topic=creator
     'message' => '',
 ];
 $sendFailed = false;
@@ -136,7 +135,7 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!array_key_exists($old['topic'], $topics)) {
-        $errors['topic'] = 'Please choose what your message is about.';
+        $errors['topic'] = 'Please choose what you’re interested in.';
     }
 
     if ($old['message'] === '') {
@@ -351,24 +350,53 @@ function e(string $value): string
 }
 
 
-$pageTitle = 'Contact';
-$pageDescription = 'Sign up for a workshop, volunteer, or get in touch with Kutitap.';
+$pageTitle = 'Contact Us';
+$pageDescription = 'Get in touch with Kutitap Collective at hello@kutitap.org, or sign up for updates on workshops, events and applications.';
 require __DIR__ . '/includes/header.php';
 ?>
-<!-- PLACEHOLDER text on this page: owner to approve -->
+<!-- Text from the Kutitap Collective site: owner to approve before launch -->
 
 <div class="page-header">
-  <h1>Contact us</h1>
-  <p>Want to join a workshop, volunteer, or partner with us? Send us a message and we'll reply within a few days.</p>
+  <h1>For now, stay connected.</h1>
+  <p>We’re here to make sure your digital dreams become reality. Sa Kutitap, ikaw ang bida!</p>
 </div>
 
+<section aria-labelledby="get-in-touch">
+  <p class="eyebrow">Get in touch</p>
+  <h2 id="get-in-touch">Say hello to Kutitap.</h2>
+  <div class="card-grid">
+    <article class="card">
+      <p class="eyebrow">Email</p>
+      <h3><a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></h3>
+      <p>For creators, brands and partners, parents and guardians, and everyone else.</p>
+    </article>
+    <article class="card">
+      <p class="eyebrow">Internships</p>
+      <h3>Izar Connect Institute</h3>
+      <p>Internships and training, run with Izar Connect.</p>
+      <a href="/izar-connect.php">About the joint internship →</a>
+    </article>
+    <article class="card">
+      <p class="eyebrow">Registered</p>
+      <h3>Philippines &amp; United Kingdom</h3>
+      <ul>
+        <li>Securities and Exchange Commission (SEC)</li>
+        <li><a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House · Company no. 15636941<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
 <section aria-labelledby="form-heading">
-  <h2 id="form-heading">Send a message</h2>
+  <p class="eyebrow">What’s next?</p>
+  <h2 id="form-heading">Abangan! Baka ikaw na ang next big thing in the digital world.</h2>
+  <p>Send us a message to hear first about updates, workshops, and events.
+     Want to be our next creator? Pick “Streamer or content creator” below.</p>
 
   <?php if (!$formAvailable): ?>
     <div class="alert alert-info" role="status">
       The contact form is switched off on this demo site.
-      Please email us at <a href="mailto:hello@example.com">hello@example.com</a> instead.
+      Please email us at <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a> instead.
     </div>
   <?php else: ?>
 
@@ -416,7 +444,7 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="form-field">
-      <label for="topic">What is it about?</label>
+      <label for="topic">I’m interested as a…</label>
       <select id="topic" name="topic" required
               <?= isset($errors['topic']) ? 'aria-invalid="true" aria-describedby="topic-error"' : '' ?>>
         <option value="">Choose one…</option>
@@ -441,13 +469,6 @@ require __DIR__ . '/includes/header.php';
     <button type="submit" class="btn btn-primary">Send message</button>
   </form>
   <?php endif; ?>
-</section>
-
-<section aria-labelledby="other-ways">
-  <h2 id="other-ways">Other ways to reach us</h2>
-  <!-- PLACEHOLDER: real email and social links -->
-  <p>Email: <a href="mailto:hello@example.com">hello@example.com</a></p>
-  <p>Facebook: <a href="https://facebook.com/" rel="noopener">facebook.com/kutitap</a></p>
 </section>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

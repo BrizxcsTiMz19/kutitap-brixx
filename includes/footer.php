@@ -1,8 +1,13 @@
+
 </main>
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <p class="footer-brand"><span aria-hidden="true">★</span> kutitap</p>
+    <div>
+      <p class="footer-brand"><span aria-hidden="true">✦</span> <?= SITE_NAME ?></p>
+      <p>Making sure your digital dreams become reality.</p>
+      <p><em>Sa Kutitap, ikaw ang bida!</em></p>
+    </div>
 
     <nav aria-label="Footer">
       <ul>
@@ -12,13 +17,15 @@
       </ul>
     </nav>
 
-    <!-- PLACEHOLDER: replace with the real email and social links -->
     <p>
-      <a href="mailto:hello@example.com">hello@example.com</a> ·
-      <a href="https://facebook.com/" rel="noopener">Facebook</a>
+      <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a> ·
+      <a href="<?= IZAR_INTERNSHIP_URL ?>" target="_blank" rel="noopener">Joint internship ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
     </p>
 
-    <p class="copyright">&copy; <?= date('Y') ?> kutitap. All rights reserved.</p>
+    <p class="copyright">
+      Registered with the SEC (Philippines) and Companies House (UK, no. 15636941).
+      &copy; <?= date('Y') ?> <?= SITE_NAME ?>.
+    </p>
   </div>
 </footer>
 

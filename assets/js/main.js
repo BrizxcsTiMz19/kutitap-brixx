@@ -75,7 +75,7 @@
       return '';
     },
     topic(value) {
-      return value === '' ? 'Please choose what your message is about.' : '';
+      return value === '' ? 'Please choose what you’re interested in.' : '';
     },
     message(value) {
       if (value === '') return 'Please write a message.';

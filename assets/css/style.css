@@ -8,25 +8,25 @@
 
 /* ---------- 1. Variables (change the look here) ---------- */
 :root {
-  /* Colours (all text pairs pass WCAG AA, see docs/style.md) */
-  --color-primary:   #1E3A8A;  /* night blue */
-  --color-accent:    #F5B700;  /* star gold: never as text on cream */
-  --color-secondary: #0F766E;  /* teal */
-  --color-bg:        #FFFBF2;  /* cream */
-  --color-text:      #1F2937;  /* ink */
-  --color-muted:     #4B5563;  /* grey */
-  --color-white:     #FFFFFF;
-  --color-border:    #E7E1D3;
+  /* Kutitap Collective brand colours (all text pairs pass WCAG AA) */
+  --color-primary:   #762D43;  /* berry: header, headings, links (8.5:1 on ivory) */
+  --color-accent:    #D5B77A;  /* gold: buttons with charcoal text (8.9:1), sparkles */
+  --color-secondary: #5A2133;  /* deep berry: feature bands, ivory text on it */
+  --color-bg:        #F5F0E6;  /* ivory */
+  --color-text:      #292725;  /* charcoal */
+  --color-muted:     #5E5850;  /* secondary text (6:1 on ivory) */
+  --color-white:     #FBF8F2;  /* paper: cards; light text on dark */
+  --color-border:    #E2D8C6;
 
   /* Fonts */
-  --font-heading: 'Poppins', system-ui, sans-serif;
-  --font-body:    'Nunito Sans', system-ui, sans-serif;
+  --font-heading: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body:    "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Layout */
   --max-width: 1100px;
-  --radius: 12px;
+  --radius: 16px;
   --space: 1rem;
-  --shadow: 0 2px 8px rgba(30, 58, 138, 0.08);
+  --shadow: 0 1px 2px rgba(41, 39, 37, 0.04), 0 12px 32px -12px rgba(41, 39, 37, 0.16);
 }
 
 
@@ -60,6 +60,13 @@ h1, h2, h3 {
   margin: 0 0 0.5em;
 }
 
+h4 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-primary);
+  margin: 0 0 0.4em;
+}
+
 h1 { font-size: 2rem; }
 h2 { font-size: 1.5rem; }
 h3 { font-size: 1.2rem; }
@@ -71,9 +78,13 @@ a:hover { color: var(--color-secondary); }
 
 /* Clear focus outline for keyboard users */
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-primary);
   outline-offset: 2px;
 }
+/* On the dark header, footer and bands, a gold outline shows up better */
+.site-header :focus-visible,
+.site-footer :focus-visible,
+.cta-band :focus-visible { outline-color: var(--color-accent); }
 
 .container {
   max-width: var(--max-width);
@@ -212,6 +223,8 @@ section { padding-block: 2.5rem; }
   margin-block: 2rem;
 }
 .cta-band h2 { color: var(--color-white); }
+.cta-band .btn-group { justify-content: center; align-items: center; }
+.cta-band .eyebrow { color: var(--color-accent); }
 
 
 /* ---------- 6. Cards (workshops, "what we do") ---------- */
@@ -249,18 +262,100 @@ section { padding-block: 2.5rem; }
 }
 
 
-/* ---------- 7. News list ---------- */
-.news-list {
+/* ---------- 7. Kutitap page pieces ---------- */
+/* Small label above a heading, e.g. "WHO ARE WE?" */
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+/* "Sa Kutitap, ikaw ang bida!" */
+.tagline {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-style: italic;
+  color: var(--color-primary);
+}
+
+/* Three facts in a row: over a year, PH and UK registration */
+.trust-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space);
+}
+.trust-list li {
+  padding: 1rem 1.25rem;
+  background: var(--color-white);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.trust-list strong { display: block; color: var(--color-primary); }
+
+/* Dictionary-style box: "Kutitap · to twinkle" */
+.definition {
+  padding: 1.5rem;
+  background: var(--color-secondary);
+  color: var(--color-white);
+  border-radius: var(--radius);
+}
+.definition .word {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  color: var(--color-accent);
+}
+.definition .say { margin-bottom: 0.75rem; color: #DCD2C6; }
+
+/* Big number on service and initiative cards */
+.num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  color: var(--color-primary);
+}
+.card .eyebrow { color: var(--color-muted); }
+
+/* Lists of names shown as pills (the six initiatives) */
+.pill-list {
   list-style: none;
   margin: 0 0 1.5rem;
   padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
-.news-list li {
-  padding-block: 1rem;
-  border-bottom: 1px solid var(--color-border);
+.pill-list li {
+  padding: 0.4rem 0.9rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
 }
-.news-list h3 { margin-bottom: 0.25rem; }
 
+/* Lists with a gold tick */
+.check-list { padding-left: 0; list-style: none; }
+.check-list li { position: relative; padding-left: 1.75rem; margin-bottom: 0.5rem; }
+.check-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--color-primary);
+}
+
+/* Two columns on desktop (text + box) */
+.split { display: grid; gap: 1.5rem; align-items: start; }
+
+/* Small print, e.g. "details may change" */
+.note { color: var(--color-muted); font-size: 0.95rem; }
+
+/* Links on dark bands */
+.cta-band a:not(.btn) { color: var(--color-white); }
 
 /* ---------- 8. Forms ---------- */
 .form { max-width: 36rem; }
@@ -326,7 +421,7 @@ textarea { min-height: 8rem; resize: vertical; }
 .site-footer {
   margin-top: 3rem;
   padding-block: 2rem;
-  background: var(--color-primary);
+  background: var(--color-text);
   color: var(--color-white);
   font-size: 0.95rem;
 }
@@ -344,6 +439,17 @@ textarea { min-height: 8rem; resize: vertical; }
 .site-footer a:hover { color: var(--color-accent); }
 .site-footer p { margin: 0; }
 .copyright { opacity: 0.85; }
+.footer-inner > div { display: grid; gap: 0.35rem; }
+
+/* Text for screen readers only, e.g. "(opens in a new tab)" */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 
 
 /* ---------- 9b. Mobile menu and back-to-top (need JavaScript) ---------- */
@@ -400,6 +506,7 @@ textarea { min-height: 8rem; resize: vertical; }
 /* ---------- 10. Tablet (600px and up) ---------- */
 @media (min-width: 600px) {
   .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .trust-list { grid-template-columns: repeat(3, 1fr); }
 }
 
 
@@ -419,11 +526,14 @@ textarea { min-height: 8rem; resize: vertical; }
   .js .main-nav a { padding: 0.5rem 0; }
 
   .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .split { grid-template-columns: 3fr 2fr; gap: 3rem; }
 
   .footer-inner {
-    grid-template-columns: 1fr auto;
-    align-items: center;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.5rem 3rem;
   }
+  .copyright { grid-column: 1 / -1; }
 }
 
 

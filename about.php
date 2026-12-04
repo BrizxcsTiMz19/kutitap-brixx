@@ -1,49 +1,65 @@
 <?php
-$pageTitle = 'About';
-$pageDescription = 'Who we are and why Kutitap runs free workshops for young people.';
+$pageTitle = 'About Us';
+$pageDescription = 'Who we are: Kutitap Collective is your guide and partner in the digital world, helping live streamers and content creators shine.';
 require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/services-list.php';
+require __DIR__ . '/includes/initiatives-list.php';
 ?>
-<!-- PLACEHOLDER text on this page: owner to approve -->
+<!-- Text from the Kutitap Collective site: owner to approve before launch -->
 
 <div class="page-header">
-  <h1>About Kutitap</h1>
-  <p><em>Kutitap</em> means "twinkle". We believe every young person has a spark. We help it shine.</p>
+  <h1>Your guide and partner in the digital world.</h1>
+  <p>Kutitap Collective is a registered organisation helping people grow in the digital space, with a special focus on live streamers and content creators.</p>
 </div>
 
-<section aria-labelledby="our-story">
-  <h2 id="our-story">Our story</h2>
-  <p>Kutitap started with a few friends teaching neighbours how to build simple websites on borrowed laptops. Word spread, more volunteers joined, and today we run regular free workshops in coding, digital art and computer basics.</p>
-  <p>Our classes are small, friendly and free, so cost is never the reason someone can't learn.</p>
-</section>
-
-<section aria-labelledby="our-mission">
-  <h2 id="our-mission">Our mission</h2>
-  <div class="card-grid">
-    <article class="card">
-      <h3>Free for everyone</h3>
-      <p>No fees, no special equipment. We provide the computers.</p>
-    </article>
-    <article class="card">
-      <h3>Beginner friendly</h3>
-      <p>Start from zero. Our volunteers teach step by step.</p>
-    </article>
-    <article class="card">
-      <h3>Learn by making</h3>
-      <p>Every student leaves each session with something they built.</p>
-    </article>
+<section class="split" aria-labelledby="who-are-we">
+  <div>
+    <p class="eyebrow">Who are we?</p>
+    <h2 id="who-are-we">Kutitap Collective is legit.</h2>
+    <p>We’re registered in the Philippines, certified to spread good vibes and digital know-how, and we’ve been helping peeps level up their digital game for over a year.</p>
+    <p>Whatever the name, our mission is simple: to be your guide and partner in this wild, wonderful digital journey and leadership training.</p>
+    <p class="tagline">Basta, one goal lang talaga: tulungan ka.</p>
+  </div>
+  <div class="definition">
+    <p class="word">Kutitap</p>
+    <p class="say">ku·ti·tap · Filipino · “to twinkle”</p>
+    <p>We look for the spark in every creator, then help it shine with skills, support and opportunities.</p>
   </div>
 </section>
 
-<section aria-labelledby="our-team">
-  <h2 id="our-team">Our team</h2>
-  <p>Kutitap is run entirely by volunteers: students, teachers, developers and designers who give their time to help others learn.</p>
-  <!-- PLACEHOLDER: add team photos and names (with permission) -->
+<section aria-labelledby="at-a-glance">
+  <p class="eyebrow">At a glance</p>
+  <h2 id="at-a-glance">Five ways we help, many faces, one heart.</h2>
+  <div class="card-grid">
+    <div class="card">
+      <h3>What we do</h3>
+      <ol>
+        <?php foreach (SERVICES as $i => $service): ?>
+          <li><a href="/services.php#service-<?= sprintf('%02d', $i + 1) ?>"><?= htmlspecialchars($service['label']) ?></a></li>
+        <?php endforeach; ?>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Our many faces (but one heart)</h3>
+      <ol>
+        <?php foreach (INITIATIVES as $i => $initiative): ?>
+          <li><a href="/initiatives.php#initiative-<?= $i + 1 ?>"><?= htmlspecialchars($initiative['name']) ?></a></li>
+        <?php endforeach; ?>
+      </ol>
+    </div>
+  </div>
 </section>
 
-<div class="cta-band">
-  <h2>Join the team</h2>
-  <p>Have a skill to share? We'd love to hear from you.</p>
-  <a class="btn btn-primary" href="/contact.php">Become a volunteer</a>
-</div>
+<section aria-labelledby="registered">
+  <p class="eyebrow">Registered &amp; certified</p>
+  <h2 id="registered">Officially registered in two countries.</h2>
+  <ul class="trust-list">
+    <li><strong>Over a year</strong> of helping creators level up their digital game.</li>
+    <li><strong>Registered in the Philippines</strong> Securities and Exchange Commission (SEC)</li>
+    <li><strong>Registered in the United Kingdom</strong>
+      <a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House · Company no. 15636941 ↗<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+  </ul>
+</section>
 
+<?php require __DIR__ . '/includes/whats-next.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

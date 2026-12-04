@@ -16,9 +16,10 @@ $routes = [
     '/'              => 'index.php',
     '/index.php'     => 'index.php',
     '/about.php'     => 'about.php',
-    '/workshops.php' => 'workshops.php',
-    '/news.php'      => 'news.php',
-    '/contact.php'   => 'contact.php',
+    '/services.php'     => 'services.php',
+    '/initiatives.php'  => 'initiatives.php',
+    '/izar-connect.php' => 'izar-connect.php',
+    '/contact.php'      => 'contact.php',
     '/sitemap.xml'   => 'sitemap.php',
     '/robots.txt'    => 'robots.php',
 ];

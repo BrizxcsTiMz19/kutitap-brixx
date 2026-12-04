@@ -30,12 +30,19 @@ ini_set('log_errors', '1');
 // The site's pages: file name => menu text.
 // Used by the menu (header/footer) AND sitemap.xml, so they always match.
 const SITE_PAGES = [
-    'index.php'     => 'Home',
-    'about.php'     => 'About',
-    'workshops.php' => 'Workshops',
-    'news.php'      => 'News',
-    'contact.php'   => 'Contact',
+    'index.php'        => 'Home',
+    'about.php'        => 'About Us',
+    'services.php'     => 'Services',
+    'initiatives.php'  => 'Initiatives',
+    'izar-connect.php' => 'IZAR Connect',
+    'contact.php'      => 'Contact Us',
 ];
+
+// Contact details used in the header, footer and pages
+const SITE_NAME  = 'Kutitap Collective';
+const SITE_EMAIL = 'hello@kutitap.org';
+const IZAR_INTERNSHIP_URL = 'https://izarconnect.com/jointinternship/';
+const COMPANIES_HOUSE_URL = 'https://find-and-update.company-information.service.gov.uk/company/15636941';
 
 /**
  * The site's full address without a trailing slash, e.g. https://kutitap-brixx.example.com

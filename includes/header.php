@@ -6,7 +6,7 @@ require_once __DIR__ . '/init.php';
 //   $pageDescription - (optional) text for the meta description, about 150 characters
 //   $pageNoIndex     - (optional) true = ask search engines not to list this page (e.g. 404)
 $pageTitle       = $pageTitle ?? 'Home';
-$pageDescription = $pageDescription ?? 'Kutitap runs free coding, digital art and computer skills workshops for young people.';
+$pageDescription = $pageDescription ?? 'Kutitap Collective trains, manages and supports Filipino live streamers and content creators. Sa Kutitap, ikaw ang bida!';
 $pageNoIndex     = $pageNoIndex ?? false;
 
 // The menu comes from SITE_PAGES in includes/init.php (also used by sitemap.xml)
@@ -16,7 +16,7 @@ $navItems = SITE_PAGES;
 $currentPage = basename($_SERVER['SCRIPT_NAME']);
 $canonicalUrl = isset(SITE_PAGES[$currentPage]) ? pageUrl($currentPage) : null;
 
-$fullTitle = $pageTitle . ' | kutitap';
+$fullTitle = $pageTitle . ' | ' . SITE_NAME;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -35,7 +35,7 @@ $fullTitle = $pageTitle . ' | kutitap';
 
   <!-- Open Graph: the preview card when the link is shared on Facebook, Messenger, Viber etc. -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="kutitap">
+  <meta property="og:site_name" content="<?= SITE_NAME ?>">
   <meta property="og:title" content="<?= htmlspecialchars($fullTitle) ?>">
   <meta property="og:description" content="<?= htmlspecialchars($pageDescription) ?>">
   <?php if ($canonicalUrl): ?>
@@ -44,25 +44,25 @@ $fullTitle = $pageTitle . ' | kutitap';
   <meta property="og:image" content="<?= htmlspecialchars(siteUrl()) ?>/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="kutitap: free coding and digital art workshops">
+  <meta property="og:image:alt" content="Kutitap Collective: Sa Kutitap, ikaw ang bida!">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons: SVG for modern browsers, .ico for older ones, PNG for phone home screens -->
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
-  <meta name="theme-color" content="#1E3A8A">
+  <meta name="theme-color" content="#762D43">
 
-  <!-- Fonts: Poppins 600 (headings), Nunito Sans 400/700 (body). See docs/style.md -->
+  <!-- Fonts: Fraunces 600 (headings), Plus Jakarta Sans 400/700 (body): the Kutitap Collective brand fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- media="print" + onload: the font file loads in the background without blocking the page.
        Text shows straight away in the fallback font, then switches when the font arrives.
        (Lighthouse fix: "render-blocking resources") -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600&display=swap"
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;700&display=swap"
         media="print" onload="this.media='all'">
   <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;700&family=Poppins:wght@600&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;700&display=swap">
   </noscript>
 
   <!-- asset() adds ?v=<last changed time>, so browsers fetch the new file after every change
@@ -79,7 +79,7 @@ $fullTitle = $pageTitle . ' | kutitap';
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/">
-      <span class="logo-star" aria-hidden="true">★</span> kutitap
+      <span class="logo-star" aria-hidden="true">✦</span> Kutitap Collective
     </a>
 
     <!-- Mobile menu button: hidden unless JavaScript is on (see main.js and style.css) -->
