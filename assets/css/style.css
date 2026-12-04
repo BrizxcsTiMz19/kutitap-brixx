@@ -2643,9 +2643,157 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 .chat-faq .faq-item .chat-answer p { padding: 0; color: var(--color-ink); }
 .chat-answer a { color: var(--color-ink); font-weight: 700; }
 
+/* ---- Privacy: night-sky hero with a "Privacy Facts" label ---- */
+.privacy-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin-inline: calc(50% - 50vw);
+  padding: 3rem calc(50vw - 50%) 3.5rem;
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+}
+.privacy-intro, .facts-label { position: relative; }
+.privacy-hero h1 { margin: 0 0 1rem; font-size: clamp(2.4rem, 8vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; color: var(--color-on-dark); }
+.facts-label {
+  justify-self: center;
+  width: min(90%, 22rem);
+  padding: 0.9rem 1rem 0.6rem;
+  color: var(--color-ink);
+  background: var(--color-surface);
+  border: 3px solid var(--color-ink);
+  outline: 3px solid var(--color-surface);
+  box-shadow: 8px 8px 0 var(--color-accent);
+  transform: rotate(2deg);
+}
+.facts-title { margin: 0; font-family: var(--font-heading); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: -0.01em; }
+.facts-serving { margin: 0.2rem 0 0; padding-bottom: 0.4rem; font-size: 0.85rem; border-bottom: 10px solid var(--color-ink); }
+.facts-label dl { margin: 0; }
+.facts-label dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.35rem 0; border-bottom: 1px solid var(--color-ink); }
+.facts-label dl div:last-child { border-bottom: 0; }
+.facts-label dt { font-weight: 700; }
+.facts-label dt small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--color-muted); }
+.facts-label dd { margin: 0; font-family: var(--font-heading); font-size: 1.4rem; font-weight: 700; }
+
+/* ---- Privacy: what we collect vs. what we never ask for ---- */
+.collect-split { display: grid; gap: 1rem; margin-top: 1.25rem; padding: 0 6px 6px 0; }
+.collect-box {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0 #34D399;
+}
+.collect-box.is-never { background: #FFF1F2; box-shadow: 5px 5px 0 #F472B6; }
+.collect-tag { margin: 0 0 0.75rem; font-weight: 700; color: #047857; }
+.is-never .collect-tag { color: #BE123C; }
+.field-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.field-chips li {
+  padding: 0.4rem 0.85rem;
+  font-weight: 700;
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+}
+.field-chips small { font-weight: 400; color: var(--color-muted); }
+.is-never .field-chips li { background: var(--color-surface); border-color: #FDA4AF; text-decoration: line-through; text-decoration-color: #BE123C; text-decoration-thickness: 2px; }
+
+/* ---- Privacy: the trip your message takes ---- */
+.trip { list-style: none; margin: 1.25rem 0 1.5rem; padding: 0; display: grid; gap: 0.75rem; counter-reset: none; }
+.trip li {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.9rem;
+  align-items: center;
+  padding: 0.9rem 1.1rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+}
+.trip-icon {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  background: var(--color-soft);
+  border-radius: 50%;
+}
+.trip b { font-family: var(--font-heading); font-size: 1.1rem; }
+.trip span:not(.trip-icon) { font-size: 0.9rem; color: var(--color-muted); }
+.trip li:not(:last-child)::after {   /* a dashed line down to the next stop */
+  content: "";
+  position: absolute;
+  left: 2.6rem;
+  top: 100%;
+  height: 0.75rem;
+  border-left: 3px dashed var(--color-primary);
+}
+
+/* ---- Privacy: the one cookie ---- */
+.cookie-card {
+  display: grid;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem;
+  background: #FFF6D6;
+  border: 2px solid var(--color-ink);
+  border-radius: 1.25rem;
+}
+.cookie-card h2 { margin-top: 0.25rem; }
+.cookie {
+  justify-self: start;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  font-size: 3.2rem;
+  background: var(--color-accent);
+  border: 2px solid var(--color-ink);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+.no-badges { list-style: none; margin: 0.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.no-badges li {
+  padding: 0.3rem 0.8rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+  border-radius: 999px;
+}
+.no-badges li::before { content: "🚫 "; }
+
+/* ---- Privacy: "start the email for me" request cards ---- */
+.request-grid { list-style: none; margin: 1.25rem 0; padding: 0 6px 6px 0; display: grid; gap: 1rem; }
+.request {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  height: 100%;
+  padding: 1.25rem;
+  color: var(--color-ink);
+  text-decoration: none;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0 var(--color-primary);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.request:hover, .request:focus-visible { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--color-primary); }
+.request-icon { font-size: 1.8rem; }
+.request b { font-family: var(--font-heading); font-size: 1.2rem; }
+.request-go { margin-top: auto; padding-top: 0.5rem; font-weight: 700; color: var(--color-primary); }
+.request-grid li:last-child .request { box-shadow: 4px 4px 0 #F472B6; }
+.request-grid li:last-child .request:hover, .request-grid li:last-child .request:focus-visible { box-shadow: 6px 6px 0 #F472B6; }
+
 /* Speed: the browser skips styling and laying out page sections until they are near the screen.
    The first screen (title and welcome) is left alone so it shows straight away. */
-main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry):not(.about-hero):not(.guide-hero):not(.events-hero):not(.izar-hero):not(.no-cv) {   /* no-cv: shadows or tilted cards poke outside */   /* loop-band: its corner star and shadow poke outside */
+main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry):not(.about-hero):not(.guide-hero):not(.events-hero):not(.izar-hero):not(.privacy-hero):not(.no-cv) {   /* no-cv: shadows or tilted cards poke outside */   /* loop-band: its corner star and shadow poke outside */
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;   /* a guess at the height, so the scroll bar stays steady */
 }
@@ -2655,6 +2803,11 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .hub-grid, .channel-grid, .country-grid, .steps, .ticket-row, .form-row { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
+  .collect-split { grid-template-columns: 1.5fr 1fr; }
+  .trip { grid-template-columns: repeat(3, 1fr); }
+  .trip li:not(:last-child)::after { left: 100%; top: 50%; width: 0.75rem; height: 0; border-left: 0; border-top: 3px dashed var(--color-primary); }
+  .cookie-card { grid-template-columns: auto 1fr; gap: 1.75rem; padding: 2rem; }
+  .request-grid { grid-template-columns: repeat(3, 1fr); }
   .mailroom { grid-template-columns: 1.3fr 1fr; }
   .mailroom .stamps-card { grid-column: 1 / -1; }
   .mini-clocks { grid-template-columns: 1fr 1fr; }
@@ -2704,6 +2857,7 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .events-hero { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
   .mailroom { grid-template-columns: 1.4fr 1fr 1fr; }
   .mailroom .stamps-card { grid-column: auto; }
+  .privacy-hero { grid-template-columns: 1.2fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
   .izar-hero { grid-template-columns: 1.1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
   .track-grid { grid-template-columns: repeat(3, 1fr); }
   .arena-banner { grid-template-columns: 2fr 3fr; padding: 1.75rem 2rem; }
