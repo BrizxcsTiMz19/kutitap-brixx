@@ -1,49 +1,60 @@
-# Style guide: kutitap-brixx
+# Style guide: Kutitap Collective website
 
-> Based on the **example** brief in `docs/brief.md`. Change it if the real brief differs.
+> Matches the site as built (December 2026). Based on [brief.md](brief.md).
+> All colours and fonts live as variables at the top of `assets/css/style.css`:
+> change them there, not page by page.
 
-Idea: *kutitap* means "twinkle", so the look is a **night sky with a gold star**: deep
-blue, warm gold and a soft cream background. Friendly, not corporate.
+**Idea:** *kutitap* means "twinkle", so the site is a **night sky with a gold star**, mixed
+with the fun of a **live stream**: channels, "on air" badges, chat bubbles, tickets and posters.
+Bold and playful, never corporate.
 
 ---
 
-## 1. Colour palette
+## 1. Colours
 
-| Name | Hex | Use |
-|------|-----|-----|
-| Night blue (primary) | `#1E3A8A` | Header, footer, headings, links, main buttons |
-| Star gold (accent) | `#F5B700` | Button background, highlights, star icon. **Never as text on cream** |
-| Teal (secondary) | `#0F766E` | Second buttons, tags such as "Upcoming", hover states |
-| Cream (background) | `#FFFBF2` | Page background |
-| Ink (text) | `#1F2937` | Body text |
-| Grey (muted text) | `#4B5563` | Dates, captions, small notes |
+### Main palette
+| Name | Variable | Hex | Use |
+|------|----------|-----|-----|
+| Ink | `--color-ink` | `#1B1530` | Header, footer, night-sky bands, body text, card borders |
+| Electric violet | `--color-primary` | `#4C2BD4` | Headings accents, links, eyebrows, sticker shadows |
+| Deep violet | `--color-deep` | `#2A1580` | Gradients and hover |
+| Sunny yellow | `--color-accent` | `#FFC93C` | Main buttons (with ink text), the star, highlights on dark |
+| Light violet | `--color-soft` | `#ECE8FF` | Chips, icon circles |
+| Page background | `--color-bg` | `#F7F5FF` | Page background |
+| Surface | `--color-surface` | `#FFFFFF` | Cards |
+| Muted | `--color-muted` | `#5B5670` | Notes, captions, small print |
+| Border | `--color-border` | `#DDD8F0` | Quiet borders |
 
-### Contrast check (WCAG AA needs 4.5:1 for normal text)
+### Programme colours
+Each programme has its own colour, passed to components as `--ch` (or `--tile`).
+They are **backgrounds, borders and shadows only, always with ink text**, never text on light.
 
+| Programme | Hex |
+|-----------|-----|
+| Alliance de GTK | `#A799FF` lilac |
+| Izar Connect Institute | `#38BDF8` sky |
+| Weekend Palooza | `#FFC93C` yellow |
+| Homing Heroes Mission | `#34D399` green |
+| Elite Media Mentors Guild | `#FB923C` orange |
+| Mother Tony's Store | `#F472B6` pink |
+
+### Contrast check (WCAG AA: 4.5:1 for normal text)
 | Text on background | Ratio | Result |
 |--------------------|-------|--------|
-| Ink `#1F2937` on Cream | 14.21 | ✅ AAA |
-| Night blue on Cream | 10.03 | ✅ AAA |
-| Grey `#4B5563` on Cream | 7.32 | ✅ AAA |
-| Teal on Cream | 5.30 | ✅ AA |
-| White on Night blue | 10.36 | ✅ AAA |
-| Star gold on Night blue | 5.75 | ✅ AA |
-| Ink on Star gold (buttons) | 8.15 | ✅ AAA |
-| White on Teal | 5.47 | ✅ AA |
+| Ink on page background | 16.26 | ✅ AAA |
+| Violet on page background | 7.47 | ✅ AAA |
+| Muted on page background | 6.47 | ✅ AA |
+| Ink on yellow (buttons) | 11.43 | ✅ AAA |
+| White on ink | 17.55 | ✅ AAA |
+| Yellow on ink | 11.43 | ✅ AAA |
+| White on violet | 8.07 | ✅ AAA |
+| Yellow on violet | 5.25 | ✅ AA |
+| Ink on programme colours | 6.63 (pink) to 9.13 (green) | ✅ AA or better |
+| Ink on cream `#FFF6D6` | 16.22 | ✅ AAA |
 
 Ratios calculated with the WCAG 2 relative-luminance formula.
-
-### CSS variables (for Hour 3)
-```css
-:root {
-  --color-primary: #1E3A8A;
-  --color-accent:  #F5B700;
-  --color-secondary: #0F766E;
-  --color-bg:      #FFFBF2;
-  --color-text:    #1F2937;
-  --color-muted:   #4B5563;
-}
-```
+**Rule:** faint decorative text that would fail (big outlined numbers, the footer wordmark)
+is drawn with CSS `::before { content: attr(data-…) }` and hidden from screen readers.
 
 ---
 
@@ -51,96 +62,117 @@ Ratios calculated with the WCAG 2 relative-luminance formula.
 
 | Role | Font | Weights | Why |
 |------|------|---------|-----|
-| Headings | **Poppins** | 600 | Round and friendly, easy to read on small screens |
-| Body | **Nunito Sans** | 400, 700 | Soft and very readable at small sizes |
+| Headings | **Space Grotesk** | 700 | Bold and a little techy, fits the stream theme |
+| Body | **DM Sans** | variable (100–1000) | Clean and easy to read on small screens |
 
-- Self-hosted in `assets/fonts` (Latin subset, woff2) and preloaded in `header.php`. Loading them from Google Fonts made the text re-layout after the page appeared, which cost about 0.2–0.5 s of blocking time on the About page.
-- Fallback: `system-ui, sans-serif`, so text still shows if fonts fail to load.
-- Sizes: body 1rem (16px), line-height 1.6; h1 2rem on phone → 2.75rem on desktop; h2 1.5rem → 2rem.
+- Self-hosted in `assets/fonts` (Latin subset, woff2) and preloaded in `header.php`. No font
+  service sees visitors (this is also promised on the privacy page).
+- Both are free (SIL Open Font Licence). Fallback: `system-ui, sans-serif`.
+- Body 1.0625rem (17px), line-height 1.65. Hero headings use
+  `clamp(2.4rem, 8vw, 4.2rem)`; h2 1.65rem.
 
 ---
 
-## 3. Sitemap
+## 3. Shapes and effects
+
+- **Sticker shadows:** a solid offset shadow with no blur, e.g.
+  `box-shadow: 4px 4px 0 var(--ch)`, on cards with a 2px ink border. On hover the card moves
+  up-left and the shadow grows to 6px.
+- **Corners:** cards 1rem, big panels 1.25rem, chips and pills fully round (`999px`).
+- **Slight tilts** (1–3°) on posters, labels and stamps for a hand-made feel.
+- **Motion:** only `transform` and `opacity` are animated. Everything stops for visitors who
+  turn on "reduce motion".
+- **Emoji** stand in for icons and photos for now (always `aria-hidden="true"`).
+
+---
+
+## 4. Page patterns
+
+### Night-sky hero (every inner page)
+A full-width dark band with twinkling `.stars`, a yellow chip, a two-line heading
+(second line in yellow, `.join-glow`) and a picture on the right that matches the page:
+
+| Page | Hero class | Picture |
+|------|-----------|---------|
+| About | `.about-hero` | Big outlined star and quick facts |
+| Programmes | `.guide-hero` | A TV remote with a button per channel |
+| Events | `.events-hero` | Two tilted event posters |
+| IZAR Connect | `.izar-hero` | Izar as a sun with the family in orbit |
+| Contact | `.join-hero` | Stack of "LIVE" stream cards, then the form card |
+| Privacy | `.privacy-hero` | A "Privacy Facts" label like on a snack |
+
+Full-width bands use `margin-inline: calc(50% - 50vw); padding-inline: calc(50vw - 50%)`
+(never a huge box-shadow, which slowed the page down).
+
+### Reusable pieces
+| Piece | Class | Where |
+|-------|-------|-------|
+| Sticky channel bar that lights up as you scroll | `.channel-bar` | Programmes, Events |
+| Programme screen drawn as a little TV | `.tv` | Programmes |
+| Fact chips (label + value) | `.fact-chips` | Programmes, Events |
+| Tickets and scoreboards | `.ticket-row`, `.scoreboard` | Home, Events |
+| Live city clocks (day/night) | `.city[data-zone]` | About, Contact |
+| Topic chips on the form | `.topic-chips` | Contact |
+| FAQ as a stream chat | `.chat-window` | Contact |
+| Email sign-up band | `.loop-band` | Home, Programmes, Events |
+| Call-to-action band | `.cta-band` | Bottom of most pages |
+
+### Footer
+Ink background with painted (still) stars, a strip in the six programme colours along the
+top, Manila and London chips, the email as a yellow pill, link icons, and a giant outlined
+"kutitap" wordmark rising from the bottom.
+
+---
+
+## 5. Sitemap
 
 ```
 Home
-├── About
-├── Workshops
-├── News
-└── Contact
+├── About Us
+├── Programmes
+├── Events
+├── IZAR Connect
+├── Contact Us
+└── Your details (privacy, linked from the footer)
 ```
-Five pages: few enough for one owner to keep updated.
 
 ---
 
-## 4. Wireframes
-
-### Home page (phone first)
+## 6. Wireframe: home page (phone)
 ```
 ┌─────────────────────────────┐
-│ ★ kutitap            [☰]   │  ← header (night blue), menu button on phone
+│ ✦ Kutitap Collective  [☰]  │  ← ink header
 ├─────────────────────────────┤
-│                             │
-│  Learn. Create. Shine.      │  ← h1
-│  Free coding & digital art  │
-│  workshops for young people │
-│                             │
-│  [ Join a workshop ]  gold  │  ← main action
-│  [ Volunteer ]      outline │
-│                             │
+│   KUTITAP  (title screen)   │  ← night sky, big letters
+│   Collective                │
 ├─────────────────────────────┤
-│  What we do                 │
-│  ┌───────┐┌───────┐┌──────┐ │  ← 3 cards (stack on phone,
-│  │ Code  ││ Art   ││ PC   │ │     side by side on desktop)
-│  │ icon  ││ icon  ││basics│ │
-│  └───────┘└───────┘└──────┘ │
+│ Welcome + "pass" card       │
+│ ~~ ticker of what we do ~~  │
+│ ku·ti·tap dictionary card   │
 ├─────────────────────────────┤
-│  Latest news                │
-│  • Dec 2026 – Title …       │  ← 3 newest items from data/news.json
-│  • Nov 2026 – Title …       │
-│  • Oct 2026 – Title …       │
-│  [ See all news → ]         │
+│ Level up: how we help       │
+│ Numbers (count up)          │  ← violet band
+│ Channels: 6 programmes      │
+│ Pick your door: who it's for│
 ├─────────────────────────────┤
-│  Want to help? Volunteer →  │  ← call-to-action band (teal)
+│ Upcoming events (tickets)   │
+│ Izar Connect family strip   │
+│ Stay in the loop [email]    │
+│ Got a spark? (CTA band)     │
 ├─────────────────────────────┤
-│ © 2026 kutitap · FB · email │  ← footer (night blue)
-└─────────────────────────────┘
-```
-
-### Inner page: Workshops
-```
-┌─────────────────────────────┐
-│ ★ kutitap            [☰]   │
-├─────────────────────────────┤
-│  Workshops                  │  ← page title
-│  Short intro sentence.      │
-├─────────────────────────────┤
-│  ┌───────────────────────┐  │
-│  │ [Upcoming] teal tag   │  │
-│  │ Intro to HTML & CSS   │  │  ← one card per workshop
-│  │ Sat 12 Dec · 1–4 pm   │  │
-│  │ Who: ages 13+, no exp │  │
-│  │ [ Sign up ]           │  │  → goes to contact.php
-│  └───────────────────────┘  │
-│  ┌───────────────────────┐  │
-│  │ Digital art basics …  │  │
-│  └───────────────────────┘  │
-├─────────────────────────────┤
-│ footer                      │
+│ footer + "kutitap" wordmark │
 └─────────────────────────────┘
 ```
 
 ---
 
-## 5. Content plan
+## 7. Speed and accessibility rules
 
-| Page | Content we have | Claude drafts as placeholder (owner approves) |
-|------|-----------------|-----------------------------------------------|
-| Home | Name, tagline idea | Intro text, "What we do" cards |
-| About | — | Story, mission, team section |
-| Workshops | Workshop types (from brief) | Descriptions, sample dates |
-| News | — | 3 sample news items in `data/news.json` |
-| Contact | — | Form labels, intro sentence, placeholder email |
-| Images | — | Placeholder images until real photos (with permission) arrive |
-
-Mark all placeholder text clearly, e.g. with `<!-- PLACEHOLDER -->` comments, so it's easy to find and replace.
+- Sections below the first screen use `content-visibility: auto`, so the browser skips them
+  until they're near. Add `no-cv` to a section whose shadows or tilts poke outside it, or give
+  its grid a little padding instead (`padding: 0 6px 6px 0`).
+- Every link or button that stands on its own needs a tap target of at least 24px
+  (`.tap-link`).
+- Decorative pictures get `aria-hidden="true"`; the real information is always in text nearby.
+- Links that leave the site open in a new tab and say so to screen readers.
+- Check each change with Lighthouse: Accessibility, Best Practices and SEO should stay at 100.
