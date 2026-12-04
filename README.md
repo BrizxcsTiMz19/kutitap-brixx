@@ -16,7 +16,7 @@ Then open http://localhost:8000
 - assets/js/   JavaScript
 - images/      pictures and icons
 - docs/        brief and style notes (not uploaded to the host)
-- data/        news.json for dynamic content
+- includes/services-list.php, initiatives-list.php   lists shown on several pages
 
 ## Hosting on Vercel
 
