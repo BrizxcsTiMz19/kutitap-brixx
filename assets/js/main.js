@@ -336,6 +336,29 @@
 })();
 
 
+/* ---------- 6b. City clocks (About page) ---------- */
+// The server prints the time when the page loads; this keeps it up to date,
+// and switches the card between day (sun) and night (moon).
+(function () {
+  const cities = document.querySelectorAll(".city[data-zone]");
+  if (!cities.length || !window.Intl) return;
+  function tick() {
+    cities.forEach(function (city) {
+      const zone = city.dataset.zone;
+      const time = new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", minute: "2-digit" }).format(new Date());
+      const hour = Number(new Intl.DateTimeFormat("en-US", { timeZone: zone, hour: "numeric", hourCycle: "h23" }).format(new Date()));
+      const isDay = hour >= 6 && hour < 18;
+      city.querySelector(".city-clock").textContent = time;
+      city.querySelector(".city-sky").textContent = isDay ? "☀️" : "🌙";
+      city.classList.toggle("is-day", isDay);
+      city.classList.toggle("is-night", !isDay);
+    });
+  }
+  tick();
+  setInterval(tick, 30000);
+})();
+
+
 /* ---------- 7. Day tabs (Palooza agenda on the Events page) ---------- */
 // Without JavaScript every day shows, one after another. With it, the days become
 // tabs: click or use the arrow keys, and only the chosen day shows.
