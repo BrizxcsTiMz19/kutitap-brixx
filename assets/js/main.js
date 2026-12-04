@@ -116,7 +116,8 @@
   // Show or clear the error under one field.
   // Uses the same HTML as the PHP errors: <p class="form-error" id="name-error">
   function showError(field, message) {
-    const errorId = field.id + '-error';
+    // The topic chips sit in <fieldset id="topic-group">; their error is "topic-error", as in contact.php
+    const errorId = field.id.replace(/-group$/, '') + '-error';
     let errorEl = document.getElementById(errorId);
 
     if (message) {
@@ -170,6 +171,32 @@
       event.preventDefault();
       const field = form.elements[firstInvalid];
       (field.tagName ? field : field[0]).focus();   // radio group: focus the first chip
+      return;
+    }
+
+    // Email-app mode (the site can't send messages itself yet): write the email for them
+    if (form.dataset.mailto) {
+      event.preventDefault();
+      const label = (name) => {
+        const f = form.elements[name];
+        if (!f || !f.value) return 'Not given';
+        if (f.tagName === 'SELECT') return f.options[f.selectedIndex].text;
+        if (!f.tagName) return form.querySelector('input[name="' + name + '"]:checked').parentElement.textContent.trim();
+        return f.value.trim();
+      };
+      const body = [
+        'Name: ' + label('name'),
+        'Email: ' + label('email'),
+        'Who I am: ' + label('topic'),
+        'Streams on: ' + label('platform'),
+        'Streams: ' + label('content'),
+        'Channel: ' + label('channel'),
+        '',
+        form.elements.message.value.trim() || '(No message: please keep me updated)',
+      ].join('\n');
+      window.location.href = 'mailto:' + form.dataset.mailto
+        + '?subject=' + encodeURIComponent('Kutitap website: ' + label('topic'))
+        + '&body=' + encodeURIComponent(body);
     }
   });
 

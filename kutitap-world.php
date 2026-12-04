@@ -72,5 +72,6 @@ function programmeLink(string $label, string $url, string $name): string
      <a href="/contact.php#contact-form">Send us a message</a>.</p>
 </section>
 
+<?php require __DIR__ . '/includes/stay-in-loop.php'; ?>
 <?php require __DIR__ . '/includes/whats-next.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

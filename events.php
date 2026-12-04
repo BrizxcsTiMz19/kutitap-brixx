@@ -189,5 +189,6 @@ $jumps = [
   <p><a href="/contact.php?topic=space#contact-form">Want to perform, help out or hear when the next one is announced? Message us →</a></p>
 </section>
 
+<?php require __DIR__ . '/includes/stay-in-loop.php'; ?>
 <?php require __DIR__ . '/includes/whats-next.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

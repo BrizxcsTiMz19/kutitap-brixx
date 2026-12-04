@@ -117,7 +117,8 @@ if ($formAvailable && $canStoreFiles) {
 $errors = [];        // field name => error message
 $old    = [          // values to put back in the form if there are errors
     'name'    => '',
-    'email'   => '',
+    // Pre-fill from the "Stay in the loop" box on other pages (?email=...&topic=updates)
+    'email'   => mb_substr(trim(textValue($_GET, 'email')), 0, 254),
     'topic'   => textValue($_GET, 'topic'),   // pre-select from links like contact.php?topic=creator
     'platform' => '',
     'content' => '',
@@ -472,14 +473,19 @@ $topicChips = [
 
   <div class="join-card" id="form-card">
   <?php if (!$formAvailable): ?>
-    <div class="alert alert-info" role="status">
-      The contact form is switched off on this demo site.
-      Please email us at <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a> instead.
-    </div>
-  <?php else: ?>
+    <!-- No way to send from the server here (no Formspree ID yet): the form opens the
+         visitor's email app with the message filled in (main.js), so nothing is lost. -->
+    <p class="alert alert-info" role="status">
+      <span aria-hidden="true">✉️</span> When you press “Send it”, your email app opens with your message ready to go to
+      <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a>.
+    </p>
+  <?php endif; ?>
 
   <?php if ($flash): ?>
     <div class="alert alert-success" role="status"><?= e($flash) ?></div>
+  <?php endif; ?>
+  <?php if ($old['email'] !== '' && $_SERVER['REQUEST_METHOD'] !== 'POST'): ?>
+    <div class="alert alert-info" role="status">Almost there! Add your name, tick the box and press “Send it”.</div>
   <?php endif; ?>
 
   <?php if ($sendFailed): ?>
@@ -492,7 +498,13 @@ $topicChips = [
   <?php endif; ?>
 
   <!-- novalidate: we show our own error messages (PHP here, JavaScript in main.js) -->
+  <?php if ($formAvailable): ?>
   <form class="form" id="contact-form" method="post" action="/contact.php" novalidate>
+  <?php else: ?>
+  <!-- data-mailto: main.js turns the answers into an email. Without JavaScript, the browser's own mailto form takes over. -->
+  <form class="form" id="contact-form" method="post" action="mailto:<?= SITE_EMAIL ?>" enctype="text/plain"
+        data-mailto="<?= SITE_EMAIL ?>" novalidate>
+  <?php endif; ?>
     <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
     <!-- SECURITY 2: honeypot. Hidden from people and screen readers; bots fill it in. -->
@@ -609,7 +621,6 @@ $topicChips = [
       <button type="submit" class="btn btn-primary">Send it <span aria-hidden="true">✦</span></button>
     </div>
   </form>
-  <?php endif; ?>
   </div>
 </section>
 

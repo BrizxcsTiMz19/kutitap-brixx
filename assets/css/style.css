@@ -1671,9 +1671,76 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 .form-send .btn { justify-self: start; }
 
 
+/* ---- "Stay in the loop" email band (Home, Programmes, Events) ---- */
+.loop-band {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border: 3px solid var(--color-ink);
+  border-radius: 1.5rem;
+  box-shadow: 8px 8px 0 var(--color-ink);   /* flat "sticker" shadow: cheap to draw */
+}
+.loop-band::after {               /* a big star peeking from the corner */
+  content: "✦";
+  position: absolute;
+  top: -1.4rem;
+  right: 1.25rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-primary);
+  transform: rotate(12deg);
+}
+.loop-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.2rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  background: var(--color-ink);
+  border-radius: 999px;
+}
+.loop-band h2 { margin: 0 0 0.5rem; font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.05; color: var(--color-ink); }
+.loop-twinkle { color: var(--color-primary); }
+.loop-text > p:not(.loop-eyebrow) { max-width: 32rem; margin: 0; }
+.loop-perks { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.loop-perks li {
+  padding: 0.3rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.55);
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+}
+
+.loop-form {
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 3px solid var(--color-ink);
+  border-radius: 1rem;
+}
+.loop-form label { color: var(--color-ink); }
+.loop-row { display: grid; gap: 0.6rem; }
+.loop-row input { border-color: var(--color-ink); }
+.btn-dark {
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+  border: 2px solid var(--color-ink);
+}
+.btn-dark:hover { color: var(--color-ink); background: var(--color-surface); }
+.loop-note { margin: 0.6rem 0 0; font-size: 0.85rem; color: var(--color-muted); }
+
+
 /* Speed: the browser skips styling and laying out page sections until they are near the screen.
    The first screen (title and welcome) is left alone so it shows straight away. */
-main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero) {
+main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band) {   /* loop-band: its corner star and shadow poke outside */
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;   /* a guess at the height, so the scroll bar stays steady */
 }
@@ -1684,6 +1751,7 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .hub-grid, .channel-grid, .country-grid, .steps, .ticket-row, .form-row { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
   .door-grid, .rule-grid { grid-template-columns: repeat(2, 1fr); }
+  .loop-row { grid-template-columns: 1fr auto; }
   .copyright { grid-column: 1 / -1; }
   .channel-screen { aspect-ratio: 16 / 9; }
 }
@@ -1709,6 +1777,7 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .hub-grid { grid-template-columns: repeat(4, 1fr); }
   .channel-grid { grid-template-columns: repeat(3, 1fr); }
   .stats { grid-template-columns: repeat(4, 1fr); }
+  .loop-band { grid-template-columns: 1fr 1fr; gap: 2.5rem; padding: 2.5rem; }
   .join-hero { grid-template-columns: 5fr 6fr; gap: 3rem; padding-block: 3.5rem 4rem; }
   .join-card { padding: 2rem; }
   .form-send { grid-template-columns: 1fr auto; }

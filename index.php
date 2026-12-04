@@ -158,5 +158,6 @@ require __DIR__ . '/includes/izar-family.php';
   <a class="btn btn-secondary" href="/izar-connect.php">Meet the family</a>
 </section>
 
+<?php require __DIR__ . '/includes/stay-in-loop.php'; ?>
 <?php require __DIR__ . '/includes/whats-next.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>
