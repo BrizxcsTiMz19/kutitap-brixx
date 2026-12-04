@@ -1522,6 +1522,13 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 .fact-chips dd { margin: 0; padding: 0.3rem 0.75rem; background: var(--color-surface); }
 
 
+/* Speed: the browser skips styling and laying out page sections until they are near the screen.
+   The first screen (title and welcome) is left alone so it shows straight away. */
+main > section:not(.title-screen):not(.welcome):not(.page-header) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;   /* a guess at the height, so the scroll bar stays steady */
+}
+
 /* ---------- 10. Tablet (600px and up) ---------- */
 @media (min-width: 600px) {
   .card-grid { grid-template-columns: repeat(2, 1fr); }
