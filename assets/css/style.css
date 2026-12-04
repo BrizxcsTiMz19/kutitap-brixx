@@ -1940,6 +1940,7 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .value-card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ch); }
+.value-no::before { content: attr(data-no); }   /* drawn by CSS: pure decoration */
 .value-no {                       /* big faint number in the corner */
   position: absolute;
   top: 0.6rem;

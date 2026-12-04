@@ -80,7 +80,7 @@ $cities = [
   <ul class="value-grid">
     <?php foreach ($values as $i => [$icon, $title, $text, $color]): ?>
       <li class="value-card" style="--ch: <?= $color ?>">
-        <span class="value-no" aria-hidden="true">0<?= $i + 1 ?></span>
+        <span class="value-no" data-no="0<?= $i + 1 ?>" aria-hidden="true"></span>
         <span class="value-blob" aria-hidden="true"><?= $icon ?></span>
         <h3><?= htmlspecialchars($title) ?></h3>
         <p><?= htmlspecialchars($text) ?></p>
