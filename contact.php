@@ -16,20 +16,27 @@
 require_once __DIR__ . '/includes/init.php';
 $config = require __DIR__ . '/includes/load-config.php';
 
-// SECURITY 8: protect the session cookie BEFORE session_start() (review fix #4)
-//   httponly - JavaScript can't read the cookie (protects it if a script is ever injected)
-//   samesite - the browser won't send it with forms posted from other sites (extra CSRF defence)
-//   secure   - only sent over HTTPS (switched on automatically on the live site)
-$isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
-        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
-session_set_cookie_params([
-    'lifetime' => 0,          // until the browser closes
-    'path'     => '/',
-    'secure'   => $isHttps,
-    'httponly' => true,
-    'samesite' => 'Lax',
-]);
-session_start();
+// Vercel forgets saved files between visits, so messages (and the session
+// and rate-limit records) can't be kept there. On Vercel the page shows a
+// notice and an email link instead of the form. Everywhere else the form works.
+$formAvailable = !ON_VERCEL;
+
+if ($formAvailable) {
+    // SECURITY 8: protect the session cookie BEFORE session_start() (review fix #4)
+    //   httponly - JavaScript can't read the cookie (protects it if a script is ever injected)
+    //   samesite - the browser won't send it with forms posted from other sites (extra CSRF defence)
+    //   secure   - only sent over HTTPS (switched on automatically on the live site)
+    $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+            || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_set_cookie_params([
+        'lifetime' => 0,          // until the browser closes
+        'path'     => '/',
+        'secure'   => $isHttps,
+        'httponly' => true,
+        'samesite' => 'Lax',
+    ]);
+    session_start();
+}
 
 // Allowed choices for "What is it about?" (key => label).
 // The server only accepts these keys, whatever the browser sends.
@@ -51,7 +58,7 @@ const WAIT_SECONDS = 60;     // minimum time between messages from one address
 $messagesDir = $config['messages_dir'] ?? __DIR__ . '/messages';
 
 // SECURITY 1: create one CSRF token per visitor session.
-if (empty($_SESSION['csrf_token'])) {
+if ($formAvailable && empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
@@ -64,7 +71,7 @@ $old    = [          // values to put back in the form if there are errors
 ];
 $sendFailed = false;
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // textValue() always gives back a string, even if someone sends a list
     // like name[]=x. That used to crash trim() with a Fatal error (review fix #1).
@@ -273,6 +280,13 @@ require __DIR__ . '/includes/header.php';
 <section aria-labelledby="form-heading">
   <h2 id="form-heading">Send a message</h2>
 
+  <?php if (!$formAvailable): ?>
+    <div class="alert alert-info" role="status">
+      The contact form is switched off on this demo site.
+      Please email us at <a href="mailto:hello@example.com">hello@example.com</a> instead.
+    </div>
+  <?php else: ?>
+
   <?php if ($flash): ?>
     <div class="alert alert-success" role="status"><?= e($flash) ?></div>
   <?php endif; ?>
@@ -341,6 +355,7 @@ require __DIR__ . '/includes/header.php';
 
     <button type="submit" class="btn btn-primary">Send message</button>
   </form>
+  <?php endif; ?>
 </section>
 
 <section aria-labelledby="other-ways">

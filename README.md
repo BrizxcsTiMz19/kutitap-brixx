@@ -17,3 +17,14 @@ Then open http://localhost:8000
 - images/      pictures and icons
 - docs/        brief and style notes (not uploaded to the host)
 - data/        news.json for dynamic content
+
+## Hosting on Vercel
+
+Vercel runs this site through the community PHP runtime (`vercel-php`):
+
+- `vercel.json` sends CSS, JS and images straight to the browser and every other address to `api/index.php`.
+- `api/index.php` runs only the pages on its list; everything else gets the 404 page.
+- The contact form is switched off on Vercel (it can't keep saved messages there) and shows an email link instead.
+
+To deploy: sign in at vercel.com with GitHub → **Add New → Project** → import `kutitap-brixx` → **Deploy**.
+Every `git push` to `main` updates the live site automatically.

@@ -318,6 +318,8 @@ textarea { min-height: 8rem; resize: vertical; }
 }
 .alert-success { background: #D1FAE5; color: #065F46; }
 .alert-error   { background: #FEE2E2; color: #991B1B; }
+.alert-info    { background: #DBEAFE; color: #1E3A8A; }
+.alert-info a  { color: inherit; }
 
 
 /* ---------- 9. Footer ---------- */

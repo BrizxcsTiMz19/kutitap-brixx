@@ -6,7 +6,11 @@ date_default_timezone_set('Asia/Manila');
 
 // On the live site, never show PHP errors to visitors (they can reveal file paths).
 // Errors still go to the server's error log. Locally we keep showing them, to help fix bugs.
-$isLocal = in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1', '::1'], true);
+// ON_VERCEL: true when the site runs on Vercel (Vercel sets the VERCEL variable).
+// Vercel runs PHP behind the scenes on "localhost", so check it first.
+define('ON_VERCEL', getenv('VERCEL') !== false);
+$isLocal = !ON_VERCEL
+        && in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1', '::1'], true);
 ini_set('display_errors', $isLocal ? '1' : '0');
 ini_set('log_errors', '1');
 
@@ -37,7 +41,8 @@ function siteUrl(): string
         return $url = rtrim($config['site_url'], '/');
     }
 
-    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+    $https = ON_VERCEL      // Vercel always uses HTTPS
+          || (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
           || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
     // Only allow normal host-name characters, so a fake Host header can't inject anything
     $host = preg_replace('/[^A-Za-z0-9.\-:]/', '', $_SERVER['HTTP_HOST'] ?? 'localhost');
@@ -53,6 +58,11 @@ function asset(string $path): string
 {
     $file = dirname(__DIR__) . '/' . $path;
     $version = is_file($file) ? filemtime($file) : 0;
+    // On Vercel, file times may not change between deploys, so use the Git commit instead
+    $commit = getenv('VERCEL_GIT_COMMIT_SHA');
+    if ($commit) {
+        $version = substr($commit, 0, 8);
+    }
     return '/' . $path . '?v=' . $version;
 }
 

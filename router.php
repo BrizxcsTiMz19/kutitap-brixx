@@ -13,7 +13,7 @@ if ($path === '/sitemap.xml') { require __DIR__ . '/sitemap.php'; return true; }
 if ($path === '/robots.txt')  { require __DIR__ . '/robots.php';  return true; }
 
 // Private folders and files: pretend they don't exist
-$private = '#^/(data|docs|includes|messages)(/|$)|/\.|^/(config.*\.php|router\.php|README\.md)$#';
+$private = '#^/(api|data|docs|includes|messages)(/|$)|/\.|^/(config.*\.php|router\.php|README\.md|vercel\.json)$#';
 if (preg_match($private, $path)) {
     require __DIR__ . '/404.php';
     return true;
