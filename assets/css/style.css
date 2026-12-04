@@ -1315,29 +1315,6 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 .door:focus-within { outline: 3px solid var(--color-primary); outline-offset: 2px; }
 .door a:focus-visible { outline: none; }
 
-/* ---- Events: "On this page" pills ---- */
-.jump-bar ul {
-  list-style: none;
-  margin: 0;
-  padding: 0.25rem 0 0.75rem;
-  display: flex;
-  gap: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: thin;
-}
-.jump-bar a {
-  display: block;
-  padding: 0.45rem 0.95rem;
-  white-space: nowrap;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  color: var(--color-ink);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-}
-.jump-bar a:hover { background: var(--color-ink); color: var(--color-on-dark); }
 :target { scroll-margin-top: 5rem; }   /* jumped-to headings don't hide under the sticky header */
 
 .status-pill {
@@ -2152,9 +2129,141 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 }
 
 
+/* ---- Events: night-sky hero with two posters ---- */
+.events-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin-inline: calc(50% - 50vw);
+  padding: 3rem calc(50vw - 50%) 3.5rem;
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+}
+.events-intro, .posters { position: relative; }
+.events-hero h1 { margin: 0 0 1rem; font-size: clamp(2.4rem, 8vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; color: var(--color-on-dark); }
+.posters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.poster {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  height: 100%;
+  min-height: 13rem;
+  padding: 1rem;
+  text-decoration: none;
+  border: 3px solid var(--color-on-dark);
+  border-radius: 1rem;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease;
+}
+.posters li:first-child .poster { transform: rotate(-3deg); }
+.posters li:last-child .poster { transform: rotate(3deg); }
+.posters .poster:hover, .posters .poster:focus-visible { transform: rotate(0) translateY(-4px); }
+.poster-arena { color: var(--color-on-dark); background: #0F2E26; border-color: #34D399; }
+.poster-sun { color: var(--color-ink); background: var(--color-accent); }
+.poster-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; }
+.poster-big { flex: 1; display: grid; place-items: center; font-family: var(--font-heading); font-size: clamp(2.2rem, 7vw, 3.2rem); font-weight: 700; line-height: 1; }
+.poster-arena .poster-big { color: #34D399; }
+.poster strong { font-family: var(--font-heading); font-size: 1.2rem; line-height: 1.1; }
+.poster-when { align-self: flex-start; padding: 0.1rem 0.55rem; font-size: 0.75rem; font-weight: 700; border-radius: 999px; background: rgba(0, 0, 0, 0.2); }
+
+/* ---- Lakas ng Lima: arena banner with the five-role line-up ---- */
+.arena-banner {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+  color: var(--color-on-dark);
+  background-color: #0F2E26;
+  /* a faint grid, like an arena floor */
+  background-image:
+    linear-gradient(rgba(52, 211, 153, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.12) 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 2px solid #34D399;
+  border-radius: 1.25rem;
+}
+.arena-game { display: block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #34D399; }
+.arena-vs { display: block; font-family: var(--font-heading); font-size: clamp(2.6rem, 9vw, 4rem); font-weight: 700; line-height: 1; }
+.arena-vs i { font-style: normal; font-size: 0.45em; color: #34D399; vertical-align: middle; }
+.lineup { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem 0.5rem; }
+.lineup li { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; font-size: 0.75rem; font-weight: 700; }
+.lineup-slot {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-size: 1.4rem;
+  background: rgba(52, 211, 153, 0.15);
+  border: 2px solid #34D399;
+  border-radius: 50%;
+}
+.lineup-sub .lineup-slot { font-family: var(--font-heading); font-size: 1rem; background: transparent; border-style: dashed; color: #34D399; }
+
+/* ---- Weekend Palooza: postcard banner ---- */
+.postcard {
+  display: grid;
+  margin-bottom: 2rem;
+  overflow: hidden;
+  background: #FFF6D6;
+  border: 2px solid var(--color-ink);
+  border-radius: 0.75rem;
+  box-shadow: 6px 6px 0 var(--color-accent);
+  transform: rotate(-0.8deg);
+}
+.postcard-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 1.5rem;
+  background: var(--color-accent);
+}
+.postcard-greet { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-ink); }
+.postcard-name { font-family: var(--font-heading); font-size: clamp(2rem, 7vw, 3rem); font-weight: 700; line-height: 1; color: var(--color-ink); }
+.postcard-scene { margin-top: 0.5rem; font-size: 1.6rem; letter-spacing: 0.3rem; }
+.postcard-back { position: relative; min-height: 9rem; padding: 1.25rem; }
+.postcard-stamp {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4.75rem;
+  font-size: 1.6rem;
+  color: var(--color-accent);
+  background: var(--color-primary);
+  outline: 3px dotted var(--color-primary);   /* the perforated edge */
+  outline-offset: 2px;
+}
+.postcard-stamp small { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em; color: var(--color-on-dark); }
+.postcard-postmark {
+  position: absolute;
+  top: 1.75rem;
+  right: 4.25rem;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  color: rgba(27, 21, 48, 0.55);
+  border: 2px solid rgba(27, 21, 48, 0.45);
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+.postcard-lines { position: absolute; left: 1.25rem; right: 10.5rem; bottom: 1.25rem; display: grid; gap: 0.9rem; }
+.postcard-lines i { display: block; border-bottom: 2px solid rgba(27, 21, 48, 0.2); }
+
+
 /* Speed: the browser skips styling and laying out page sections until they are near the screen.
    The first screen (title and welcome) is left alone so it shows straight away. */
-main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry):not(.about-hero):not(.guide-hero):not(.no-cv) {   /* no-cv: shadows or tilted cards poke outside */   /* loop-band: its corner star and shadow poke outside */
+main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry):not(.about-hero):not(.guide-hero):not(.events-hero):not(.no-cv) {   /* no-cv: shadows or tilted cards poke outside */   /* loop-band: its corner star and shadow poke outside */
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;   /* a guess at the height, so the scroll bar stays steady */
 }
@@ -2198,6 +2307,11 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .value-grid { grid-template-columns: repeat(3, 1fr); }
   .guide-hero { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
   .goal-grid { grid-template-columns: repeat(3, 1fr); }
+  .events-hero { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
+  .arena-banner { grid-template-columns: 2fr 3fr; padding: 1.75rem 2rem; }
+  .lineup { grid-template-columns: repeat(6, 1fr); }
+  .postcard { grid-template-columns: 1fr 1fr; }
+  .postcard-front { border-right: 2px dashed var(--color-ink); }
   .about-hero { padding-block: 4rem 4.5rem; }
   /* Desktop: the timeline runs left to right */
   .story-line { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.25rem; padding: 2.5rem 0 0; }
