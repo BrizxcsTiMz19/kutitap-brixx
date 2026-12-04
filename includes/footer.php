@@ -5,7 +5,7 @@
   <div class="container footer-inner">
     <div>
       <p class="footer-brand"><span aria-hidden="true">✦</span> <?= SITE_NAME ?></p>
-      <p>Helping live streamers shine.</p>
+      <p>Helping live streamers shine, from Manila &amp; London.</p>
       <p>Part of the <a href="/izar-connect.php">Izar Connect</a> family.</p>
     </div>
 

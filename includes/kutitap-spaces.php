@@ -1,10 +1,10 @@
 <?php
-// "Channel guide": one tile per Kutitap space, styled like a stream screen.
-// Each tile links to that space's section on kutitap-world.php.
-// Needs includes/izar-family.php loaded first.
+// "Channel guide": one tile per Kutitap programme, styled like a stream screen.
+// Each tile links to its section on kutitap-world.php.
+// Needs includes/kutitap-data.php loaded first.
 ?>
 <ul class="channel-grid">
-  <?php foreach (KUTITAP_SPACES as $n => $space): ?>
+  <?php foreach (KUTITAP_PROGRAMMES as $n => $space): ?>
     <li class="channel" style="--ch: <?= $space['color'] ?>">
       <div class="channel-screen" aria-hidden="true">
         <span class="channel-no">CH <?= sprintf('%02d', $n + 1) ?></span>

@@ -19,6 +19,7 @@ $routes = [
     '/services.php'     => 'services.php',
     '/initiatives.php'  => 'initiatives.php',
     '/kutitap-world.php' => 'kutitap-world.php',
+    '/events.php'       => 'events.php',
     '/izar-connect.php' => 'izar-connect.php',
     '/contact.php'      => 'contact.php',
     '/sitemap.xml'   => 'sitemap.php',

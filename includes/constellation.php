@@ -1,9 +1,9 @@
 <?php
-// Kutitap's spaces as a constellation: one star per space, joined by lines.
-// Star positions are worked out from the number of spaces, so adding one just works.
+// Kutitap's programmes as a constellation: one star each, joined by lines.
+// Star positions are worked out from how many there are, so adding one just works.
 // The picture is decoration only (aria-hidden); the list underneath has the names.
-// Needs includes/izar-family.php loaded first.
-$count = count(KUTITAP_SPACES);
+// Needs includes/kutitap-data.php loaded first.
+$count = count(KUTITAP_PROGRAMMES);
 $stars = [];
 for ($i = 0; $i < $count; $i++) {
     $x = (int) round(60 + $i * (480 / max(1, $count - 1)));   // spread across 60..540
@@ -23,7 +23,7 @@ for ($i = 0; $i < $count; $i++) {
     <?php endforeach; ?>
   </svg>
   <ol>
-    <?php foreach (KUTITAP_SPACES as $space): ?>
+    <?php foreach (KUTITAP_PROGRAMMES as $space): ?>
       <li><a href="#<?= $space['id'] ?>"><?= htmlspecialchars($space['name']) ?></a></li>
     <?php endforeach; ?>
   </ol>

@@ -32,7 +32,8 @@ ini_set('log_errors', '1');
 const SITE_PAGES = [
     'index.php'        => 'Home',
     'about.php'         => 'About Us',
-    'kutitap-world.php' => 'Kutitap World',
+    'kutitap-world.php' => 'Programmes',
+    'events.php'        => 'Events',
     'izar-connect.php'  => 'IZAR Connect',
     'contact.php'      => 'Contact Us',
 ];

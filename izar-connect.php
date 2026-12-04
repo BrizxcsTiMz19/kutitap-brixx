@@ -3,6 +3,7 @@ $pageTitle = 'IZAR Connect';
 $pageDescription = 'The Izar Connect Institute: internships and training, run by Kutitap Collective with Izar Connect. Joint internship tracks, who can apply and how.';
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/izar-family.php';
+require __DIR__ . '/includes/kutitap-data.php';
 
 // Izar Connect's official pages (details below were taken from these; check them for the latest)
 $izar = [
@@ -51,7 +52,7 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
 <section aria-labelledby="kutitap-world">
   <p class="eyebrow">Kutitap in the family</p>
   <h2 id="kutitap-world">Step into the Kutitap world</h2>
-  <p>Kutitap is the family member for live streamers. Here’s what we run:</p>
+  <p>Kutitap is the family member for live streamers. These are our programmes:</p>
   <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
 </section>
 
@@ -131,7 +132,7 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
     <article class="card">
       <h3>Streamer support</h3>
       <p>Not looking for an internship? See how Kutitap helps streamers grow.</p>
-      <a href="/about.php#how-we-help">How we help →</a>
+      <a href="/#level-up">How we help →</a>
     </article>
   </div>
   <p class="note">Internship details on this page come from izarconnect.com and may change. Izar Connect’s official pages always have the latest information.</p>

@@ -84,7 +84,20 @@
       if (length(value) > MAX_MESSAGE) return `Message must be ${MAX_MESSAGE} characters or fewer.`;
       return '';
     },
+    // Optional, but if filled in it must be a full http(s) link (PHP checks it properly)
+    channel(value) {
+      if (value === '') return '';
+      return /^https?:\/\/\S+\.\S+/i.test(value) && length(value) <= 200
+        ? '' : 'Please enter a full link, like https://kumu.live/yourname.';
+    },
+    // Tick box: the value passed in is 'yes' when ticked, '' when not
+    consent(value) {
+      return value === 'yes' ? '' : 'Please confirm you are 18 or older, or have a parent or guardian’s permission.';
+    },
   };
+
+  // A tick box has no typed value: use 'yes' when it's ticked
+  const valueOf = (field) => field.type === 'checkbox' ? (field.checked ? 'yes' : '') : field.value.trim();
 
   // Show or clear the error under one field.
   // Uses the same HTML as the PHP errors: <p class="form-error" id="name-error">
@@ -97,7 +110,11 @@
         errorEl = document.createElement('p');
         errorEl.className = 'form-error';
         errorEl.id = errorId;
-        field.insertAdjacentElement('afterend', errorEl);
+        if (field.type === 'checkbox') {
+          field.closest('.form-field').appendChild(errorEl);   // after the label, not between box and label
+        } else {
+          field.insertAdjacentElement('afterend', errorEl);
+        }
       }
       errorEl.textContent = message;     // textContent, never innerHTML: no HTML injection
       field.setAttribute('aria-invalid', 'true');
@@ -110,7 +127,7 @@
   }
 
   function checkField(field) {
-    const message = rules[field.name](field.value.trim());
+    const message = rules[field.name](valueOf(field));
     showError(field, message);
     updateErrorBanner();
     return message === '';
@@ -147,7 +164,7 @@
   Object.keys(rules).forEach(function (name) {
     const field = form.elements[name];
     if (!field) return;
-    const eventName = field.tagName === 'SELECT' ? 'change' : 'input';
+    const eventName = field.tagName === 'SELECT' || field.type === 'checkbox' ? 'change' : 'input';
     field.addEventListener(eventName, function () {
       if (field.getAttribute('aria-invalid') === 'true') checkField(field);
     });
@@ -205,7 +222,7 @@
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
   // Not the title screen: it should be visible straight away
-  const items = document.querySelectorAll('main section:not(.title-screen) .card, main .highlight, main .cta-band, main .constellation, main .hub-tile, main .channel, main .feature, main .duo-card, main .step, main .country, main .pass');
+  const items = document.querySelectorAll('main section:not(.title-screen) .card, main .highlight, main .cta-band, main .constellation, main .hub-tile, main .channel, main .feature, main .step, main .country, main .pass, main .levels, main .level, main .ticket, main .quest li, main .scoreboard');
 
   // IntersectionObserver tells us when an item enters the screen,
   // without checking positions on every scroll (which would slow the page).

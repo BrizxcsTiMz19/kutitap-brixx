@@ -1,7 +1,8 @@
 <?php
 $pageTitle = 'Helping live streamers shine';
-$pageDescription = 'Kutitap Collective coaches, represents and connects live streamers. Grow with House of GTK, play in Lakas ng Lima, meet up at Weekend Palooza and shop at Mother Tony’s Store.';
+$pageDescription = 'Kutitap Collective trains, manages and looks after live streamers, from Manila and London. Level up with us, join a programme or play in Lakas ng Lima.';
 require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/kutitap-data.php';
 require __DIR__ . '/includes/izar-family.php';
 ?>
 <!-- Kutitap Collective home page: our own wording. Owner to approve before launch -->
@@ -39,51 +40,65 @@ require __DIR__ . '/includes/izar-family.php';
         <span class="word" style="--i: <?= $i ?>"><?= $word ?></span>
       <?php endforeach; ?>
     </h2>
-    <p class="lead">Kutitap Collective is a team for live streamers. We coach new talent, look after the creators
-       we represent, and build fun spaces where streamers and their fans can meet.</p>
+    <p class="lead">Kutitap Collective trains streamers, manages their careers, puts them on stage and looks
+       after them when the camera is off. One crew, working from <?= KUTITAP_BASES ?>.</p>
     <div class="btn-group">
-      <a class="btn btn-primary" href="/kutitap-world.php">Explore Kutitap World</a>
-      <a class="btn btn-outline" href="/about.php">About us</a>
+      <a class="btn btn-primary" href="/contact.php?topic=creator#contact-form">Join as a streamer</a>
+      <a class="btn btn-outline" href="#level-up">See how we help</a>
     </div>
   </div>
 
   <aside class="pass" aria-label="Kutitap Collective at a glance">
     <p class="pass-top"><span aria-hidden="true">✦</span> Kutitap pass</p>
     <dl>
-      <div><dt>Focus</dt><dd>Live streamers &amp; creators</dd></div>
-      <div><dt>Registered</dt><dd>Philippines (SEC) &amp; United Kingdom</dd></div>
-      <div><dt>UK company no.</dt><dd><a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">15636941<span class="visually-hidden"> on Companies House (opens in a new tab)</span></a></dd></div>
+      <div><dt>For</dt><dd>Live streamers &amp; creators</dd></div>
+      <div><dt>Based in</dt><dd><?= KUTITAP_BASES ?></dd></div>
+      <div><dt>Registered</dt><dd>SEC Philippines · <a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">UK no. 15636941<span class="visually-hidden"> on Companies House (opens in a new tab)</span></a></dd></div>
+      <div><dt>On the job</dt><dd>More than a year</dd></div>
       <div><dt>Family</dt><dd>Izar Connect</dd></div>
-      <div><dt>Channels</dt><dd>Grow · Play · Meet · Shop</dd></div>
     </dl>
     <p class="pass-code" aria-hidden="true">KTP ✦ <?= date('Y') ?></p>
   </aside>
 </section>
 
-<!-- WHAT WE DO: the two words from our tagline -->
-<section aria-labelledby="duo-heading">
+<!-- SERVICES: a game-style "level up" path -->
+<section id="level-up" aria-labelledby="levels-heading">
   <p class="eyebrow">What we do</p>
-  <h2 id="duo-heading">Two words, one job</h2>
-  <div class="duo">
-    <article class="duo-card">
-      <p class="duo-word" aria-hidden="true">Nurture</p>
-      <h3>We help you grow</h3>
-      <p>Skills, confidence and content ideas: we guide streamers as they learn the craft and build a community around their streams.</p>
-    </article>
-    <article class="duo-card duo-card-alt">
-      <p class="duo-word" aria-hidden="true">Represent</p>
-      <h3>We stand behind you</h3>
-      <p>We look after our talents and the opportunities that come their way, so they can keep their focus on streaming.</p>
-    </article>
-  </div>
+  <h2 id="levels-heading">Level up with Kutitap</h2>
+  <p>Every creator starts somewhere. Here’s the path we walk with you, one level at a time.</p>
+  <?php require __DIR__ . '/includes/levels.php'; ?>
 </section>
 
-<!-- KUTITAP WORLD: what Kutitap runs, as a channel guide -->
+<!-- PROGRAMMES: the six names, as a channel guide -->
 <section aria-labelledby="channels-heading">
-  <p class="eyebrow">Kutitap World</p>
-  <h2 id="channels-heading">What’s on at Kutitap</h2>
-  <p>Grow, play, meet or shop: pick a channel.</p>
+  <p class="eyebrow">Our programmes</p>
+  <h2 id="channels-heading">One crew, six channels</h2>
+  <p>You might know us by one of these names. Different channels, same people behind them.</p>
   <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
+</section>
+
+<!-- EVENTS: two ticket-style teasers -->
+<section aria-labelledby="calendar-heading">
+  <p class="eyebrow">On the calendar</p>
+  <h2 id="calendar-heading">Come play, come hang out</h2>
+  <div class="ticket-row">
+    <a class="ticket" href="/events.php#lakas-ng-lima" style="--ch: #34D399">
+      <span class="ticket-date" aria-hidden="true"><b>TBA</b>Next season</span>
+      <span class="ticket-body">
+        <span class="ticket-kind">Tournament · Online</span>
+        <strong>Lakas ng Lima</strong>
+        <span>Mobile Legends for teams of five. 16 slots, ₱3,000 for the champions.</span>
+      </span>
+    </a>
+    <a class="ticket" href="/events.php#palooza" style="--ch: #FFC93C">
+      <span class="ticket-date" aria-hidden="true"><b>TBA</b>Philippines</span>
+      <span class="ticket-body">
+        <span class="ticket-kind">Getaway · In person</span>
+        <strong>Weekend Palooza</strong>
+        <span>The next creators’ weekend is in the works. Date and place coming soon.</span>
+      </span>
+    </a>
+  </div>
 </section>
 
 <!-- IZAR CONNECT: a short strip linking to the family page -->

@@ -1,54 +1,57 @@
 <?php
-$pageTitle = 'Kutitap World';
-$pageDescription = 'Grow, play, meet and shop with Kutitap: House of GTK, the Lakas ng Lima Mobile Legends tournament, Weekend Palooza and Mother Tony’s Store.';
+$pageTitle = 'Programmes';
+$pageDescription = 'Kutitap’s six programmes: Alliance de GTK, Izar Connect Institute, Weekend Palooza, Homing Heroes Mission, Elite Media Mentors Guild and Mother Tony’s Store.';
 require __DIR__ . '/includes/header.php';
-require __DIR__ . '/includes/izar-family.php';
+require __DIR__ . '/includes/kutitap-data.php';
+
+// Links that start with "/" stay on this site; the rest open in a new tab
+function programmeLink(string $label, string $url, string $name): string
+{
+    $label = htmlspecialchars($label);
+    if (str_starts_with($url, '/')) {
+        return '<a href="' . htmlspecialchars($url) . '">' . $label . ' →</a>';
+    }
+    return '<a href="' . htmlspecialchars($url) . '" target="_blank" rel="noopener">' . $label
+         . ' ↗<span class="visually-hidden"> (' . htmlspecialchars($name) . ', opens in a new tab)</span></a>';
+}
 ?>
-<!-- Kutitap World: our own wording; facts checked against izarconnect.com (December 2026). Owner to approve. -->
+<!-- Programmes: our own wording. Owner to approve before launch -->
 
 <div class="page-header">
-  <p class="chip"><span aria-hidden="true">✦</span> Kutitap World</p>
-  <h1>Life beyond the stream</h1>
-  <p>Streaming is where it starts. Around it, Kutitap runs places to grow, play, meet up and even shop.
-     Pick a star to jump straight there.</p>
+  <p class="chip"><span aria-hidden="true">✦</span> Programmes</p>
+  <h1>Six channels, one crew</h1>
+  <p>Kutitap works under a few different names. Each one does a different job for creators,
+     and the same team runs them all. Pick a star to jump straight there.</p>
 </div>
 
 <section aria-labelledby="map-heading">
-  <h2 id="map-heading" class="visually-hidden">Map of Kutitap World</h2>
+  <h2 id="map-heading" class="visually-hidden">Map of Kutitap’s programmes</h2>
   <?php require __DIR__ . '/includes/constellation.php'; ?>
 </section>
 
-<?php foreach (KUTITAP_SPACES as $n => $s): ?>
-  <section class="feature" id="<?= $s['id'] ?>" aria-labelledby="<?= $s['id'] ?>-heading">
-    <div class="feature-screen" style="--ch: <?= $s['color'] ?>" aria-hidden="true">
+<?php foreach (KUTITAP_PROGRAMMES as $n => $p): ?>
+  <section class="feature" id="<?= $p['id'] ?>" aria-labelledby="<?= $p['id'] ?>-heading">
+    <div class="feature-screen" style="--ch: <?= $p['color'] ?>" aria-hidden="true">
       <span class="channel-no">CH <?= sprintf('%02d', $n + 1) ?></span>
-      <span class="feature-icon"><?= $s['icon'] ?></span>
-      <span class="channel-kind"><?= htmlspecialchars($s['kind']) ?></span>
+      <span class="feature-icon"><?= $p['icon'] ?></span>
+      <span class="channel-kind"><?= htmlspecialchars($p['kind']) ?></span>
     </div>
     <div>
-      <p class="eyebrow"><?= htmlspecialchars($s['kind']) ?></p>
-      <h2 id="<?= $s['id'] ?>-heading"><?= htmlspecialchars($s['name']) ?></h2>
-      <p><?= htmlspecialchars($s['more']) ?></p>
+      <p class="eyebrow"><?= htmlspecialchars($p['kind']) ?></p>
+      <h2 id="<?= $p['id'] ?>-heading"><?= htmlspecialchars($p['name']) ?></h2>
+      <p><?= htmlspecialchars($p['more']) ?></p>
 
-      <?php if (!empty($s['list'])): ?>
+      <?php if (!empty($p['list'])): ?>
         <ul class="check-list">
-          <?php foreach ($s['list'] as $item): ?>
+          <?php foreach ($p['list'] as $item): ?>
             <li><?= htmlspecialchars($item) ?></li>
           <?php endforeach; ?>
         </ul>
       <?php endif; ?>
 
-      <?php if (!empty($s['facts'])): ?>
-        <dl class="event-facts">
-          <?php foreach ($s['facts'] as [$label, $value]): ?>
-            <div><dt><?= htmlspecialchars($label) ?></dt><dd><?= htmlspecialchars($value) ?></dd></div>
-          <?php endforeach; ?>
-        </dl>
-      <?php endif; ?>
-
       <ul class="link-row">
-        <?php foreach ($s['links'] as [$label, $url]): ?>
-          <li><a href="<?= htmlspecialchars($url) ?>" target="_blank" rel="noopener"><?= htmlspecialchars($label) ?> ↗<span class="visually-hidden"> (<?= htmlspecialchars($s['name']) ?>, opens in a new tab)</span></a></li>
+        <?php foreach ($p['links'] as [$label, $url]): ?>
+          <li><?= programmeLink($label, $url, $p['name']) ?></li>
         <?php endforeach; ?>
       </ul>
     </div>
@@ -58,11 +61,9 @@ require __DIR__ . '/includes/izar-family.php';
 <section class="soon" aria-labelledby="soon-heading">
   <p class="eyebrow">Coming soon</p>
   <h2 id="soon-heading">Kutitap flyers and brochures</h2>
-  <p>Printable guides about Kutitap are on the way. Want one when they’re ready?
+  <p>Printable guides about our programmes are on the way. Want one when they’re ready?
      <a href="/contact.php#contact-form">Send us a message</a>.</p>
 </section>
-
-<p class="note">Dates and links can change: check each page for the latest details.</p>
 
 <?php require __DIR__ . '/includes/whats-next.php'; ?>
 <?php require __DIR__ . '/includes/footer.php'; ?>

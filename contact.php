@@ -57,8 +57,19 @@ $topics = [
     'other'   => 'Something else',
 ];
 
+// Allowed choices for "Where do you stream?" (optional). The server only accepts these keys.
+$platforms = [
+    'kumu'     => 'Kumu',
+    'tiktok'   => 'TikTok Live',
+    'facebook' => 'Facebook Live',
+    'youtube'  => 'YouTube',
+    'twitch'   => 'Twitch',
+    'other'    => 'Somewhere else',
+];
+
 // Limits
 const MAX_NAME     = 100;
+const MAX_URL      = 200;
 const MAX_MESSAGE  = 3000;
 const WAIT_SECONDS = 60;     // minimum time between messages from one address
 const THANK_YOU    = 'Thank you! Your message has been sent. We will reply within a few days.';
@@ -97,7 +108,10 @@ $old    = [          // values to put back in the form if there are errors
     'name'    => '',
     'email'   => '',
     'topic'   => textValue($_GET, 'topic'),   // pre-select from links like contact.php?topic=creator
+    'platform' => '',
+    'channel' => '',
     'message' => '',
+    'consent' => false,
 ];
 $sendFailed = false;
 
@@ -109,6 +123,9 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $old['email']   = trim(textValue($_POST, 'email'));
     $old['topic']   = textValue($_POST, 'topic');
     $old['message'] = trim(textValue($_POST, 'message'));
+    $old['platform'] = textValue($_POST, 'platform');
+    $old['channel'] = trim(textValue($_POST, 'channel'));
+    $old['consent'] = textValue($_POST, 'consent') === 'yes';
 
     // SECURITY 1: check the token. hash_equals() compares safely (no timing leaks).
     if ($csrfToken === '' || !hash_equals($csrfToken, textValue($_POST, 'csrf_token'))) {
@@ -139,6 +156,26 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['topic'] = 'Please choose what your message is about.';
     }
 
+    // Optional: where they stream. Empty is fine; anything else must be on the list.
+    if ($old['platform'] !== '' && !array_key_exists($old['platform'], $platforms)) {
+        $errors['platform'] = 'Please choose a platform from the list.';
+    }
+
+    // Optional: channel link. Must be a normal web address (http or https).
+    if ($old['channel'] !== '') {
+        $scheme = strtolower((string) parse_url($old['channel'], PHP_URL_SCHEME));
+        if (mb_strlen($old['channel']) > MAX_URL
+            || !filter_var($old['channel'], FILTER_VALIDATE_URL)
+            || !in_array($scheme, ['http', 'https'], true)) {
+            $errors['channel'] = 'Please enter a full link, like https://kumu.live/yourname.';
+        }
+    }
+
+    // Required: 18+ or a parent/guardian's OK
+    if (!$old['consent']) {
+        $errors['consent'] = 'Please confirm you are 18 or older, or have a parent or guardian’s permission.';
+    }
+
     if ($old['message'] === '') {
         $errors['message'] = 'Please write a message.';
     } elseif (mb_strlen($old['message']) > MAX_MESSAGE) {
@@ -166,6 +203,8 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
             'name'    => $old['name'],
             'email'   => $old['email'],
             'topic'   => $topics[$old['topic']],
+            'platform' => $platforms[$old['platform']] ?? 'Not given',
+            'channel' => $old['channel'] !== '' ? $old['channel'] : 'Not given',
             'message' => $old['message'],
             'ip'      => $ip,
         ]);
@@ -299,6 +338,8 @@ function sendToFormspree(string $formId, array $msg): bool
             'name'     => $msg['name'],
             'email'    => $msg['email'],   // Formspree uses it as the reply-to address
             'topic'    => $msg['topic'],
+            'platform' => $msg['platform'],
+            'channel'  => $msg['channel'],
             'message'  => $msg['message'],
             '_subject' => 'Kutitap website: ' . $msg['topic'],
         ], JSON_UNESCAPED_UNICODE),
@@ -328,7 +369,8 @@ function deliverMessage(array $config, string $formspreeId, string $dir, array $
 
     if (($config['mail_mode'] ?? 'file') === 'mail') {
         $subject = 'Kutitap website: ' . $msg['topic'];
-        $body    = "Name: {$msg['name']}\nEmail: {$msg['email']}\nTopic: {$msg['topic']}\n\n{$msg['message']}\n";
+        $body    = "Name: {$msg['name']}\nEmail: {$msg['email']}\nTopic: {$msg['topic']}\n"
+                 . "Streams on: {$msg['platform']}\nChannel: {$msg['channel']}\n\n{$msg['message']}\n";
         $headers = [
             'From'         => $config['mail_from'],
             'Reply-To'     => $msg['email'],   // safe: validated and checked for line breaks
@@ -393,7 +435,8 @@ require __DIR__ . '/includes/header.php';
   <p class="eyebrow">Message form</p>
   <h2 id="form-heading">Tell us what’s on your mind</h2>
   <p>Fill in the form and pick what your message is about.
-     Streamers who want to work with us: choose “I’m a streamer or creator”.</p>
+     Streamers who want to work with us: choose “I’m a streamer or creator”.
+     You don’t need a big following to apply.</p>
 
   <?php if (!$formAvailable): ?>
     <div class="alert alert-info" role="status">
@@ -459,6 +502,32 @@ require __DIR__ . '/includes/header.php';
       <?php endif; ?>
     </div>
 
+    <div class="form-row">
+      <div class="form-field">
+        <label for="platform">Where do you stream? <span class="optional">(optional)</span></label>
+        <select id="platform" name="platform"
+                <?= isset($errors['platform']) ? 'aria-invalid="true" aria-describedby="platform-error"' : '' ?>>
+          <option value="">Choose one…</option>
+          <?php foreach ($platforms as $key => $label): ?>
+            <option value="<?= e($key) ?>" <?= $old['platform'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
+          <?php endforeach; ?>
+        </select>
+        <?php if (isset($errors['platform'])): ?>
+          <p class="form-error" id="platform-error"><?= e($errors['platform']) ?></p>
+        <?php endif; ?>
+      </div>
+
+      <div class="form-field">
+        <label for="channel">Link to your channel <span class="optional">(optional)</span></label>
+        <input type="url" id="channel" name="channel" inputmode="url" maxlength="<?= MAX_URL ?>"
+               placeholder="https://" value="<?= e($old['channel']) ?>"
+               <?= isset($errors['channel']) ? 'aria-invalid="true" aria-describedby="channel-error"' : '' ?>>
+        <?php if (isset($errors['channel'])): ?>
+          <p class="form-error" id="channel-error"><?= e($errors['channel']) ?></p>
+        <?php endif; ?>
+      </div>
+    </div>
+
     <div class="form-field">
       <label for="message">Message</label>
       <textarea id="message" name="message" required maxlength="<?= MAX_MESSAGE ?>"
@@ -467,6 +536,17 @@ require __DIR__ . '/includes/header.php';
         <p class="form-error" id="message-error"><?= e($errors['message']) ?></p>
       <?php endif; ?>
     </div>
+
+    <div class="form-field form-check">
+      <input type="checkbox" id="consent" name="consent" value="yes" required <?= $old['consent'] ? 'checked' : '' ?>
+             <?= isset($errors['consent']) ? 'aria-invalid="true" aria-describedby="consent-error"' : '' ?>>
+      <label for="consent">I’m 18 or older, or I have a parent or guardian’s permission to send this.</label>
+      <?php if (isset($errors['consent'])): ?>
+        <p class="form-error" id="consent-error"><?= e($errors['consent']) ?></p>
+      <?php endif; ?>
+    </div>
+
+    <p class="note">Only the Kutitap team reads your message. We use your details to reply to you, nothing else.</p>
 
     <button type="submit" class="btn btn-primary">Send message</button>
   </form>
