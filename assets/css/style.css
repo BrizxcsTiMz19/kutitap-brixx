@@ -363,8 +363,7 @@ section { padding-block: 2.75rem; }
 }
 .eyebrow::before { content: "✦ "; }
 
-/* "Basta, one goal lang talaga: tulungan ka." */
-/* Full-width violet band, e.g. "Abangan!" */
+/* Violet call-to-action band, e.g. "Let’s make it twinkle." */
 .cta-band {
   background: var(--color-primary);   /* flat colour: a big gradient here was slow to draw on phones */
   color: var(--color-on-dark);
