@@ -53,6 +53,7 @@ $topics = [
     'creator' => 'I’m a streamer or creator',
     'partner' => 'Brand or business partnership',
     'space'   => 'A Kutitap space (store, tournament, events)',
+    'parent'  => 'I’m a parent or guardian',
     'intern'  => 'Internships',
     'updates' => 'Just keep me updated (no message needed)',
     'other'   => 'Something else',

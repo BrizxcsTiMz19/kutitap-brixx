@@ -31,12 +31,14 @@ const KUTITAP_PROGRAMMES = [
         'name' => 'Alliance de GTK',
         'text' => 'Our streamer collective, also called House of GTK: show feedback, group streams and a crew that cheers you on.',
         'more' => 'Alliance de GTK, or House of GTK, is where Kutitap streamers level up together. It runs as a small non-profit collective, so the focus stays on the streamers.',
+        'facts' => [['Type', 'Non-profit'], ['Live on', 'Kumu'], ['Runs', 'Lakas ng Lima']],
         'list' => [
-            'Feedback on what you stream, from gaming to talk and talent shows',
-            'Group streams organised with other GTK members',
-            'Building on-cam confidence and keeping your chat engaged',
+            'Programme and content consulting: what to stream, and how to shape a show',
+            'Smoother streams: set-up, sound and fewer glitches',
+            'Personal growth: on-cam confidence and keeping your chat engaged',
         ],
         'links' => [
+            ['Lakas ng Lima tournament', '/events.php#lakas-ng-lima'],
             ['Facebook', 'https://www.facebook.com/houseofGTK'],
             ['Instagram', 'https://www.instagram.com/houseofGTK'],
             ['Kumu', 'https://kumu.live/gtk'],
@@ -47,6 +49,12 @@ const KUTITAP_PROGRAMMES = [
         'name' => 'Izar Connect Institute',
         'text' => 'Internships and training run with Izar Connect: real projects, done remotely.',
         'more' => 'Our learning arm. Together with Izar Connect we run a remote joint internship where students work on real projects in marketing, websites, design, e-commerce and more.',
+        'facts' => [['Format', 'Internships'], ['Style', 'Real projects, remote'], ['With', 'Izar Connect']],
+        'list' => [
+            'Learn by doing: you work on real projects, not practice tasks',
+            'A supervisor guides you along the way',
+            'You finish by presenting what you made',
+        ],
         'links' => [
             ['Internship details', '/izar-connect.php'],
         ],
@@ -56,8 +64,9 @@ const KUTITAP_PROGRAMMES = [
         'name' => 'Weekend Palooza',
         'text' => 'A weekend away for creators and friends: performances, games and long dinners.',
         'more' => 'Streaming can be a solo job. Palooza is the opposite: a few days off-screen with the Kutitap crew and friends, with performances and plenty of time to just hang out.',
+        'facts' => [['Editions', '2023 · 2025'], ['Last one', '8–10 Feb 2025'], ['Entry', 'By invitation']],
         'links' => [
-            ['See Palooza on Events', '/events.php#palooza'],
+            ['See the 2025 agenda', '/events.php#palooza'],
         ],
     ],
     [
@@ -65,6 +74,7 @@ const KUTITAP_PROGRAMMES = [
         'name' => 'Homing Heroes Mission',
         'text' => 'Support beyond the screen: helping creators feel at home, on and off camera.',
         'more' => 'Behind every good stream is a creator who is doing okay. Homing Heroes is how we look after the person, not just the channel: a home base and a community to lean on.',
+        'facts' => [['Focus', 'Support beyond the screen'], ['Status', 'Full details soon']],
         'links' => [
             ['Ask us about it', '/contact.php?topic=creator#contact-form'],
         ],
@@ -74,6 +84,7 @@ const KUTITAP_PROGRAMMES = [
         'name' => 'Elite Media Mentors Guild',
         'text' => 'Mentoring that makes creators media-ready, and ready to lead others.',
         'more' => 'Experienced creators guiding newer ones. The Guild focuses on being media-ready (interviews, brand work, public speaking) and on growing into a leader for your own community.',
+        'facts' => [['Focus', 'Media-ready creators'], ['Status', 'Full details soon']],
         'links' => [
             ['Ask about mentoring', '/contact.php?topic=creator#contact-form'],
         ],
@@ -81,8 +92,14 @@ const KUTITAP_PROGRAMMES = [
     [
         'id' => 'mother-tony', 'icon' => '🛍️', 'kind' => 'Shop', 'color' => '#F472B6',
         'name' => 'Mother Tony’s Store',
-        'text' => 'Kutitap’s own online shop: everyday home and personal finds, sold with a smile.',
-        'more' => 'Mother Tony’s Store is Kutitap’s playful side business. Think everyday things for your home and for yourself, sold with a sense of humour.',
+        'text' => 'Kutitap’s own online shop: caps, shades, bags, shoes and other everyday finds.',
+        'more' => 'Mother Tony’s Store is Kutitap’s playful side business, open since 2024. Think everyday things for yourself and your home, sold with a sense of humour.',
+        'facts' => [['Since', '2024'], ['Open on', 'Shopee'], ['Coming to', 'Lazada · FB Marketplace']],
+        'list' => [
+            'Caps and sunglasses',
+            'Bags and shoes',
+            'Other everyday finds for you and your home',
+        ],
         'links' => [
             ['Shop on Shopee', 'https://shopee.ph/mothertony'],
             ['Facebook', 'https://www.facebook.com/mothertony'],
@@ -97,7 +114,17 @@ const LAKAS_NG_LIMA = [
         ['Format', 'Online, teams of five (plus one sub)'],
         ['Slots', '16 teams'],
         ['Dates', 'Next season: to be announced'],
+        ['Register by', 'Until all slots are filled'],
+        ['Hosted with', 'House of GTK'],
     ],
+    // What the captain needs before registering
+    'ready' => [
+        'Five players and a team name (one sub is optional)',
+        'Every player’s ML User ID and Server ID',
+        'Every player’s Kumu username',
+        'About five minutes for the captain to fill in the form',
+    ],
+    'payout' => 'Prize money is sent to the team captain’s account two days after the tournament ends. Only winning captains are asked for payout details.',
     // How to join, in our words
     'steps' => [
         ['Build your squad', 'Five players and a team name. You can add one substitute.'],
@@ -114,15 +141,44 @@ const LAKAS_NG_LIMA = [
     ],
     // House rules, short version
     'rules' => [
-        'A minimum Kumu level applies; invited players can be exempt.',
-        'Play clean: no trash talk in the in-game chat.',
-        'No lobby invites without the organisers’ OK.',
-        'Disputes go to the organisers’ committee, and its decision is final.',
-        'Prize money goes to the team captain after the tournament.',
+        ['Kumu level', 'Every player needs Kumu Mango Level 3 or higher. Players invited by the organisers, or with special circumstances, can be exempt.'],
+        ['Follow the hosts', 'All players follow the hosts’ Kumu accounts before the first match.'],
+        ['Chat off', 'In-game chat stays off. Trash talk by voice or chat during a match means instant disqualification.'],
+        ['Lobbies', 'No lobby invites without the organisers’ OK.'],
+        ['Disputes', 'A three-person committee settles disputes, and its decision is final.'],
+        ['Last word', 'The organisers have the final say on anything the rules don’t cover.'],
     ],
     'links' => [
         ['How to join', 'https://izarconnect.com/kutitap/lakasnglima/howtojoin/'],
         ['Full mechanics', 'https://izarconnect.com/kutitap/lakasnglima/mechanics/'],
         ['Past winners', 'https://izarconnect.com/kutitap/lakasnglima/winners/'],
     ],
+];
+
+// ---------- Weekend Palooza: the creators' getaway ----------
+const PALOOZA = [
+    'facts' => [
+        ['Editions', '2023 · 2025'],
+        ['Last one', '8–10 Feb 2025'],
+        ['Where', 'Bamban, Tarlac'],
+        ['Entry', 'By invitation'],
+        ['Dress code', 'Come as you are'],
+    ],
+    'venue' => 'Don Miguel Bonsai Farm and Private Resort, Bamban, Tarlac',
+    // The 2025 programme, day by day: [time, what]
+    'agenda' => [
+        ['day' => 'Sat', 'date' => '8 Feb', 'title' => 'Arrive and warm up', 'items' => [
+            ['3–5 PM', 'Pool party with a live DJ'],
+            ['Evening', 'Lounge & Legends: Mobile Legends battles and an open stage'],
+        ]],
+        ['day' => 'Sun', 'date' => '9 Feb', 'title' => 'The big night', 'items' => [
+            ['Until 2 PM', 'Dive In & Chill: a slow morning by the pool'],
+            ['Evening', 'The 2025 Soirée, festival theme: singing, dance, spoken poetry and drag'],
+        ]],
+        ['day' => 'Mon', 'date' => '10 Feb', 'title' => 'Goodbyes', 'items' => [
+            ['Morning', 'Cheers to New Beginnings: a farewell brunch'],
+        ]],
+    ],
+    // What people perform on the open stage
+    'acts' => ['🎤 Singing', '💃 Dance', '📜 Spoken poetry', '👠 Drag', '😂 Stand-up', '🎸 Instruments'],
 ];

@@ -61,6 +61,14 @@ require __DIR__ . '/includes/izar-family.php';
   </aside>
 </section>
 
+<!-- TICKER: what we do, scrolling past like a stream's news ticker (decoration; the real list is below) -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <?php $tick = ['Content', 'Personal branding', 'Creator training', 'Talent management', 'Tournaments', 'Open stages', 'Meet-ups', 'A home base'];
+    for ($copy = 0; $copy < 2; $copy++): foreach ($tick as $t): ?><span><?= $t ?></span><?php endforeach; endfor; ?>
+  </div>
+</div>
+
 <!-- SERVICES: a game-style "level up" path -->
 <section id="level-up" aria-labelledby="levels-heading">
   <p class="eyebrow">What we do</p>
@@ -69,12 +77,46 @@ require __DIR__ . '/includes/izar-family.php';
   <?php require __DIR__ . '/includes/levels.php'; ?>
 </section>
 
+<!-- NUMBERS: count up when they scroll into view (main.js); the real numbers are in the HTML -->
+<section class="stats-band" aria-labelledby="stats-heading">
+  <h2 id="stats-heading" class="visually-hidden">Kutitap in numbers</h2>
+  <ul class="stats">
+    <li><b class="stat-num" data-count="1">1</b><b>+</b><span>year helping creators</span></li>
+    <li><b class="stat-num" data-count="6">6</b><span>programmes, one crew</span></li>
+    <li><b class="stat-num" data-count="2">2</b><span>countries we’re registered in</span></li>
+    <li><b class="stat-num" data-count="16">16</b><span>team slots per Lakas ng Lima</span></li>
+  </ul>
+</section>
+
 <!-- PROGRAMMES: the six names, as a channel guide -->
 <section aria-labelledby="channels-heading">
   <p class="eyebrow">Our programmes</p>
   <h2 id="channels-heading">One crew, six channels</h2>
   <p>You might know us by one of these names. Different channels, same people behind them.</p>
   <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
+</section>
+
+<!-- WHO WE WORK WITH: one door for each kind of visitor -->
+<section aria-labelledby="who-heading">
+  <p class="eyebrow">Who we work with</p>
+  <h2 id="who-heading">Pick your door</h2>
+  <ul class="door-grid">
+    <?php
+    $doors = [
+        ['🎥', 'Streamers & creators', 'Want training, a manager or a crew to stream with? Tell us about your channel.', 'Apply as a streamer', '/contact.php?topic=creator#contact-form', '#A799FF'],
+        ['💼', 'Brands & partners', 'Looking for creators to work with, or a partner for an event? Let’s talk.', 'Work with us', '/contact.php?topic=partner#contact-form', '#38BDF8'],
+        ['👪', 'Parents & guardians', 'Your child wants to stream with us? Ask us anything first.', 'Ask a question', '/contact.php?topic=parent#contact-form', '#34D399'],
+        ['🎓', 'Students & interns', 'Learn by doing in the joint internship with Izar Connect.', 'See the internship', '/izar-connect.php', '#FB923C'],
+    ];
+    foreach ($doors as [$icon, $title, $text, $cta, $url, $color]): ?>
+      <li class="door" style="--ch: <?= $color ?>">
+        <span class="door-icon" aria-hidden="true"><?= $icon ?></span>
+        <h3><?= htmlspecialchars($title) ?></h3>
+        <p><?= htmlspecialchars($text) ?></p>
+        <a href="<?= $url ?>"><?= htmlspecialchars($cta) ?> <span aria-hidden="true">→</span></a>
+      </li>
+    <?php endforeach; ?>
+  </ul>
 </section>
 
 <!-- EVENTS: two ticket-style teasers -->
@@ -95,7 +137,7 @@ require __DIR__ . '/includes/izar-family.php';
       <span class="ticket-body">
         <span class="ticket-kind">Getaway · In person</span>
         <strong>Weekend Palooza</strong>
-        <span>The next creators’ weekend is in the works. Date and place coming soon.</span>
+        <span>Pool parties, an open stage and long dinners. The next one is in the works.</span>
       </span>
     </a>
   </div>

@@ -230,7 +230,7 @@
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
   // Not the title screen: it should be visible straight away
-  const items = document.querySelectorAll('main section:not(.title-screen) .card, main .highlight, main .cta-band, main .constellation, main .hub-tile, main .channel, main .feature, main .step, main .country, main .pass, main .levels, main .level, main .ticket, main .quest li, main .scoreboard');
+  const items = document.querySelectorAll('main section:not(.title-screen) .card, main .highlight, main .cta-band, main .constellation, main .hub-tile, main .channel, main .feature, main .step, main .country, main .pass, main .levels, main .level, main .ticket, main .quest li, main .scoreboard, main .stats, main .door-grid, main .rule-grid, main .ready-card, main .agenda, main .fact-chips');
 
   // IntersectionObserver tells us when an item enters the screen,
   // without checking positions on every scroll (which would slow the page).
@@ -268,4 +268,66 @@
   new IntersectionObserver(function (entries) {
     header.classList.toggle('is-scrolled', !entries[0].isIntersecting);
   }).observe(marker);
+})();
+
+
+/* ---------- 6. Day tabs (Palooza agenda on the Events page) ---------- */
+// Without JavaScript every day shows, one after another. With it, the days become
+// tabs: click or use the arrow keys, and only the chosen day shows.
+document.querySelectorAll('[data-tabs]').forEach(function (box) {
+  const tablist = box.querySelector('[role="tablist"]');
+  const tabs = Array.from(box.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
+  if (!tablist || !tabs.length) return;
+
+  function select(index, moveFocus) {
+    tabs.forEach(function (tab, i) {
+      const on = i === index;
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+      tab.tabIndex = on ? 0 : -1;
+      panels[i].hidden = !on;
+    });
+    if (moveFocus) tabs[index].focus();
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { select(i, false); });
+    tab.addEventListener('keydown', function (event) {
+      const keys = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (!(event.key in keys)) return;
+      event.preventDefault();
+      select((keys[event.key] + tabs.length) % tabs.length, true);
+    });
+  });
+
+  tablist.hidden = false;   // show the tab buttons only now that they work
+  select(0, false);
+});
+
+
+/* ---------- 7. Count-up numbers (home page) ---------- */
+// The real number is already in the HTML. When it scrolls into view we briefly
+// count up from 0 to it. Skipped for people who prefer less motion.
+(function () {
+  const numbers = document.querySelectorAll('[data-count]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!numbers.length || reduceMotion || !('IntersectionObserver' in window)) return;
+
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      observer.unobserve(entry.target);
+      const el = entry.target;
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const duration = 900;
+      (function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));   // ease-out
+        if (progress < 1) requestAnimationFrame(tick);
+      })(start);
+    });
+  }, { threshold: 0.6 });
+
+  numbers.forEach(function (el) { observer.observe(el); });
 })();

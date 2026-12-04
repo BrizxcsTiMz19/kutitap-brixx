@@ -39,6 +39,13 @@ function programmeLink(string $label, string $url, string $name): string
     <div>
       <p class="eyebrow"><?= htmlspecialchars($p['kind']) ?></p>
       <h2 id="<?= $p['id'] ?>-heading"><?= htmlspecialchars($p['name']) ?></h2>
+      <?php if (!empty($p['facts'])): ?>
+        <dl class="fact-chips" style="--ch: <?= $p['color'] ?>">
+          <?php foreach ($p['facts'] as [$label, $value]): ?>
+            <div><dt><?= htmlspecialchars($label) ?></dt><dd><?= htmlspecialchars($value) ?></dd></div>
+          <?php endforeach; ?>
+        </dl>
+      <?php endif; ?>
       <p><?= htmlspecialchars($p['more']) ?></p>
 
       <?php if (!empty($p['list'])): ?>
