@@ -627,7 +627,7 @@ $topicChips = [
 </section>
 
 <!-- OTHER WAYS: an envelope, an internship pass and two "registered" stamps -->
-<section class="no-cv" aria-labelledby="get-in-touch">
+<section aria-labelledby="get-in-touch">
   <p class="eyebrow">Other ways</p>
   <h2 id="get-in-touch">Prefer email or just checking us out?</h2>
   <div class="mailroom">

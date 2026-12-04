@@ -2459,7 +2459,7 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 }
 
 /* ---- Contact: "Other ways" as an envelope, a pass and two stamps ---- */
-.mailroom { display: grid; gap: 1.25rem; margin-top: 1.25rem; align-items: stretch; }
+.mailroom { display: grid; gap: 1.25rem; margin-top: 1.25rem; padding: 0 6px 6px 0; align-items: stretch; }   /* padding: room for the card shadows */
 .mailroom h3 { margin: 0.25rem 0 0.5rem; }
 .envelope {
   position: relative;
