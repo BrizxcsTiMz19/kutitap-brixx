@@ -2261,9 +2261,206 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 .postcard-lines i { display: block; border-bottom: 2px solid rgba(27, 21, 48, 0.2); }
 
 
+/* ---- IZAR Connect: night-sky hero with the family in orbit ---- */
+.izar-hero {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  margin-inline: calc(50% - 50vw);
+  padding: 3rem calc(50vw - 50%) 3.5rem;
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+}
+.izar-intro, .orbit-map { position: relative; }
+.izar-hero h1 { margin: 0 0 1rem; font-size: clamp(2.4rem, 8vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; color: var(--color-on-dark); }
+.orbit-map {
+  justify-self: center;
+  width: min(100%, 22rem);
+  aspect-ratio: 1;
+}
+.orbit-ring {
+  position: absolute;
+  inset: 0;
+  border: 2px dashed rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+}
+.orbit-ring.ring-2 { inset: 22%; border-style: solid; border-color: rgba(255, 201, 60, 0.25); }
+.orbit-sun {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 30%;
+  aspect-ratio: 1;
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-radius: 50%;
+  box-shadow: 0 0 0 8px rgba(255, 201, 60, 0.18), 0 0 0 18px rgba(255, 201, 60, 0.08);
+  transform: translate(-50%, -50%);
+}
+.orbit-sun small { margin-top: 0.2rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.15em; }
+.orbit-planet {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28%;
+  aspect-ratio: 1;
+  padding: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--color-ink);
+  background: var(--tile);
+  border: 3px solid var(--color-ink);
+  border-radius: 50%;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35);
+  transform: translate(-50%, -50%);
+  animation: planet-bob 5s ease-in-out infinite;
+}
+.planet-1 { left: 14.6%; top: 14.6%; }
+.planet-2 { left: 85.4%; top: 14.6%; animation-delay: -1.2s; }
+.planet-3 { left: 85.4%; top: 85.4%; animation-delay: -2.5s; }
+.planet-4 { left: 14.6%; top: 85.4%; animation-delay: -3.7s; }
+@keyframes planet-bob {
+  50% { transform: translate(-50%, calc(-50% - 6px)); }
+}
+
+/* ---- IZAR Connect: "three restaurants, one kitchen" picture ---- */
+.kitchen { display: grid; justify-items: center; gap: 0; margin-top: 1.5rem; }
+.kitchen-row { display: grid; gap: 0.6rem; width: 100%; }
+.restaurant {
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-top: 8px solid var(--tile);
+  border-radius: 0.75rem 0.75rem 0.4rem 0.4rem;
+}
+.kitchen-lines { display: none; }
+.kitchen-box {
+  margin-top: 0.9rem;
+  padding: 1rem 1.5rem;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+/* ---- IZAR Connect: internship quick facts and track cards ---- */
+.intern-facts { list-style: none; margin: 1.25rem 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.intern-facts li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 0.9rem;
+}
+.intern-facts b { font-family: var(--font-heading); font-size: 1.4rem; line-height: 1.1; color: var(--color-primary); }
+.intern-facts span { font-size: 0.85rem; color: var(--color-muted); }
+.track-grid { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: 1rem; }
+.track {
+  position: relative;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 4px 4px 0 var(--ch);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.track:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ch); }
+.track-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  background: var(--ch);
+  border: 2px solid var(--color-ink);
+  border-radius: 0.8rem;
+  transform: rotate(-6deg);
+}
+.track h4 { margin: 0 0 0.35rem; font-size: 1.1rem; }
+.track p { margin: 0; }
+
+/* ---- IZAR Connect: an intern's week as a bar chart ---- */
+.week { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem; align-items: end; }
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  min-height: 11rem;
+  padding: 0.5rem 0.2rem;
+  font-size: 0.7rem;
+  text-align: center;
+  line-height: 1.2;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 0.75rem;
+}
+.week-day b { order: 3; font-family: var(--font-heading); font-size: 0.95rem; }
+.week-bar {
+  width: 70%;
+  height: calc(var(--h) * 0.85rem);
+  background: linear-gradient(var(--color-primary), #A799FF);
+  border-radius: 0.4rem 0.4rem 0.15rem 0.15rem;
+}
+.week-day.is-off { border-style: dashed; background: transparent; }
+.week-off { font-weight: 700; color: var(--color-muted); }
+
+/* ---- IZAR Connect: numbered apply steps inside the CTA band ---- */
+.apply-steps { list-style: none; margin: 1.25rem 0; padding: 0; display: grid; gap: 0.75rem; }
+.apply-steps a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  color: var(--color-on-dark);
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.9rem;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.apply-steps a:hover, .apply-steps a:focus-visible { transform: translateY(-2px); background: rgba(255, 255, 255, 0.14); }
+.apply-steps b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  font-family: var(--font-heading);
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+.apply-steps li:last-child a { color: var(--color-ink); background: var(--color-accent); border-color: var(--color-accent); }
+.apply-steps li:last-child b { color: var(--color-accent); background: var(--color-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-planet { animation: none; }
+}
+
 /* Speed: the browser skips styling and laying out page sections until they are near the screen.
    The first screen (title and welcome) is left alone so it shows straight away. */
-main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry):not(.about-hero):not(.guide-hero):not(.events-hero):not(.no-cv) {   /* no-cv: shadows or tilted cards poke outside */   /* loop-band: its corner star and shadow poke outside */
+main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry):not(.about-hero):not(.guide-hero):not(.events-hero):not(.izar-hero):not(.no-cv) {   /* no-cv: shadows or tilted cards poke outside */   /* loop-band: its corner star and shadow poke outside */
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;   /* a guess at the height, so the scroll bar stays steady */
 }
@@ -2273,6 +2470,14 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .hub-grid, .channel-grid, .country-grid, .steps, .ticket-row, .form-row { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
+  .track-grid { grid-template-columns: repeat(2, 1fr); }
+  .intern-facts { grid-template-columns: repeat(4, 1fr); }
+  .kitchen-row { grid-template-columns: repeat(3, 1fr); }
+  .kitchen-lines { display: flex; justify-content: space-around; width: 100%; height: 1.5rem; }
+  .kitchen-lines i { width: 0; border-left: 3px dashed var(--color-ink); }
+  .kitchen-box { margin-top: 0; }
+  .apply-steps { grid-template-columns: repeat(3, 1fr); }
+  .week-day { font-size: 0.8rem; }
   .door-grid, .rule-grid { grid-template-columns: repeat(2, 1fr); }
   .city-grid { grid-template-columns: repeat(2, 1fr); }
   .goal-grid { grid-template-columns: repeat(2, 1fr); }
@@ -2308,6 +2513,8 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .guide-hero { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
   .goal-grid { grid-template-columns: repeat(3, 1fr); }
   .events-hero { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
+  .izar-hero { grid-template-columns: 1.1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
+  .track-grid { grid-template-columns: repeat(3, 1fr); }
   .arena-banner { grid-template-columns: 2fr 3fr; padding: 1.75rem 2rem; }
   .lineup { grid-template-columns: repeat(6, 1fr); }
   .postcard { grid-template-columns: 1fr 1fr; }

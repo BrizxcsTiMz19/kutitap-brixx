@@ -18,23 +18,52 @@ $izar = [
 $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</span>';
 ?>
 <!-- Information summarised from izarconnect.com (December 2026): owner to approve, and re-check before launch -->
+<?php
+// Internship tracks: [icon, name, what you do, colour]
+$tracks = [
+    ['📣', 'Marketing', 'Grow brand visibility and engagement.', '#F472B6'],
+    ['💻', 'Website', 'Build and look after the website: the central hub for online services.', '#38BDF8'],
+    ['📊', 'Administration, Research & Finance', 'Keep communication flowing and research and process data on time.', '#34D399'],
+    ['🎨', 'Graphic & Design', 'Design projects for digital and print.', '#FB923C'],
+    ['🤝', 'Customer Relationship Management', 'Run the CRM system for customer interactions and data.', '#A799FF'],
+    ['🛒', 'E-Commerce', 'Help expand online presence and sales.', '#FFC93C'],
+];
 
-<div class="page-header">
-  <p class="chip"><span aria-hidden="true">✦</span> IZAR Connect</p>
-  <h1>One hub, many stars</h1>
-  <p>Izar Connect links Kutitap with its partner organisations, and it’s home to the Izar Connect Institute:
-     Kutitap’s internships and training.</p>
-</div>
+// Intern working week (Manila time): [day, start, hours]; hours 0 = day off
+$week = [
+    ['Mon', '', 0], ['Tue', '8 PM', 8], ['Wed', '8 PM', 8], ['Thu', '8 PM', 8],
+    ['Fri', '8 PM', 8], ['Sat', '5 PM', 5], ['Sun', '', 0],
+];
+?>
 
-<!-- HUB: the Izar Connect family as tiles around a central hub -->
+<!-- HERO: night sky with Izar in the middle and the family in orbit -->
+<section class="izar-hero" aria-labelledby="izar-heading">
+  <div class="stars" aria-hidden="true"><?= str_repeat('<i></i>', 14) ?></div>
+  <div class="izar-intro">
+    <p class="chip chip-dark"><span aria-hidden="true">✦</span> IZAR Connect</p>
+    <h1 id="izar-heading">One hub, <span class="join-glow">many stars.</span></h1>
+    <p class="guide-lead">Izar Connect links Kutitap with its partner organisations, and it’s home to the
+       Izar Connect Institute: Kutitap’s internships and training.</p>
+    <a class="btn btn-primary" href="<?= $izar['home'] ?>" target="_blank" rel="noopener">Visit Izar Connect ↗<?= $newTab ?></a>
+  </div>
+  <!-- Decoration: the family in orbit (the real list is in the section below) -->
+  <div class="orbit-map" aria-hidden="true">
+    <span class="orbit-ring ring-1"></span>
+    <span class="orbit-ring ring-2"></span>
+    <span class="orbit-sun">✦<small>IZAR</small></span>
+    <span class="orbit-planet planet-1" style="--tile: #34D399">Terraland<br>Europe</span>
+    <span class="orbit-planet planet-2" style="--tile: #FFC93C">Kutitap</span>
+    <span class="orbit-planet planet-3" style="--tile: #F472B6">Tinig UK</span>
+    <span class="orbit-planet planet-4" style="--tile: #A799FF">Joint<br>Internship</span>
+  </div>
+</section>
+
+<!-- HUB: the Izar Connect family as tiles -->
 <section aria-labelledby="family-heading">
+  <p class="eyebrow">Meet the family</p>
+  <h2 id="family-heading">The Izar Connect family</h2>
+  <p>Three organisations and one shared internship, all reachable from one hub.</p>
   <div class="hub">
-    <div class="hub-center">
-      <p class="hub-badge" aria-hidden="true">✦ IZAR</p>
-      <h2 id="family-heading">The Izar Connect family</h2>
-      <p>Three organisations and one shared internship, all reachable from one hub.</p>
-      <a class="btn btn-primary" href="<?= $izar['home'] ?>" target="_blank" rel="noopener">Visit Izar Connect ↗<?= $newTab ?></a>
-    </div>
     <div class="hub-grid">
       <?php foreach (IZAR_FAMILY as $member): ?>
         <article class="hub-tile" style="--tile: <?= $member['color'] ?>">
@@ -56,22 +85,35 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
   <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
 </section>
 
-<section class="split" aria-labelledby="institute">
-  <div>
-    <p class="eyebrow">Izar Connect Institute</p>
-    <h2 id="institute">Kutitap’s home for internships</h2>
-    <p>Kutitap’s internships and training are run together with Izar Connect, through the Izar Connect Institute.
-       Interns join one shared programme with Terraland Europe and Tinig UK.</p>
-  </div>
-  <div class="highlight">
-    <h3>3 restaurants, 1 kitchen</h3>
-    <p>The joint internship works like three restaurants sharing one kitchen: the three organisations share one internship programme, so everyone gets more for less.</p>
+<!-- THE KITCHEN: three organisations, one shared internship -->
+<section aria-labelledby="institute">
+  <p class="eyebrow">Izar Connect Institute</p>
+  <h2 id="institute">Three restaurants, one kitchen</h2>
+  <p>Kutitap’s internships and training run together with Izar Connect, through the Izar Connect Institute.
+     It works like three restaurants sharing one kitchen: the three organisations share one internship
+     programme, so everyone gets more for less.</p>
+  <div class="kitchen" aria-hidden="true">
+    <div class="kitchen-row">
+      <span class="restaurant" style="--tile: #34D399">🏡 Terraland Europe</span>
+      <span class="restaurant" style="--tile: #FFC93C">✦ Kutitap Collective</span>
+      <span class="restaurant" style="--tile: #F472B6">🎙️ Tinig UK</span>
+    </div>
+    <span class="kitchen-lines"><i></i><i></i><i></i></span>
+    <span class="kitchen-box">👩‍🍳 One kitchen: the Joint Internship Program</span>
   </div>
 </section>
 
-<section aria-labelledby="joint-internship">
+<section class="no-cv" aria-labelledby="joint-internship">
   <p class="eyebrow">The Joint Internship Program</p>
   <h2 id="joint-internship">Terraland Europe × Kutitap Collective × Tinig UK</h2>
+
+  <ul class="intern-facts">
+    <li><b>Remote</b><span>run mainly online</span></li>
+    <li><b>8+ weeks</b><span>minimum commitment</span></li>
+    <li><b>6 tracks</b><span>to choose from</span></li>
+    <li><b>Unpaid</b><span>for experience and growth</span></li>
+  </ul>
+
   <ul class="check-list">
     <li>Open to everyone, and run mainly online: you work remotely.</li>
     <li>Real projects across marketing, websites, e-commerce, administration, research and customer relationships.</li>
@@ -80,14 +122,15 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
   </ul>
 
   <h3>Internship tracks</h3>
-  <div class="card-grid">
-    <article class="card"><h4>Marketing</h4><p>Grow brand visibility and engagement.</p></article>
-    <article class="card"><h4>Website</h4><p>Build and look after the website: the central hub for online services.</p></article>
-    <article class="card"><h4>Administration, Research &amp; Finance</h4><p>Keep communication flowing and research and process data on time.</p></article>
-    <article class="card"><h4>Graphic &amp; Design</h4><p>Design projects for digital and print.</p></article>
-    <article class="card"><h4>Customer Relationship Management</h4><p>Run the CRM system for customer interactions and data.</p></article>
-    <article class="card"><h4>E-Commerce</h4><p>Help expand online presence and sales.</p></article>
-  </div>
+  <ul class="track-grid">
+    <?php foreach ($tracks as [$icon, $name, $text, $color]): ?>
+      <li class="track" style="--ch: <?= $color ?>">
+        <span class="track-icon" aria-hidden="true"><?= $icon ?></span>
+        <h4><?= htmlspecialchars($name) ?></h4>
+        <p><?= htmlspecialchars($text) ?></p>
+      </li>
+    <?php endforeach; ?>
+  </ul>
   <p><a class="tap-link" href="<?= $izar['program'] ?>" target="_blank" rel="noopener">Full track details and job descriptions ↗<?= $newTab ?></a></p>
 </section>
 
@@ -98,9 +141,24 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
     <li>Your university must allow virtual (online) internships.</li>
     <li>You can commit to <strong>at least 8 weeks</strong>.</li>
     <li>You’re flexible with your schedule, and you pass an assessment and an interview.</li>
-    <li><strong>Working hours (Manila time):</strong> Tuesday to Friday, 8 hours from 8 PM; Saturday, 5 hours from 5 PM. Sunday and Monday off.</li>
     <li>You have a computer for video meetings, internet, basic software like MS Office, and a phone that runs WhatsApp, Viber and Telegram.</li>
   </ul>
+
+  <h3>An intern’s week <span class="optional">(Manila time)</span></h3>
+  <ol class="week" aria-label="Working hours, Manila time">
+    <?php foreach ($week as [$day, $start, $hours]): ?>
+      <li class="week-day<?= $hours ? '' : ' is-off' ?>">
+        <b><?= $day ?></b>
+        <?php if ($hours): ?>
+          <span class="week-bar" style="--h: <?= $hours ?>" aria-hidden="true"></span>
+          <span><?= $hours ?> h from <?= $start ?></span>
+        <?php else: ?>
+          <span class="week-off">Day off</span>
+        <?php endif; ?>
+      </li>
+    <?php endforeach; ?>
+  </ol>
+
   <p class="note">Some universities have their own arrangement: check the full eligibility page before applying.</p>
   <p><a class="tap-link" href="<?= $izar['eligibility'] ?>" target="_blank" rel="noopener">Full eligibility criteria ↗<?= $newTab ?></a></p>
 </section>
@@ -108,11 +166,12 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
 <div class="cta-band">
   <p class="eyebrow">How to apply</p>
   <h2>Ready to join the internship?</h2>
-  <p>Read the programme information and eligibility first, then fill in the application form on Izar Connect.</p>
-  <div class="btn-group">
-    <a class="btn btn-primary" href="<?= $izar['apply'] ?>" target="_blank" rel="noopener">Apply on Izar Connect ↗<?= $newTab ?></a>
-    <a href="<?= $izar['internship'] ?>" target="_blank" rel="noopener">View the joint internship ↗<?= $newTab ?></a>
-  </div>
+  <ol class="apply-steps">
+    <li><a href="<?= $izar['program'] ?>" target="_blank" rel="noopener"><b>1</b> Read the programme ↗<?= $newTab ?></a></li>
+    <li><a href="<?= $izar['eligibility'] ?>" target="_blank" rel="noopener"><b>2</b> Check you’re eligible ↗<?= $newTab ?></a></li>
+    <li><a href="<?= $izar['apply'] ?>" target="_blank" rel="noopener"><b>3</b> Apply on Izar Connect ↗<?= $newTab ?></a></li>
+  </ol>
+  <p><a href="<?= $izar['internship'] ?>" target="_blank" rel="noopener">View the joint internship ↗<?= $newTab ?></a></p>
 </div>
 
 <section aria-labelledby="questions">
