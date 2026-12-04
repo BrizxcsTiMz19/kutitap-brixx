@@ -715,7 +715,7 @@ textarea { min-height: 8rem; resize: vertical; }
   to   { opacity: 1;    transform: none; }
 }
 
-/* ---- Constellation: the five Kutitap spaces as stars joined by lines ---- */
+/* ---- Constellation: Kutitap's spaces as stars joined by lines ---- */
 .constellation {
   margin-block: 1rem 2rem;
   padding: 1.5rem;
@@ -993,6 +993,16 @@ textarea { min-height: 8rem; resize: vertical; }
 .event-facts dt { font-size: 0.85rem; font-weight: 700; color: var(--color-muted); }
 .event-facts dd { margin: 0; font-weight: 700; }
 
+/* "Coming soon" box at the end of Kutitap World */
+.soon {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius);
+}
+.soon h2 { margin-top: 0; }
+.soon + .note { margin-top: 1rem; }
+
 /* ---- About: steps, promise quote, countries, space links ---- */
 .steps { list-style: none; counter-reset: step; margin: 1.5rem 0 0; padding: 0; display: grid; gap: var(--space); }
 .step {
@@ -1098,9 +1108,7 @@ textarea { min-height: 8rem; resize: vertical; }
   .card-grid { grid-template-columns: repeat(3, 1fr); }
   .hub { padding: 2.5rem; }
   .hub-grid { grid-template-columns: repeat(4, 1fr); }
-  .channel-grid { grid-template-columns: repeat(6, 1fr); }
-  .channel { grid-column: span 2; }                   /* 3 tiles on the first row... */
-  .channel:nth-child(n + 4) { grid-column: span 3; }  /* ...and 2 wider ones below */
+  .channel-grid { grid-template-columns: repeat(4, 1fr); }
   .steps { grid-template-columns: repeat(4, 1fr); }
   .family-strip { grid-template-columns: 1fr 1fr auto; gap: 2rem; }
   .feature { grid-template-columns: 2fr 3fr; gap: 2.5rem; }

@@ -47,11 +47,11 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
   </div>
 </section>
 
-<!-- KUTITAP: Kutitap's own spaces on Izar Connect -->
+<!-- KUTITAP: what Kutitap runs -->
 <section aria-labelledby="kutitap-world">
-  <p class="eyebrow">Kutitap on Izar Connect</p>
+  <p class="eyebrow">Kutitap in the family</p>
   <h2 id="kutitap-world">Step into the Kutitap world</h2>
-  <p>On Izar Connect, Kutitap is a talent-centric agency that nurtures and represents live streamers. These are its spaces:</p>
+  <p>Kutitap is the family member for live streamers. Here’s what we run:</p>
   <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
 </section>
 

@@ -5,7 +5,7 @@
   <div class="container footer-inner">
     <div>
       <p class="footer-brand"><span aria-hidden="true">✦</span> <?= SITE_NAME ?></p>
-      <p>A talent-centric agency for live streamers.</p>
+      <p>Helping live streamers shine.</p>
       <p>Part of the <a href="/izar-connect.php">Izar Connect</a> family.</p>
     </div>
 

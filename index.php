@@ -1,10 +1,10 @@
 <?php
-$pageTitle = 'A talent-centric agency for live streamers';
-$pageDescription = 'Kutitap Collective is a talent-centric agency that nurtures and represents live streamers. Explore Kutitap World: Mother Tony’s Store, House of GTK, Lakas ng Lima, Weekend Palooza and more.';
+$pageTitle = 'Helping live streamers shine';
+$pageDescription = 'Kutitap Collective coaches, represents and connects live streamers. Grow with House of GTK, play in Lakas ng Lima, meet up at Weekend Palooza and shop at Mother Tony’s Store.';
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/izar-family.php';
 ?>
-<!-- Kutitap Collective information (based on izarconnect.com/kutitap/): owner to approve before launch -->
+<!-- Kutitap Collective home page: our own wording. Owner to approve before launch -->
 
 <!-- TITLE SCREEN: one full window with only the site name on a twinkling night sky.
      ("Kutitap" means "twinkle", so the stars are the theme.) -->
@@ -39,8 +39,8 @@ require __DIR__ . '/includes/izar-family.php';
         <span class="word" style="--i: <?= $i ?>"><?= $word ?></span>
       <?php endforeach; ?>
     </h2>
-    <p class="lead">Kutitap Collective is a talent-centric agency specialising in nurturing and representing
-       live streamers. From the first stream to the big stage, we help creators find their spark and keep it shining.</p>
+    <p class="lead">Kutitap Collective is a team for live streamers. We coach new talent, look after the creators
+       we represent, and build fun spaces where streamers and their fans can meet.</p>
     <div class="btn-group">
       <a class="btn btn-primary" href="/kutitap-world.php">Explore Kutitap World</a>
       <a class="btn btn-outline" href="/about.php">About us</a>
@@ -54,7 +54,7 @@ require __DIR__ . '/includes/izar-family.php';
       <div><dt>Registered</dt><dd>Philippines (SEC) &amp; United Kingdom</dd></div>
       <div><dt>UK company no.</dt><dd><a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">15636941<span class="visually-hidden"> on Companies House (opens in a new tab)</span></a></dd></div>
       <div><dt>Family</dt><dd>Izar Connect</dd></div>
-      <div><dt>Spaces</dt><dd><?= count(KUTITAP_SPACES) ?> and counting</dd></div>
+      <div><dt>Channels</dt><dd>Grow · Play · Meet · Shop</dd></div>
     </dl>
     <p class="pass-code" aria-hidden="true">KTP ✦ <?= date('Y') ?></p>
   </aside>
@@ -78,11 +78,11 @@ require __DIR__ . '/includes/izar-family.php';
   </div>
 </section>
 
-<!-- KUTITAP WORLD: the five spaces as a channel guide -->
+<!-- KUTITAP WORLD: what Kutitap runs, as a channel guide -->
 <section aria-labelledby="channels-heading">
   <p class="eyebrow">Kutitap World</p>
-  <h2 id="channels-heading">Five channels to tune in to</h2>
-  <p>Shop, read, play, grow and meet: every Kutitap space has its own home on Izar Connect.</p>
+  <h2 id="channels-heading">What’s on at Kutitap</h2>
+  <p>Grow, play, meet or shop: pick a channel.</p>
   <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
 </section>
 

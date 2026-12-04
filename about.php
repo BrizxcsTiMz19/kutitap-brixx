@@ -1,6 +1,6 @@
 <?php
 $pageTitle = 'About Us';
-$pageDescription = 'Kutitap Collective is a talent-centric agency specialising in nurturing and representing live streamers, registered in the Philippines and the United Kingdom.';
+$pageDescription = 'Meet Kutitap Collective: we help live streamers find their spark and keep it shining. Registered in the Philippines and the United Kingdom.';
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/izar-family.php';
 
@@ -12,12 +12,12 @@ $steps = [
     ['Get represented',     'We look after our talents and the opportunities that come their way.'],
 ];
 ?>
-<!-- Kutitap Collective information (based on izarconnect.com/kutitap/): owner to approve before launch -->
+<!-- About Kutitap Collective: our own wording. Owner to approve before launch -->
 
 <div class="page-header">
   <p class="chip"><span aria-hidden="true">✦</span> About Us</p>
   <h1>Meet Kutitap Collective</h1>
-  <p>A talent-centric agency specialising in nurturing and representing live streamers.</p>
+  <p>We help live streamers find their spark, and keep it shining.</p>
 </div>
 
 <section class="split" aria-labelledby="story-heading">
@@ -26,8 +26,8 @@ $steps = [
     <h2 id="story-heading">Named after a twinkle</h2>
     <p><em>Kutitap</em> is a Filipino word for a twinkle, the small flash of light you notice in a dark sky.
        That’s how we see streamers: each one has a spark, and our job is to help it shine brighter.</p>
-    <p>Kutitap Collective focuses on live streamers and content creators. Around that work we run a family of spaces:
-       a shop, a gaming tournament, a streamer collective, a creators’ weekend and a resource corner.</p>
+    <p>Kutitap Collective works with live streamers and content creators. Around that work we run our own spaces:
+       a streamer collective, a gaming tournament, a creators’ weekend and a small online shop.</p>
   </div>
   <blockquote class="quote-card">
     <p>Every streamer has a spark. We’re here to help it twinkle.</p>
