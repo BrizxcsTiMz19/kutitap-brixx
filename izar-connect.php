@@ -2,6 +2,7 @@
 $pageTitle = 'IZAR Connect';
 $pageDescription = 'The Izar Connect Institute: internships and training, run by Kutitap Collective with Izar Connect. Joint internship tracks, who can apply and how.';
 require __DIR__ . '/includes/header.php';
+require __DIR__ . '/includes/izar-family.php';
 
 // Izar Connect's official pages (details below were taken from these; check them for the latest)
 $izar = [
@@ -19,20 +20,47 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
 
 <div class="page-header">
   <p class="chip"><span aria-hidden="true">✦</span> IZAR Connect</p>
-  <h1>Internships and training, run with Izar Connect.</h1>
-  <p>The Izar Connect Institute is one of Kutitap’s many faces: our home for internships and training.</p>
+  <h1>One hub, many stars</h1>
+  <p>Izar Connect links Kutitap with its partner organisations, and it’s home to the Izar Connect Institute:
+     Kutitap’s internships and training.</p>
 </div>
+
+<!-- HUB: the Izar Connect family as tiles around a central hub -->
+<section aria-labelledby="family-heading">
+  <div class="hub">
+    <div class="hub-center">
+      <p class="hub-badge" aria-hidden="true">✦ IZAR</p>
+      <h2 id="family-heading">The Izar Connect family</h2>
+      <p>Three organisations and one shared internship, all reachable from one hub.</p>
+      <a class="btn btn-primary" href="<?= $izar['home'] ?>" target="_blank" rel="noopener">Visit Izar Connect ↗<?= $newTab ?></a>
+    </div>
+    <div class="hub-grid">
+      <?php foreach (IZAR_FAMILY as $member): ?>
+        <article class="hub-tile" style="--tile: <?= $member['color'] ?>">
+          <p class="hub-tag"><?= htmlspecialchars($member['tag']) ?></p>
+          <h3><?= htmlspecialchars($member['name']) ?></h3>
+          <p><?= htmlspecialchars($member['text']) ?></p>
+          <a href="<?= htmlspecialchars($member['url']) ?>" target="_blank" rel="noopener">Visit<span class="visually-hidden"> <?= htmlspecialchars($member['name']) ?> (opens izarconnect.com in a new tab)</span> ↗</a>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
+<!-- KUTITAP: Kutitap's own spaces on Izar Connect -->
+<section aria-labelledby="kutitap-world">
+  <p class="eyebrow">Kutitap on Izar Connect</p>
+  <h2 id="kutitap-world">Step into the Kutitap world</h2>
+  <p>On Izar Connect, Kutitap is a talent-centric agency that nurtures and represents live streamers. These are its spaces:</p>
+  <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
+</section>
 
 <section class="split" aria-labelledby="institute">
   <div>
     <p class="eyebrow">Izar Connect Institute</p>
-    <h2 id="institute">Part of the Izar Connect family.</h2>
-    <p>Izar Connect brings together a small group of organisations: <strong>Kutitap Collective</strong>,
-       <strong>Terraland Europe</strong> (a boutique advisory company rooted in the UK, with operations in the Philippines)
-       and <strong>Tinig UK</strong>. On Izar Connect, Kutitap is described as a talent-centric agency
-       that nurtures and represents live streamers.</p>
-    <p>Kutitap’s internships and training are run together with Izar Connect, through the Izar Connect Institute.</p>
-    <a href="<?= $izar['kutitap'] ?>" target="_blank" rel="noopener">Kutitap on Izar Connect ↗<?= $newTab ?></a>
+    <h2 id="institute">Kutitap’s home for internships</h2>
+    <p>Kutitap’s internships and training are run together with Izar Connect, through the Izar Connect Institute.
+       Interns join one shared programme with Terraland Europe and Tinig UK.</p>
   </div>
   <div class="highlight">
     <h3>3 restaurants, 1 kitchen</h3>

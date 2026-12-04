@@ -4,6 +4,7 @@ $pageDescription = 'Kutitap Collective trains, manages and supports Filipino liv
 require __DIR__ . '/includes/header.php';
 require __DIR__ . '/includes/services-list.php';
 require __DIR__ . '/includes/initiatives-list.php';
+require __DIR__ . '/includes/izar-family.php';
 ?>
 <!-- Kutitap Collective information: owner to approve before launch -->
 
@@ -13,7 +14,7 @@ require __DIR__ . '/includes/initiatives-list.php';
   <div class="stars" aria-hidden="true"><?= str_repeat('<i></i>', 14) ?></div>
   <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
   <div class="hero-text">
-    <p class="chip"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE NA!</span> Talent development for live streamers &amp; creators</p>
+    <p class="chip"><span aria-hidden="true">✦</span> Talent development for live streamers &amp; creators</p>
     <h1>
       <?php
       // Each word in its own span so they can appear one after another (see .word in style.css)
@@ -98,6 +99,14 @@ require __DIR__ . '/includes/initiatives-list.php';
       <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a>
     </article>
   </div>
+</section>
+
+<section aria-labelledby="world-heading">
+  <p class="eyebrow">The Kutitap world</p>
+  <h2 id="world-heading">Shop, play, learn and unwind</h2>
+  <p>Beyond streaming, these Kutitap spaces live on Izar Connect:</p>
+  <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
+  <p><a href="/izar-connect.php">Meet the whole Izar Connect family →</a></p>
 </section>
 
 <?php require __DIR__ . '/includes/whats-next.php'; ?>

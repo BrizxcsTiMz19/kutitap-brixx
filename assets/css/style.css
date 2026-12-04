@@ -526,40 +526,6 @@ textarea { min-height: 8rem; resize: vertical; }
 /* Only "transform" and "opacity" are animated: the browser can do those on the
    graphics chip, so they stay smooth and don't slow the page (Lighthouse). */
 
-/* "● LIVE NA!" badge: red dot with a ring that pulses out, like a live stream */
-.live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin-right: 0.35rem;
-  padding: 0.1rem 0.55rem;
-  background: var(--color-ink);
-  color: var(--color-on-dark);
-  border-radius: 999px;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-}
-.live-dot {
-  position: relative;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 50%;
-  background: #F43F5E;
-}
-.live-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: inherit;
-  animation: live-ping 1.6s ease-out infinite;
-}
-@keyframes live-ping {
-  from { transform: scale(1);   opacity: 0.75; }
-  to   { transform: scale(2.8); opacity: 0; }
-}
-
 /* Yellow highlighter that sweeps under a word, e.g. "bida" */
 .marker {
   position: relative;
@@ -726,10 +692,84 @@ textarea { min-height: 8rem; resize: vertical; }
 .constellation line:nth-of-type(5) { transition-delay: 1.4s; }
 .constellation.reveal circle { transition-delay: calc(var(--n, 0) * 0.3s); }   /* --n set per star in the HTML */
 
+/* ---- Izar Connect hub: a dark panel with the family as coloured tiles ---- */
+.hub {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.75rem 1.25rem;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  border-radius: var(--radius);
+}
+.hub h2, .hub h3 { color: var(--color-on-dark); }
+.hub-center { text-align: center; }
+.hub-center p { margin-inline: auto; max-width: 32rem; }
+.hub-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-heading, inherit);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-radius: 50%;
+  outline: 2px dashed var(--color-accent);
+  outline-offset: 6px;
+}
+.hub-grid { display: grid; gap: 1rem; }
+.hub-tile {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem;
+  background: rgba(255, 255, 255, 0.06);
+  border-top: 4px solid var(--tile, var(--color-accent));
+  border-radius: var(--radius-sm);
+  transition: transform 0.2s ease;
+}
+.hub-tile:hover { transform: translateY(-4px); }
+.hub-tile h3 { margin: 0 0 0.4rem; font-size: 1.15rem; }
+.hub-tile p { margin: 0 0 0.75rem; }
+.hub-tile .hub-tag { font-size: 0.85rem; font-weight: 700; color: var(--tile, var(--color-accent)); }
+.hub-tile a { margin-top: auto; font-weight: 700; color: var(--color-on-dark); }
+
+/* ---- Kutitap world: Kutitap's spaces as cards with a big icon ---- */
+.space-grid { display: grid; gap: var(--space); margin-top: 1.25rem; }
+.space-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+  transition: transform 0.2s ease;
+}
+.space-card:hover { transform: translateY(-4px); }
+.space-card:hover .space-icon { animation: wiggle 0.5s ease; }
+.space-card h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
+.space-card p { margin: 0 0 0.5rem; }
+.space-card a { font-weight: 700; }
+.space-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  font-size: 1.5rem;
+  background: var(--color-soft);
+  border-radius: 50%;
+}
+
 
 /* ---------- 10. Tablet (600px and up) ---------- */
 @media (min-width: 600px) {
   .card-grid { grid-template-columns: repeat(2, 1fr); }
+  .hub-grid, .space-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 
@@ -749,6 +789,9 @@ textarea { min-height: 8rem; resize: vertical; }
   .js .main-nav a { padding: 0.4rem 0.8rem; }
 
   .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .hub { padding: 2.5rem; }
+  .hub-grid { grid-template-columns: repeat(4, 1fr); }
+  .space-grid { grid-template-columns: repeat(3, 1fr); }
 
   .footer-inner {
     grid-template-columns: 1fr 1fr;
