@@ -516,7 +516,51 @@ textarea { min-height: 8rem; resize: vertical; }
 .site-footer a { color: var(--color-on-dark); }
 .site-footer a:hover { color: var(--color-accent); }
 .site-footer p { margin: 0; }
-.copyright { opacity: 0.85; }
+.copyright { opacity: 0.85; padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+.footer-col ul { flex-direction: column; gap: 0.4rem; }
+.footer-heading {
+  margin-bottom: 0.6rem !important;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* ---- Contact: quick answers (FAQ), built on <details> so it works without JavaScript ---- */
+.faq { display: grid; gap: 0.75rem; max-width: 48rem; margin-top: 1.25rem; }
+.faq-item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 6px solid var(--color-primary);
+  border-radius: var(--radius);
+}
+.faq-item summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  list-style: none;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {           /* a star that turns when the answer opens */
+  content: "✦";
+  flex: none;
+  color: var(--color-primary);
+  transition: transform 0.2s ease;
+}
+.faq-item[open] summary::after { transform: rotate(135deg); }
+.faq-item summary:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; border-radius: var(--radius); }
+.faq-item p { margin: 0; padding: 0 1.25rem 1.1rem; }
+
+/* ---- About: how to say "Kutitap" ---- */
+.say-it { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem; margin: 0 0 1rem; padding: 0.4rem 0.9rem;
+  background: var(--color-surface); border: 1px dashed var(--color-primary); border-radius: 999px; }
+.say-it b { font-family: var(--font-heading); font-size: 1.15rem; color: var(--color-primary); letter-spacing: 0.05em; }
+.say-it span { color: var(--color-muted); font-size: 0.95rem; }
 
 
 /* ---------- 9. Mobile menu and back-to-top (need JavaScript) ---------- */
@@ -1252,6 +1296,8 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 @media (min-width: 600px) {
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .hub-grid, .channel-grid, .country-grid, .steps, .ticket-row, .form-row { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .copyright { grid-column: 1 / -1; }
   .channel-screen { aspect-ratio: 16 / 9; }
 }
 
@@ -1291,7 +1337,7 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
   .feature:nth-of-type(odd) .feature-screen { order: 2; }
 
   .footer-inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
     align-items: start;
     gap: 1.5rem 3rem;
   }

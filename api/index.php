@@ -22,6 +22,7 @@ $routes = [
     '/events.php'       => 'events.php',
     '/izar-connect.php' => 'izar-connect.php',
     '/contact.php'      => 'contact.php',
+    '/privacy.php'      => 'privacy.php',
     '/sitemap.xml'   => 'sitemap.php',
     '/robots.txt'    => 'robots.php',
 ];

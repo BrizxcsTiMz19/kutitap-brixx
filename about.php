@@ -23,6 +23,7 @@ $values = [
   <div>
     <p class="eyebrow">Our story</p>
     <h2 id="story-heading">Named after a twinkle</h2>
+    <p class="say-it"><b lang="fil">ku·ti·tap</b> <span>say it “koo-tee-tap”</span></p>
     <p><em>Kutitap</em> is a Filipino word for a twinkle, the small flash of light you notice in a dark sky.
        That’s how we see streamers: each one has a spark, and our job is to help it shine brighter.</p>
     <p>For more than a year we’ve worked with live streamers and content creators on their content,

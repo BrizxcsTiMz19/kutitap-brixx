@@ -80,7 +80,8 @@
       return value === '' ? 'Please choose what your message is about.' : '';
     },
     message(value) {
-      if (value === '') return 'Please write a message.';
+      // Not needed when the topic is "Just keep me updated"
+      if (value === '' && form.elements.topic.value !== 'updates') return 'Please write a message.';
       if (length(value) > MAX_MESSAGE) return `Message must be ${MAX_MESSAGE} characters or fewer.`;
       return '';
     },
@@ -168,6 +169,13 @@
     field.addEventListener(eventName, function () {
       if (field.getAttribute('aria-invalid') === 'true') checkField(field);
     });
+  });
+
+  // Switching the topic to "Just keep me updated" makes the message optional:
+  // clear a "Please write a message" error that no longer applies.
+  form.elements.topic.addEventListener('change', function () {
+    const message = form.elements.message;
+    if (message.getAttribute('aria-invalid') === 'true') checkField(message);
   });
 })();
 

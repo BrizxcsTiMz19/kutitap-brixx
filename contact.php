@@ -54,6 +54,7 @@ $topics = [
     'partner' => 'Brand or business partnership',
     'space'   => 'A Kutitap space (store, tournament, events)',
     'intern'  => 'Internships',
+    'updates' => 'Just keep me updated (no message needed)',
     'other'   => 'Something else',
 ];
 
@@ -65,6 +66,15 @@ $platforms = [
     'youtube'  => 'YouTube',
     'twitch'   => 'Twitch',
     'other'    => 'Somewhere else',
+];
+
+// Allowed choices for "What do you stream?" (optional).
+$contentTypes = [
+    'gaming'    => 'Gaming',
+    'music'     => 'Music and performance',
+    'talk'      => 'Talk, chat and variety',
+    'lifestyle' => 'Lifestyle and IRL',
+    'other'     => 'Something else',
 ];
 
 // Limits
@@ -109,6 +119,7 @@ $old    = [          // values to put back in the form if there are errors
     'email'   => '',
     'topic'   => textValue($_GET, 'topic'),   // pre-select from links like contact.php?topic=creator
     'platform' => '',
+    'content' => '',
     'channel' => '',
     'message' => '',
     'consent' => false,
@@ -124,6 +135,7 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $old['topic']   = textValue($_POST, 'topic');
     $old['message'] = trim(textValue($_POST, 'message'));
     $old['platform'] = textValue($_POST, 'platform');
+    $old['content'] = textValue($_POST, 'content');
     $old['channel'] = trim(textValue($_POST, 'channel'));
     $old['consent'] = textValue($_POST, 'consent') === 'yes';
 
@@ -161,6 +173,11 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['platform'] = 'Please choose a platform from the list.';
     }
 
+    // Optional: what they stream. Empty is fine; anything else must be on the list.
+    if ($old['content'] !== '' && !array_key_exists($old['content'], $contentTypes)) {
+        $errors['content'] = 'Please choose what you stream from the list.';
+    }
+
     // Optional: channel link. Must be a normal web address (http or https).
     if ($old['channel'] !== '') {
         $scheme = strtolower((string) parse_url($old['channel'], PHP_URL_SCHEME));
@@ -176,7 +193,8 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors['consent'] = 'Please confirm you are 18 or older, or have a parent or guardian’s permission.';
     }
 
-    if ($old['message'] === '') {
+    // A message is needed, except for "Just keep me updated"
+    if ($old['message'] === '' && $old['topic'] !== 'updates') {
         $errors['message'] = 'Please write a message.';
     } elseif (mb_strlen($old['message']) > MAX_MESSAGE) {
         $errors['message'] = 'Message must be ' . MAX_MESSAGE . ' characters or fewer.';
@@ -204,8 +222,9 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
             'email'   => $old['email'],
             'topic'   => $topics[$old['topic']],
             'platform' => $platforms[$old['platform']] ?? 'Not given',
+            'content' => $contentTypes[$old['content']] ?? 'Not given',
             'channel' => $old['channel'] !== '' ? $old['channel'] : 'Not given',
-            'message' => $old['message'],
+            'message' => $old['message'] !== '' ? $old['message'] : '(No message: wants updates)',
             'ip'      => $ip,
         ]);
 
@@ -339,6 +358,7 @@ function sendToFormspree(string $formId, array $msg): bool
             'email'    => $msg['email'],   // Formspree uses it as the reply-to address
             'topic'    => $msg['topic'],
             'platform' => $msg['platform'],
+            'streams'  => $msg['content'],
             'channel'  => $msg['channel'],
             'message'  => $msg['message'],
             '_subject' => 'Kutitap website: ' . $msg['topic'],
@@ -370,7 +390,7 @@ function deliverMessage(array $config, string $formspreeId, string $dir, array $
     if (($config['mail_mode'] ?? 'file') === 'mail') {
         $subject = 'Kutitap website: ' . $msg['topic'];
         $body    = "Name: {$msg['name']}\nEmail: {$msg['email']}\nTopic: {$msg['topic']}\n"
-                 . "Streams on: {$msg['platform']}\nChannel: {$msg['channel']}\n\n{$msg['message']}\n";
+                 . "Streams on: {$msg['platform']}\nStreams: {$msg['content']}\nChannel: {$msg['channel']}\n\n{$msg['message']}\n";
         $headers = [
             'From'         => $config['mail_from'],
             'Reply-To'     => $msg['email'],   // safe: validated and checked for line breaks
@@ -396,6 +416,22 @@ function e(string $value): string
 $pageTitle = 'Contact Us';
 $pageDescription = 'Get in touch with Kutitap Collective at hello@kutitap.org, or sign up for updates on workshops, events and applications.';
 require __DIR__ . '/includes/header.php';
+
+// Quick answers (question, answer HTML). Owner to approve before launch.
+$faq = [
+    ['Do I need a big following to join?',
+     'No. Small channels are welcome. We look for the spark, not the subscriber count.'],
+    ['I’m under 18. Can I still message you?',
+     'Yes, as long as a parent or guardian is okay with it. The tick box on the form asks you to confirm that.'],
+    ['Where is Kutitap based?',
+     'Our crew works from Manila and London. We’re registered in the Philippines (SEC) and in England and Wales (company no. 15636941).'],
+    ['How do the internships work?',
+     'They run through the Izar Connect Institute, together with Izar Connect. <a href="/izar-connect.php">Read about the joint internship</a>.'],
+    ['When is the next Lakas ng Lima or Weekend Palooza?',
+     'Both are still to be announced. Choose “Just keep me updated” on the form and we’ll let you know. <a href="/events.php">See past events</a>.'],
+    ['What happens after I send the form?',
+     'Your message goes to the Kutitap team only, and we reply to the email you gave. <a href="/privacy.php">How we handle your details</a>.'],
+];
 ?>
 <!-- Kutitap Collective contact page: owner to approve before launch -->
 
@@ -436,7 +472,8 @@ require __DIR__ . '/includes/header.php';
   <h2 id="form-heading">Tell us what’s on your mind</h2>
   <p>Fill in the form and pick what your message is about.
      Streamers who want to work with us: choose “I’m a streamer or creator”.
-     You don’t need a big following to apply.</p>
+     You don’t need a big following to apply.
+     Only want news about events and applications? Choose “Just keep me updated”.</p>
 
   <?php if (!$formAvailable): ?>
     <div class="alert alert-info" role="status">
@@ -518,6 +555,21 @@ require __DIR__ . '/includes/header.php';
       </div>
 
       <div class="form-field">
+        <label for="content">What do you stream? <span class="optional">(optional)</span></label>
+        <select id="content" name="content"
+                <?= isset($errors['content']) ? 'aria-invalid="true" aria-describedby="content-error"' : '' ?>>
+          <option value="">Choose one…</option>
+          <?php foreach ($contentTypes as $key => $label): ?>
+            <option value="<?= e($key) ?>" <?= $old['content'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
+          <?php endforeach; ?>
+        </select>
+        <?php if (isset($errors['content'])): ?>
+          <p class="form-error" id="content-error"><?= e($errors['content']) ?></p>
+        <?php endif; ?>
+      </div>
+    </div>
+
+      <div class="form-field">
         <label for="channel">Link to your channel <span class="optional">(optional)</span></label>
         <input type="url" id="channel" name="channel" inputmode="url" maxlength="<?= MAX_URL ?>"
                placeholder="https://" value="<?= e($old['channel']) ?>"
@@ -526,10 +578,9 @@ require __DIR__ . '/includes/header.php';
           <p class="form-error" id="channel-error"><?= e($errors['channel']) ?></p>
         <?php endif; ?>
       </div>
-    </div>
 
     <div class="form-field">
-      <label for="message">Message</label>
+      <label for="message">Message <span class="optional">(not needed for “Just keep me updated”)</span></label>
       <textarea id="message" name="message" required maxlength="<?= MAX_MESSAGE ?>"
                 <?= isset($errors['message']) ? 'aria-invalid="true" aria-describedby="message-error"' : '' ?>><?= e($old['message']) ?></textarea>
       <?php if (isset($errors['message'])): ?>
@@ -546,11 +597,25 @@ require __DIR__ . '/includes/header.php';
       <?php endif; ?>
     </div>
 
-    <p class="note">Only the Kutitap team reads your message. We use your details to reply to you, nothing else.</p>
+    <p class="note">Only the Kutitap team reads your message. We use your details to reply to you, nothing else.
+       <a href="/privacy.php">How we handle your details</a></p>
 
     <button type="submit" class="btn btn-primary">Send message</button>
   </form>
   <?php endif; ?>
+</section>
+
+<section id="faq" aria-labelledby="faq-heading">
+  <p class="eyebrow">Before you ask</p>
+  <h2 id="faq-heading">Quick answers</h2>
+  <div class="faq">
+    <?php foreach ($faq as [$q, $a]): ?>
+      <details class="faq-item">
+        <summary><?= e($q) ?></summary>
+        <p><?= $a ?></p>
+      </details>
+    <?php endforeach; ?>
+  </div>
 </section>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

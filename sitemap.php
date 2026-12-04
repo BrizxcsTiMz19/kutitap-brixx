@@ -8,7 +8,7 @@ header('Content-Type: application/xml; charset=UTF-8');
 echo '<?xml version="1.0" encoding="UTF-8"?>', "\n";
 ?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<?php foreach (array_keys(SITE_PAGES) as $file): ?>
+<?php foreach ([...array_keys(SITE_PAGES), 'privacy.php'] as $file): ?>
   <url>
     <loc><?= htmlspecialchars(pageUrl($file), ENT_XML1) ?></loc>
     <lastmod><?= date('Y-m-d', filemtime(__DIR__ . '/' . $file)) ?></lastmod>
