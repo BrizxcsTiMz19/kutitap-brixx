@@ -204,8 +204,8 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
-  // Not the hero: it should be visible straight away
-  const items = document.querySelectorAll('main section:not(.hero) .card, main .highlight, main .cta-band, main section:not(.hero) .fact-panel, main .constellation, main .hub-tile, main .space-card');
+  // Not the title screen: it should be visible straight away
+  const items = document.querySelectorAll('main section:not(.title-screen) .card, main .highlight, main .cta-band, main section:not(.title-screen) .fact-panel, main .constellation, main .hub-tile, main .space-card');
 
   // IntersectionObserver tells us when an item enters the screen,
   // without checking positions on every scroll (which would slow the page).

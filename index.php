@@ -8,21 +8,38 @@ require __DIR__ . '/includes/izar-family.php';
 ?>
 <!-- Kutitap Collective information: owner to approve before launch -->
 
-<section class="hero">
-  <!-- Night sky (decoration only): 14 tiny twinkling dots and a few sparkles.
-       Small separate dots are much lighter for phones than big painted star layers. -->
+<!-- TITLE SCREEN: one full window with only the site name on a twinkling night sky.
+     ("Kutitap" means "twinkle", so the stars are the theme.) -->
+<section class="title-screen" aria-labelledby="site-title">
+  <!-- Decoration only: tiny twinkling dots and two slowly turning orbit rings -->
   <div class="stars" aria-hidden="true"><?= str_repeat('<i></i>', 14) ?></div>
-  <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
+  <div class="orbit orbit-1" aria-hidden="true"><span>✦</span></div>
+  <div class="orbit orbit-2" aria-hidden="true"><span>✦</span></div>
+
+  <div class="title-wrap">
+    <span class="title-star" aria-hidden="true">✦</span>
+    <h1 id="site-title">
+      <span class="title-main">
+        <?php foreach (str_split('Kutitap') as $i => $letter): ?><span class="letter" style="--i: <?= $i ?>"><?= $letter ?></span><?php endforeach; ?>
+      </span>
+      <span class="title-sub">Collective</span>
+    </h1>
+  </div>
+
+  <a class="scroll-cue" href="#welcome">Scroll <span aria-hidden="true">↓</span><span class="visually-hidden"> to the welcome section</span></a>
+</section>
+
+<section class="welcome split" id="welcome" aria-labelledby="welcome-heading">
   <div class="hero-text">
     <p class="chip"><span aria-hidden="true">✦</span> Talent development for live streamers &amp; creators</p>
-    <h1>
+    <h2 id="welcome-heading" class="welcome-heading">
       <?php
       // Each word in its own span so they can appear one after another (see .word in style.css)
       $words = ['Sa', 'Kutitap,', 'ikaw', 'ang', '<span class="marker">bida</span>!'];
       foreach ($words as $i => $word): ?>
         <span class="word" style="--i: <?= $i ?>"><?= $word ?></span>
       <?php endforeach; ?>
-    </h1>
+    </h2>
     <p>Hala, finally! We’re so glad you’re here. Kutitap Collective helps Filipino live streamers and
        content creators build careers that last, with training, management and a community that has your back.</p>
     <div class="btn-group">
