@@ -97,8 +97,21 @@
     },
   };
 
-  // A tick box has no typed value: use 'yes' when it's ticked
-  const valueOf = (field) => field.type === 'checkbox' ? (field.checked ? 'yes' : '') : field.value.trim();
+  // The value of a field by name. A tick box gives 'yes' when ticked;
+  // a group of radio buttons (the topic chips) gives the chosen value, or ''.
+  function valueOf(name) {
+    const field = form.elements[name];
+    if (field.type === 'checkbox') return field.checked ? 'yes' : '';
+    return (field.value || '').trim();
+  }
+
+  // Where to show a field's error: the field itself, or for radio buttons
+  // their surrounding <fieldset id="topic-group">
+  function targetOf(name) {
+    const field = form.elements[name];
+    if (!field) return null;
+    return field.tagName ? field : document.getElementById(name + '-group');
+  }
 
   // Show or clear the error under one field.
   // Uses the same HTML as the PHP errors: <p class="form-error" id="name-error">
@@ -111,8 +124,8 @@
         errorEl = document.createElement('p');
         errorEl.className = 'form-error';
         errorEl.id = errorId;
-        if (field.type === 'checkbox') {
-          field.closest('.form-field').appendChild(errorEl);   // after the label, not between box and label
+        if (field.type === 'checkbox' || field.tagName === 'FIELDSET') {
+          field.closest('.form-field').appendChild(errorEl);   // after the label or chips, not in between
         } else {
           field.insertAdjacentElement('afterend', errorEl);
         }
@@ -127,9 +140,9 @@
     }
   }
 
-  function checkField(field) {
-    const message = rules[field.name](valueOf(field));
-    showError(field, message);
+  function checkField(name) {
+    const message = rules[name](valueOf(name));
+    showError(targetOf(name), message);
     updateErrorBanner();
     return message === '';
   }
@@ -148,35 +161,43 @@
     let firstInvalid = null;
 
     Object.keys(rules).forEach(function (name) {
-      const field = form.elements[name];
-      if (field && !checkField(field) && !firstInvalid) {
-        firstInvalid = field;
+      if (targetOf(name) && !checkField(name) && !firstInvalid) {
+        firstInvalid = name;
       }
     });
 
     if (firstInvalid) {
       event.preventDefault();
-      firstInvalid.focus();
+      const field = form.elements[firstInvalid];
+      (field.tagName ? field : field[0]).focus();   // radio group: focus the first chip
     }
   });
 
   // While typing: once a field has an error, re-check it so the error
   // disappears as soon as it is fixed (no nagging before the first submit).
   Object.keys(rules).forEach(function (name) {
-    const field = form.elements[name];
-    if (!field) return;
-    const eventName = field.tagName === 'SELECT' || field.type === 'checkbox' ? 'change' : 'input';
-    field.addEventListener(eventName, function () {
-      if (field.getAttribute('aria-invalid') === 'true') checkField(field);
+    const target = targetOf(name);
+    if (!target || name === 'topic') return;
+    const eventName = target.tagName === 'SELECT' || target.type === 'checkbox' ? 'change' : 'input';
+    target.addEventListener(eventName, function () {
+      if (target.getAttribute('aria-invalid') === 'true') checkField(name);
     });
   });
 
-  // Switching the topic to "Just keep me updated" makes the message optional:
-  // clear a "Please write a message" error that no longer applies.
-  form.elements.topic.addEventListener('change', function () {
-    const message = form.elements.message;
-    if (message.getAttribute('aria-invalid') === 'true') checkField(message);
+  // Topic chips: re-check, show the streamer questions only when they apply,
+  // and clear a "Please write a message" error once "Keep me updated" is picked.
+  const streamFields = document.getElementById('stream-fields');
+  function onTopicChange() {
+    const topic = valueOf('topic');
+    if (streamFields) streamFields.hidden = topic !== '' && topic !== 'creator';
+    const group = targetOf('topic');
+    if (group && group.getAttribute('aria-invalid') === 'true') checkField('topic');
+    if (form.elements.message.getAttribute('aria-invalid') === 'true') checkField('message');
+  }
+  form.querySelectorAll('input[name="topic"]').forEach(function (radio) {
+    radio.addEventListener('change', onTopicChange);
   });
+  onTopicChange();
 })();
 
 

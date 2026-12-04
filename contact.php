@@ -434,48 +434,43 @@ $faq = [
      'Your message goes to the Kutitap team only, and we reply to the email you gave. <a href="/privacy.php">How we handle your details</a>.'],
 ];
 ?>
+<?php
+// Short labels and icons for the topic chips (the full $topics labels go in the email)
+$topicChips = [
+    'creator' => ['🎥', 'I stream'],
+    'partner' => ['💼', 'I’m a brand'],
+    'parent'  => ['👪', 'Parent or guardian'],
+    'intern'  => ['🎓', 'Internship'],
+    'space'   => ['🎟️', 'Events & programmes'],
+    'updates' => ['🔔', 'Keep me updated'],
+    'other'   => ['👋', 'Just saying hi'],
+];
+?>
 <!-- Kutitap Collective contact page: owner to approve before launch -->
 
-<div class="page-header">
-  <p class="chip"><span aria-hidden="true">✦</span> Contact Us</p>
-  <h1>Send a signal</h1>
-  <p>Questions, ideas or a stream you want us to see? Message Kutitap and we’ll get back to you.</p>
-</div>
+<!-- JOIN HERO: a night-sky band. Left: the pitch and a stack of "live" cards. Right: the form in a card. -->
+<section class="join-hero" aria-labelledby="join-heading">
+  <div class="join-intro">
+    <p class="chip chip-dark"><span aria-hidden="true">✦</span> Contact Us</p>
+    <h1 id="join-heading">Your spark <span class="join-glow">starts here.</span></h1>
+    <p class="join-lead">Streamers, brands, parents and the curious: tell us who you are and what you’re after.
+       You don’t need a big following, just a reason to shine.</p>
 
-<section aria-labelledby="get-in-touch">
-  <p class="eyebrow">Get in touch</p>
-  <h2 id="get-in-touch">Ways to reach us</h2>
-  <div class="card-grid">
-    <article class="card">
-      <p class="label">Email</p>
-      <h3><a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></h3>
-      <p>For streamers, partners and anyone with a question about Kutitap.</p>
-    </article>
-    <article class="card">
-      <p class="label">Internships</p>
-      <h3>Izar Connect Institute</h3>
-      <p>Internships and training, run with Izar Connect.</p>
-      <a href="/izar-connect.php">About the joint internship →</a>
-    </article>
-    <article class="card">
-      <p class="label">Registered</p>
-      <h3>Philippines &amp; United Kingdom</h3>
-      <ul>
-        <li>Securities and Exchange Commission (SEC)</li>
-        <li><a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House · Company no. 15636941<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-      </ul>
-    </article>
+    <ol class="join-next" aria-label="What happens next">
+      <li><b>1</b> Pick who you are</li>
+      <li><b>2</b> The crew reads it</li>
+      <li><b>3</b> We email you back</li>
+    </ol>
+
+    <!-- Decoration: three stream "screens" in a loose pile -->
+    <div class="live-stack" aria-hidden="true">
+      <div class="live-card" style="--ch: #A799FF"><span class="live-dot">LIVE</span><span class="live-emoji">🎮</span><span class="live-title">Ranked night</span></div>
+      <div class="live-card" style="--ch: #FFC93C"><span class="live-dot">LIVE</span><span class="live-emoji">🎤</span><span class="live-title">Open mic</span></div>
+      <div class="live-card" style="--ch: #34D399"><span class="live-dot">LIVE</span><span class="live-emoji">💬</span><span class="live-title">Late-night talk</span></div>
+    </div>
   </div>
-</section>
 
-<section aria-labelledby="form-heading">
-  <p class="eyebrow">Message form</p>
-  <h2 id="form-heading">Tell us what’s on your mind</h2>
-  <p>Fill in the form and pick what your message is about.
-     Streamers who want to work with us: choose “I’m a streamer or creator”.
-     You don’t need a big following to apply.
-     Only want news about events and applications? Choose “Just keep me updated”.</p>
-
+  <div class="join-card" id="form-card">
   <?php if (!$formAvailable): ?>
     <div class="alert alert-info" role="status">
       The contact form is switched off on this demo site.
@@ -506,72 +501,80 @@ $faq = [
       <input type="text" id="kt_hp_field" name="kt_hp_field" tabindex="-1" autocomplete="off">
     </div>
 
-    <div class="form-field">
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="name" autocomplete="name" required
-             maxlength="<?= MAX_NAME ?>" value="<?= e($old['name']) ?>"
-             <?= isset($errors['name']) ? 'aria-invalid="true" aria-describedby="name-error"' : '' ?>>
-      <?php if (isset($errors['name'])): ?>
-        <p class="form-error" id="name-error"><?= e($errors['name']) ?></p>
-      <?php endif; ?>
-    </div>
-
-    <div class="form-field">
-      <label for="email">Email address</label>
-      <input type="email" id="email" name="email" autocomplete="email" required
-             value="<?= e($old['email']) ?>"
-             <?= isset($errors['email']) ? 'aria-invalid="true" aria-describedby="email-error"' : '' ?>>
-      <?php if (isset($errors['email'])): ?>
-        <p class="form-error" id="email-error"><?= e($errors['email']) ?></p>
-      <?php endif; ?>
-    </div>
-
-    <div class="form-field">
-      <label for="topic">What’s it about?</label>
-      <select id="topic" name="topic" required
+    <!-- Topic as tappable chips (radio buttons underneath, so keyboards and screen readers work as usual) -->
+    <fieldset class="form-field topic-chips" id="topic-group"
               <?= isset($errors['topic']) ? 'aria-invalid="true" aria-describedby="topic-error"' : '' ?>>
-        <option value="">Choose one…</option>
-        <?php foreach ($topics as $key => $label): ?>
-          <option value="<?= e($key) ?>" <?= $old['topic'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
+      <legend>Who are you?</legend>
+      <div class="chip-options">
+        <?php foreach ($topics as $key => $label): [$icon, $short] = $topicChips[$key]; ?>
+          <label class="chip-option">
+            <input type="radio" name="topic" value="<?= e($key) ?>" required <?= $old['topic'] === $key ? 'checked' : '' ?>>
+            <span><span aria-hidden="true"><?= $icon ?></span> <?= e($short) ?></span>
+          </label>
         <?php endforeach; ?>
-      </select>
+      </div>
       <?php if (isset($errors['topic'])): ?>
         <p class="form-error" id="topic-error"><?= e($errors['topic']) ?></p>
       <?php endif; ?>
-    </div>
+    </fieldset>
 
     <div class="form-row">
       <div class="form-field">
-        <label for="platform">Where do you stream? <span class="optional">(optional)</span></label>
-        <select id="platform" name="platform"
-                <?= isset($errors['platform']) ? 'aria-invalid="true" aria-describedby="platform-error"' : '' ?>>
-          <option value="">Choose one…</option>
-          <?php foreach ($platforms as $key => $label): ?>
-            <option value="<?= e($key) ?>" <?= $old['platform'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
-          <?php endforeach; ?>
-        </select>
-        <?php if (isset($errors['platform'])): ?>
-          <p class="form-error" id="platform-error"><?= e($errors['platform']) ?></p>
+        <label for="name">Your name</label>
+        <input type="text" id="name" name="name" autocomplete="name" required
+               maxlength="<?= MAX_NAME ?>" value="<?= e($old['name']) ?>"
+               <?= isset($errors['name']) ? 'aria-invalid="true" aria-describedby="name-error"' : '' ?>>
+        <?php if (isset($errors['name'])): ?>
+          <p class="form-error" id="name-error"><?= e($errors['name']) ?></p>
         <?php endif; ?>
       </div>
 
       <div class="form-field">
-        <label for="content">What do you stream? <span class="optional">(optional)</span></label>
-        <select id="content" name="content"
-                <?= isset($errors['content']) ? 'aria-invalid="true" aria-describedby="content-error"' : '' ?>>
-          <option value="">Choose one…</option>
-          <?php foreach ($contentTypes as $key => $label): ?>
-            <option value="<?= e($key) ?>" <?= $old['content'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
-          <?php endforeach; ?>
-        </select>
-        <?php if (isset($errors['content'])): ?>
-          <p class="form-error" id="content-error"><?= e($errors['content']) ?></p>
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" autocomplete="email" required
+               value="<?= e($old['email']) ?>"
+               <?= isset($errors['email']) ? 'aria-invalid="true" aria-describedby="email-error"' : '' ?>>
+        <?php if (isset($errors['email'])): ?>
+          <p class="form-error" id="email-error"><?= e($errors['email']) ?></p>
         <?php endif; ?>
       </div>
     </div>
 
+    <!-- Streamer questions. main.js hides this group when another topic is picked. -->
+    <div class="stream-fields" id="stream-fields">
+      <p class="stream-fields-title"><span aria-hidden="true">🎥</span> About your stream <span class="optional">(optional)</span></p>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="platform">Where do you stream?</label>
+          <select id="platform" name="platform"
+                  <?= isset($errors['platform']) ? 'aria-invalid="true" aria-describedby="platform-error"' : '' ?>>
+            <option value="">Choose one…</option>
+            <?php foreach ($platforms as $key => $label): ?>
+              <option value="<?= e($key) ?>" <?= $old['platform'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <?php if (isset($errors['platform'])): ?>
+            <p class="form-error" id="platform-error"><?= e($errors['platform']) ?></p>
+          <?php endif; ?>
+        </div>
+
+        <div class="form-field">
+          <label for="content">What do you stream?</label>
+          <select id="content" name="content"
+                  <?= isset($errors['content']) ? 'aria-invalid="true" aria-describedby="content-error"' : '' ?>>
+            <option value="">Choose one…</option>
+            <?php foreach ($contentTypes as $key => $label): ?>
+              <option value="<?= e($key) ?>" <?= $old['content'] === $key ? 'selected' : '' ?>><?= e($label) ?></option>
+            <?php endforeach; ?>
+          </select>
+          <?php if (isset($errors['content'])): ?>
+            <p class="form-error" id="content-error"><?= e($errors['content']) ?></p>
+          <?php endif; ?>
+        </div>
+      </div>
+
       <div class="form-field">
-        <label for="channel">Link to your channel <span class="optional">(optional)</span></label>
+        <label for="channel">Link to your channel</label>
         <input type="url" id="channel" name="channel" inputmode="url" maxlength="<?= MAX_URL ?>"
                placeholder="https://" value="<?= e($old['channel']) ?>"
                <?= isset($errors['channel']) ? 'aria-invalid="true" aria-describedby="channel-error"' : '' ?>>
@@ -579,10 +582,12 @@ $faq = [
           <p class="form-error" id="channel-error"><?= e($errors['channel']) ?></p>
         <?php endif; ?>
       </div>
+    </div>
 
     <div class="form-field">
-      <label for="message">Message <span class="optional">(not needed for “Just keep me updated”)</span></label>
+      <label for="message">Message <span class="optional">(not needed for “Keep me updated”)</span></label>
       <textarea id="message" name="message" required maxlength="<?= MAX_MESSAGE ?>"
+                placeholder="What would you like help with?"
                 <?= isset($errors['message']) ? 'aria-invalid="true" aria-describedby="message-error"' : '' ?>><?= e($old['message']) ?></textarea>
       <?php if (isset($errors['message'])): ?>
         <p class="form-error" id="message-error"><?= e($errors['message']) ?></p>
@@ -598,12 +603,40 @@ $faq = [
       <?php endif; ?>
     </div>
 
-    <p class="note">Only the Kutitap team reads your message. We use your details to reply to you, nothing else.
-       <a href="/privacy.php">How we handle your details</a></p>
-
-    <button type="submit" class="btn btn-primary">Send message</button>
+    <div class="form-send">
+      <p class="note">Only the Kutitap team reads this. We use your details to reply, nothing else.
+         <a href="/privacy.php">How we handle your details</a></p>
+      <button type="submit" class="btn btn-primary">Send it <span aria-hidden="true">✦</span></button>
+    </div>
   </form>
   <?php endif; ?>
+  </div>
+</section>
+
+<section aria-labelledby="get-in-touch">
+  <p class="eyebrow">Other ways</p>
+  <h2 id="get-in-touch">Prefer email or just checking us out?</h2>
+  <div class="card-grid">
+    <article class="card">
+      <p class="label">Email</p>
+      <h3><a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></h3>
+      <p>For streamers, partners and anyone with a question about Kutitap.</p>
+    </article>
+    <article class="card">
+      <p class="label">Internships</p>
+      <h3>Izar Connect Institute</h3>
+      <p>Internships and training, run with Izar Connect.</p>
+      <a href="/izar-connect.php">About the joint internship →</a>
+    </article>
+    <article class="card">
+      <p class="label">Registered</p>
+      <h3>Philippines &amp; United Kingdom</h3>
+      <ul>
+        <li>Securities and Exchange Commission (SEC)</li>
+        <li><a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House · Company no. 15636941<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      </ul>
+    </article>
+  </div>
 </section>
 
 <section id="faq" aria-labelledby="faq-heading">

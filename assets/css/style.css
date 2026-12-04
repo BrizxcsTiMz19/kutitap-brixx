@@ -1522,9 +1522,158 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
 .fact-chips dd { margin: 0; padding: 0.3rem 0.75rem; background: var(--color-surface); }
 
 
+/* ---- Contact: night-sky "join" band with the form in a card ---- */
+.join-hero {
+  position: relative;
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+  margin-top: 0;
+  padding-block: 2.5rem 3rem;
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+  /* full-bleed: paint the dark background out to both screen edges */
+  box-shadow: 0 0 0 100vmax var(--color-ink);
+  clip-path: inset(0 -100vmax);
+}
+.join-hero::before {             /* a few fixed stars: no animation, nothing to slow the page */
+  content: "✦          ✦                 ✦";
+  position: absolute;
+  top: 1.25rem;
+  right: 0;
+  white-space: pre;
+  color: var(--color-accent);
+  opacity: 0.6;
+  pointer-events: none;
+}
+.chip-dark { background: rgba(255, 255, 255, 0.12); color: var(--color-accent); }
+.join-intro h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.6rem, 9vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--color-on-dark);
+}
+.join-glow { display: block; color: var(--color-accent); }
+.join-lead { max-width: 30rem; font-size: 1.1rem; opacity: 0.9; }
+
+.join-next { list-style: none; margin: 1.5rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.join-next li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+.join-next b {
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-radius: 50%;
+}
+
+/* Three tilted "live stream" screens (decoration) */
+.live-stack { position: relative; height: 13rem; max-width: 26rem; margin-top: 1rem; }
+.live-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(11rem, 42%);
+  height: 8.5rem;
+  padding: 0.6rem 0.7rem;
+  background: var(--color-deep);
+  border: 3px solid var(--color-on-dark);
+  border-bottom: 6px solid var(--ch);
+  border-radius: 1rem;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease;
+}
+.live-card:nth-child(1) { left: 0; top: 2.5rem; transform: rotate(-8deg); }
+.live-card:nth-child(2) { left: 29%; top: 0; transform: rotate(3deg); z-index: 1; }
+.live-card:nth-child(3) { left: 57%; top: 3rem; transform: rotate(9deg); }
+.live-stack:hover .live-card:nth-child(1) { transform: rotate(-12deg) translateY(-6px); }
+.live-stack:hover .live-card:nth-child(3) { transform: rotate(13deg) translateY(-6px); }
+.live-dot {
+  align-self: flex-start;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #fff;
+  background: #DC2626;
+  border-radius: 0.3rem;
+}
+.live-dot::before { content: "● "; }
+.live-emoji { align-self: center; font-size: 2.2rem; line-height: 1; }
+.live-title { font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; }
+
+/* The form card */
+.join-card {
+  padding: 1.5rem 1.25rem;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border-radius: 1.5rem;
+  border-top: 6px solid var(--color-accent);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+.join-card .form { max-width: none; }
+.join-card label, .join-card legend { color: var(--color-ink); }
+
+/* Topic chips: real radio buttons, drawn as pills */
+.topic-chips { margin: 0 0 1.25rem; padding: 0; border: 0; min-width: 0; }
+.topic-chips legend { margin-bottom: 0.5rem; padding: 0; font-weight: 700; }
+.chip-options { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip-option { position: relative; margin: 0; font-weight: 700; }
+.chip-option input {               /* hidden visually, still focusable and clickable */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.chip-option > span {
+  display: inline-block;
+  padding: 0.5rem 0.85rem;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.chip-option:hover > span { border-color: var(--color-primary); }
+.chip-option input:checked + span { color: var(--color-ink); background: var(--color-accent); border-color: var(--color-ink); }
+.chip-option input:focus-visible + span { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+.topic-chips[aria-invalid="true"] .chip-option > span { border-color: #B91C1C; }
+
+/* Streamer questions, grouped in a soft box */
+.stream-fields {
+  margin-bottom: 1.25rem;
+  padding: 1rem 1rem 0.1rem;
+  background: var(--color-soft);
+  border-radius: var(--radius);
+}
+.stream-fields[hidden] { display: none; }
+.stream-fields-title { margin: 0 0 0.75rem; font-weight: 700; color: var(--color-ink); }
+
+.form-send { display: grid; gap: 1rem; align-items: center; }
+.form-send .note { margin: 0; }
+.form-send .btn { justify-self: start; }
+
+
 /* Speed: the browser skips styling and laying out page sections until they are near the screen.
    The first screen (title and welcome) is left alone so it shows straight away. */
-main > section:not(.title-screen):not(.welcome):not(.page-header) {
+main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero) {
   content-visibility: auto;
   contain-intrinsic-size: auto 700px;   /* a guess at the height, so the scroll bar stays steady */
 }
@@ -1560,6 +1709,9 @@ main > section:not(.title-screen):not(.welcome):not(.page-header) {
   .hub-grid { grid-template-columns: repeat(4, 1fr); }
   .channel-grid { grid-template-columns: repeat(3, 1fr); }
   .stats { grid-template-columns: repeat(4, 1fr); }
+  .join-hero { grid-template-columns: 5fr 6fr; gap: 3rem; padding-block: 3.5rem 4rem; }
+  .join-card { padding: 2rem; }
+  .form-send { grid-template-columns: 1fr auto; }
   .door-grid { grid-template-columns: repeat(4, 1fr); }
   .rule-grid { grid-template-columns: repeat(3, 1fr); }
   .join-grid { grid-template-columns: 3fr 2fr; gap: 2.5rem; }
