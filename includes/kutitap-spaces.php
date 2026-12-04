@@ -1,16 +1,21 @@
 <?php
-// "The Kutitap world": tiles for Kutitap's spaces on Izar Connect.
+// "Channel guide": one tile per Kutitap space, styled like a stream screen.
+// Each tile links to that space's section on kutitap-world.php.
 // Needs includes/izar-family.php loaded first.
 ?>
-<div class="space-grid">
-  <?php foreach (KUTITAP_SPACES as $space): ?>
-    <article class="space-card">
-      <span class="space-icon" aria-hidden="true"><?= $space['icon'] ?></span>
-      <div>
+<ul class="channel-grid">
+  <?php foreach (KUTITAP_SPACES as $n => $space): ?>
+    <li class="channel" style="--ch: <?= $space['color'] ?>">
+      <div class="channel-screen" aria-hidden="true">
+        <span class="channel-no">CH <?= sprintf('%02d', $n + 1) ?></span>
+        <span class="channel-icon"><?= $space['icon'] ?></span>
+        <span class="channel-kind"><?= htmlspecialchars($space['kind']) ?></span>
+      </div>
+      <div class="channel-body">
         <h3><?= htmlspecialchars($space['name']) ?></h3>
         <p><?= htmlspecialchars($space['text']) ?></p>
-        <a href="<?= htmlspecialchars($space['url']) ?>" target="_blank" rel="noopener">Enter<span class="visually-hidden"> <?= htmlspecialchars($space['name']) ?> (opens izarconnect.com in a new tab)</span> ↗</a>
+        <a href="/kutitap-world.php#<?= $space['id'] ?>">Tune in<span class="visually-hidden"> to <?= htmlspecialchars($space['name']) ?></span> →</a>
       </div>
-    </article>
+    </li>
   <?php endforeach; ?>
-</div>
+</ul>

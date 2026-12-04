@@ -31,10 +31,9 @@ ini_set('log_errors', '1');
 // Used by the menu (header/footer) AND sitemap.xml, so they always match.
 const SITE_PAGES = [
     'index.php'        => 'Home',
-    'about.php'        => 'About Us',
-    'services.php'     => 'Services',
-    'initiatives.php'  => 'Initiatives',
-    'izar-connect.php' => 'IZAR Connect',
+    'about.php'         => 'About Us',
+    'kutitap-world.php' => 'Kutitap World',
+    'izar-connect.php'  => 'IZAR Connect',
     'contact.php'      => 'Contact Us',
 ];
 

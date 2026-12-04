@@ -1,72 +1,80 @@
 <?php
 $pageTitle = 'About Us';
-$pageDescription = 'Who we are: Kutitap Collective is your guide and partner in the digital world, helping live streamers and content creators shine.';
+$pageDescription = 'Kutitap Collective is a talent-centric agency specialising in nurturing and representing live streamers, registered in the Philippines and the United Kingdom.';
 require __DIR__ . '/includes/header.php';
-require __DIR__ . '/includes/services-list.php';
-require __DIR__ . '/includes/initiatives-list.php';
+require __DIR__ . '/includes/izar-family.php';
+
+// How Kutitap helps a streamer, step by step
+$steps = [
+    ['Find your spark',     'Every stream is different. We help you work out what makes yours worth tuning in to.'],
+    ['Learn the craft',     'Training and personal development: the tech, your on-cam confidence and how to engage your audience.'],
+    ['Grow your community', 'Content advice, organised streams and events like Lakas ng Lima and Weekend Palooza.'],
+    ['Get represented',     'We look after our talents and the opportunities that come their way.'],
+];
 ?>
-<!-- Kutitap Collective information: owner to approve before launch -->
+<!-- Kutitap Collective information (based on izarconnect.com/kutitap/): owner to approve before launch -->
 
 <div class="page-header">
-  <p class="chip"><span aria-hidden="true">✦</span> About Kutitap Collective</p>
-  <h1>Helping creators grow in the digital space</h1>
-  <p>Kutitap Collective is a registered organisation with a special focus on live streamers and content creators.</p>
+  <p class="chip"><span aria-hidden="true">✦</span> About Us</p>
+  <h1>Meet Kutitap Collective</h1>
+  <p>A talent-centric agency specialising in nurturing and representing live streamers.</p>
 </div>
 
 <section class="split" aria-labelledby="story-heading">
   <div>
-    <p class="eyebrow">Who we are</p>
-    <h2 id="story-heading">Legit, and here for you</h2>
-    <p>We’re registered in the Philippines, certified to spread good vibes and digital know-how, and we’ve been helping
-       peeps level up their digital game for over a year.</p>
-    <p>Whatever name you know us by, our mission is simple: to be your guide and partner in this wild, wonderful
-       digital journey and in leadership training.</p>
-    <p class="tagline">Basta, one goal lang talaga: tulungan ka.</p>
+    <p class="eyebrow">Our story</p>
+    <h2 id="story-heading">Named after a twinkle</h2>
+    <p><em>Kutitap</em> is a Filipino word for a twinkle, the small flash of light you notice in a dark sky.
+       That’s how we see streamers: each one has a spark, and our job is to help it shine brighter.</p>
+    <p>Kutitap Collective focuses on live streamers and content creators. Around that work we run a family of spaces:
+       a shop, a gaming tournament, a streamer collective, a creators’ weekend and a resource corner.</p>
   </div>
-  <div class="highlight">
-    <h3>Why “Kutitap”?</h3>
-    <p><em>Kutitap</em> (ku·ti·tap) is Filipino for “to twinkle”. We look for the spark in every creator,
-       then help it shine with skills, support and opportunities.</p>
+  <blockquote class="quote-card">
+    <p>Every streamer has a spark. We’re here to help it twinkle.</p>
+    <footer>The Kutitap promise</footer>
+  </blockquote>
+</section>
+
+<section id="how-we-help" aria-labelledby="steps-heading">
+  <p class="eyebrow">How we help</p>
+  <h2 id="steps-heading">From first stream to big stage</h2>
+  <ol class="steps">
+    <?php foreach ($steps as [$title, $text]): ?>
+      <li class="step">
+        <h3><?= htmlspecialchars($title) ?></h3>
+        <p><?= htmlspecialchars($text) ?></p>
+      </li>
+    <?php endforeach; ?>
+  </ol>
+</section>
+
+<section aria-labelledby="registered-heading">
+  <p class="eyebrow">Officially registered</p>
+  <h2 id="registered-heading">Two countries, one team</h2>
+  <div class="country-grid">
+    <article class="country">
+      <p class="country-code" aria-hidden="true">PH</p>
+      <h3>Philippines</h3>
+      <p>Registered with the Securities and Exchange Commission (SEC).</p>
+    </article>
+    <article class="country">
+      <p class="country-code" aria-hidden="true">UK</p>
+      <h3>United Kingdom</h3>
+      <p>Registered with Companies House, company no. 15636941.</p>
+      <a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">View on Companies House ↗<span class="visually-hidden"> (opens in a new tab)</span></a>
+    </article>
   </div>
 </section>
 
-<section aria-labelledby="facts-heading">
-  <p class="eyebrow">Registered &amp; certified</p>
-  <h2 id="facts-heading">Officially registered in two countries</h2>
-  <ul class="fact-panel">
-    <li><strong>Over a year</strong> of helping creators level up their digital game</li>
-    <li><strong>Philippines</strong> Securities and Exchange Commission (SEC)</li>
-    <li><strong>United Kingdom</strong>
-      <a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House · Company no. 15636941 ↗<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+<section aria-labelledby="find-heading">
+  <p class="eyebrow">Where to find us</p>
+  <h2 id="find-heading">Our spaces</h2>
+  <ul class="space-links">
+    <?php foreach (KUTITAP_SPACES as $s): ?>
+      <li style="--ch: <?= $s['color'] ?>"><a href="/kutitap-world.php#<?= $s['id'] ?>"><span aria-hidden="true"><?= $s['icon'] ?></span> <?= htmlspecialchars($s['name']) ?></a></li>
+    <?php endforeach; ?>
   </ul>
-</section>
-
-<section aria-labelledby="glance-heading">
-  <p class="eyebrow">At a glance</p>
-  <h2 id="glance-heading">What we do and who we are</h2>
-  <div class="card-grid">
-    <div class="card">
-      <h3>Our services</h3>
-      <ul class="check-list">
-        <?php foreach (SERVICES as $i => $service): ?>
-          <li><a href="/services.php#service-<?= sprintf('%02d', $i + 1) ?>"><?= htmlspecialchars($service['label']) ?></a></li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Our initiatives</h3>
-      <ul class="check-list">
-        <?php foreach (INITIATIVES as $i => $initiative): ?>
-          <li><a href="/initiatives.php#initiative-<?= $i + 1 ?>"><?= htmlspecialchars($initiative['name']) ?></a></li>
-        <?php endforeach; ?>
-      </ul>
-    </div>
-    <div class="card">
-      <h3>Internships</h3>
-      <p>Our internships and training run with Izar Connect, through the Izar Connect Institute.</p>
-      <a href="/izar-connect.php">About IZAR Connect →</a>
-    </div>
-  </div>
+  <p>Kutitap is also part of the <a href="/izar-connect.php">Izar Connect family</a>, where our internships and training run.</p>
 </section>
 
 <?php require __DIR__ . '/includes/whats-next.php'; ?>

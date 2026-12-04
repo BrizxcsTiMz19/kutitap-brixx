@@ -16,7 +16,7 @@ Then open http://localhost:8000
 - assets/js/   JavaScript
 - images/      pictures and icons
 - docs/        brief and style notes (not uploaded to the host)
-- includes/services-list.php, initiatives-list.php   lists shown on several pages
+- includes/izar-family.php   the Izar Connect family and the five Kutitap spaces
 
 ## Hosting on Vercel
 

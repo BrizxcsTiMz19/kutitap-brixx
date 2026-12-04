@@ -47,12 +47,13 @@ if ($formAvailable && $canStoreFiles) {
     session_start();
 }
 
-// Allowed choices for "I’m interested as a…" (key => label).
+// Allowed choices for "What’s it about?" (key => label).
 // The server only accepts these keys, whatever the browser sends.
 $topics = [
-    'creator' => 'Streamer or content creator',
-    'brand'   => 'Brand or partner',
-    'parent'  => 'Parent or guardian',
+    'creator' => 'I’m a streamer or creator',
+    'partner' => 'Brand or business partnership',
+    'space'   => 'A Kutitap space (store, tournament, events)',
+    'intern'  => 'Internships',
     'other'   => 'Something else',
 ];
 
@@ -135,7 +136,7 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!array_key_exists($old['topic'], $topics)) {
-        $errors['topic'] = 'Please choose what you’re interested in.';
+        $errors['topic'] = 'Please choose what your message is about.';
     }
 
     if ($old['message'] === '') {
@@ -354,22 +355,22 @@ $pageTitle = 'Contact Us';
 $pageDescription = 'Get in touch with Kutitap Collective at hello@kutitap.org, or sign up for updates on workshops, events and applications.';
 require __DIR__ . '/includes/header.php';
 ?>
-<!-- Text from the Kutitap Collective site: owner to approve before launch -->
+<!-- Kutitap Collective contact page: owner to approve before launch -->
 
 <div class="page-header">
   <p class="chip"><span aria-hidden="true">✦</span> Contact Us</p>
-  <h1>Let’s talk, bida!</h1>
-  <p>We’re here to make sure your digital dreams become reality. Sa Kutitap, ikaw ang bida!</p>
+  <h1>Send a signal</h1>
+  <p>Questions, ideas or a stream you want us to see? Message Kutitap and we’ll get back to you.</p>
 </div>
 
 <section aria-labelledby="get-in-touch">
   <p class="eyebrow">Get in touch</p>
-  <h2 id="get-in-touch">Say hello to Kutitap.</h2>
+  <h2 id="get-in-touch">Ways to reach us</h2>
   <div class="card-grid">
     <article class="card">
       <p class="label">Email</p>
       <h3><a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></h3>
-      <p>For creators, brands and partners, parents and guardians, and everyone else.</p>
+      <p>For streamers, partners and anyone with a question about Kutitap.</p>
     </article>
     <article class="card">
       <p class="label">Internships</p>
@@ -389,10 +390,10 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <section aria-labelledby="form-heading">
-  <p class="eyebrow">What’s next?</p>
-  <h2 id="form-heading">Abangan! Baka ikaw na ang next big thing in the digital world.</h2>
-  <p>Send us a message to hear first about updates, workshops, and events.
-     Want to be our next creator? Pick “Streamer or content creator” below.</p>
+  <p class="eyebrow">Message form</p>
+  <h2 id="form-heading">Tell us what’s on your mind</h2>
+  <p>Fill in the form and pick what your message is about.
+     Streamers who want to work with us: choose “I’m a streamer or creator”.</p>
 
   <?php if (!$formAvailable): ?>
     <div class="alert alert-info" role="status">
@@ -445,7 +446,7 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="form-field">
-      <label for="topic">I’m interested as a…</label>
+      <label for="topic">What’s it about?</label>
       <select id="topic" name="topic" required
               <?= isset($errors['topic']) ? 'aria-invalid="true" aria-describedby="topic-error"' : '' ?>>
         <option value="">Choose one…</option>

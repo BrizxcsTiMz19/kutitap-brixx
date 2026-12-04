@@ -1,12 +1,10 @@
 <?php
-$pageTitle = 'Talent development for live streamers and creators';
-$pageDescription = 'Kutitap Collective trains, manages and supports Filipino live streamers and content creators. Sa Kutitap, ikaw ang bida!';
+$pageTitle = 'A talent-centric agency for live streamers';
+$pageDescription = 'Kutitap Collective is a talent-centric agency that nurtures and represents live streamers. Explore Kutitap World: Mother Tony’s Store, House of GTK, Lakas ng Lima, Weekend Palooza and more.';
 require __DIR__ . '/includes/header.php';
-require __DIR__ . '/includes/services-list.php';
-require __DIR__ . '/includes/initiatives-list.php';
 require __DIR__ . '/includes/izar-family.php';
 ?>
-<!-- Kutitap Collective information: owner to approve before launch -->
+<!-- Kutitap Collective information (based on izarconnect.com/kutitap/): owner to approve before launch -->
 
 <!-- TITLE SCREEN: one full window with only the site name on a twinkling night sky.
      ("Kutitap" means "twinkle", so the stars are the theme.) -->
@@ -29,101 +27,78 @@ require __DIR__ . '/includes/izar-family.php';
   <a class="scroll-cue" href="#welcome">Scroll <span aria-hidden="true">↓</span><span class="visually-hidden"> to the welcome section</span></a>
 </section>
 
+<!-- WELCOME: who Kutitap is, plus a "creator pass" card with the key facts -->
 <section class="welcome split" id="welcome" aria-labelledby="welcome-heading">
-  <div class="hero-text">
-    <p class="chip"><span aria-hidden="true">✦</span> Talent development for live streamers &amp; creators</p>
+  <div>
+    <p class="eyebrow">Hello from Kutitap</p>
     <h2 id="welcome-heading" class="welcome-heading">
       <?php
       // Each word in its own span so they can appear one after another (see .word in style.css)
-      $words = ['Sa', 'Kutitap,', 'ikaw', 'ang', '<span class="marker">bida</span>!'];
+      $words = ['We', 'help', 'live', 'streamers', '<span class="marker">twinkle</span>.'];
       foreach ($words as $i => $word): ?>
         <span class="word" style="--i: <?= $i ?>"><?= $word ?></span>
       <?php endforeach; ?>
     </h2>
-    <p>Hala, finally! We’re so glad you’re here. Kutitap Collective helps Filipino live streamers and
-       content creators build careers that last, with training, management and a community that has your back.</p>
+    <p class="lead">Kutitap Collective is a talent-centric agency specialising in nurturing and representing
+       live streamers. From the first stream to the big stage, we help creators find their spark and keep it shining.</p>
     <div class="btn-group">
-      <a class="btn btn-primary" href="/contact.php?topic=creator#contact-form">Be our next bida</a>
-      <a class="btn btn-outline" href="/services.php">Our services</a>
+      <a class="btn btn-primary" href="/kutitap-world.php">Explore Kutitap World</a>
+      <a class="btn btn-outline" href="/about.php">About us</a>
     </div>
   </div>
 
-  <ul class="fact-panel" aria-label="Kutitap Collective at a glance">
-    <li><strong>Over a year</strong> helping creators level up their digital game</li>
-    <li><strong>Registered in the Philippines</strong> with the Securities and Exchange Commission (SEC)</li>
-    <li><strong>Registered in the United Kingdom</strong>
-      <a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House no. 15636941<span class="visually-hidden"> (opens in a new tab)</span></a></li>
-  </ul>
+  <aside class="pass" aria-label="Kutitap Collective at a glance">
+    <p class="pass-top"><span aria-hidden="true">✦</span> Kutitap pass</p>
+    <dl>
+      <div><dt>Focus</dt><dd>Live streamers &amp; creators</dd></div>
+      <div><dt>Registered</dt><dd>Philippines (SEC) &amp; United Kingdom</dd></div>
+      <div><dt>UK company no.</dt><dd><a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">15636941<span class="visually-hidden"> on Companies House (opens in a new tab)</span></a></dd></div>
+      <div><dt>Family</dt><dd>Izar Connect</dd></div>
+      <div><dt>Spaces</dt><dd><?= count(KUTITAP_SPACES) ?> and counting</dd></div>
+    </dl>
+    <p class="pass-code" aria-hidden="true">KTP ✦ <?= date('Y') ?></p>
+  </aside>
 </section>
 
-<section aria-labelledby="services-heading">
+<!-- WHAT WE DO: the two words from our tagline -->
+<section aria-labelledby="duo-heading">
   <p class="eyebrow">What we do</p>
-  <h2 id="services-heading">Five ways we help you shine</h2>
-  <div class="card-grid">
-    <?php foreach (SERVICES as $i => $service): ?>
-      <article class="card">
-        <span class="card-icon" aria-hidden="true"><?= $service['icon'] ?></span>
-        <p class="label"><?= htmlspecialchars($service['label']) ?></p>
-        <h3><?= htmlspecialchars($service['title']) ?></h3>
-        <p><?= htmlspecialchars($service['text']) ?></p>
-      </article>
-    <?php endforeach; ?>
-    <article class="card highlight">
-      <h3>Want to be our next creator?</h3>
-      <p>Tell us a bit about yourself and we’ll keep you posted on applications.</p>
-      <a class="btn btn-secondary" href="/contact.php?topic=creator#contact-form">Get updates</a>
+  <h2 id="duo-heading">Two words, one job</h2>
+  <div class="duo">
+    <article class="duo-card">
+      <p class="duo-word" aria-hidden="true">Nurture</p>
+      <h3>We help you grow</h3>
+      <p>Skills, confidence and content ideas: we guide streamers as they learn the craft and build a community around their streams.</p>
+    </article>
+    <article class="duo-card duo-card-alt">
+      <p class="duo-word" aria-hidden="true">Represent</p>
+      <h3>We stand behind you</h3>
+      <p>We look after our talents and the opportunities that come their way, so they can keep their focus on streaming.</p>
     </article>
   </div>
 </section>
 
-<section class="split" aria-labelledby="who-heading">
-  <div>
-    <p class="eyebrow">Who we are</p>
-    <h2 id="who-heading">Your partner for the digital journey</h2>
-    <p>Kutitap Collective is a registered organisation in the Philippines and the UK, helping people grow in the digital space,
-       especially live streamers and content creators. Our mission: to be your guide and partner in this wild, wonderful
-       digital journey and in leadership training.</p>
-    <p class="tagline">Basta, one goal lang talaga: tulungan ka.</p>
-    <a href="/about.php">More about us →</a>
-  </div>
-  <div class="highlight">
-    <h3>Why “Kutitap”?</h3>
-    <p><em>Kutitap</em> is Filipino for “to twinkle”. We look for the spark in every creator, then help it shine
-       with skills, support and opportunities.</p>
-  </div>
-</section>
-
-<section aria-labelledby="family-heading">
-  <p class="eyebrow">The Kutitap family</p>
-  <h2 id="family-heading">Many names, one mission</h2>
-  <p>You might know us through one of these six initiatives:</p>
-  <?php require __DIR__ . '/includes/constellation.php'; ?>
-  <div class="card-grid">
-    <article class="card">
-      <h3>Our initiatives</h3>
-      <p>Different names, the same team and the same goal: helping you shine.</p>
-      <a href="/initiatives.php">Explore our initiatives →</a>
-    </article>
-    <article class="card">
-      <h3>IZAR Connect internships</h3>
-      <p>Through the Izar Connect Institute, we run a remote joint internship with Terraland Europe and Tinig UK:
-         marketing, web, design, CRM and more.</p>
-      <a href="/izar-connect.php">See the internship →</a>
-    </article>
-    <article class="card">
-      <h3>Say hello</h3>
-      <p>Creators, brands, partners, parents and guardians: we’d love to hear from you.</p>
-      <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a>
-    </article>
-  </div>
-</section>
-
-<section aria-labelledby="world-heading">
-  <p class="eyebrow">The Kutitap world</p>
-  <h2 id="world-heading">Shop, play, learn and unwind</h2>
-  <p>Beyond streaming, these Kutitap spaces live on Izar Connect:</p>
+<!-- KUTITAP WORLD: the five spaces as a channel guide -->
+<section aria-labelledby="channels-heading">
+  <p class="eyebrow">Kutitap World</p>
+  <h2 id="channels-heading">Five channels to tune in to</h2>
+  <p>Shop, read, play, grow and meet: every Kutitap space has its own home on Izar Connect.</p>
   <?php require __DIR__ . '/includes/kutitap-spaces.php'; ?>
-  <p><a href="/izar-connect.php">Meet the whole Izar Connect family →</a></p>
+</section>
+
+<!-- IZAR CONNECT: a short strip linking to the family page -->
+<section class="family-strip" aria-labelledby="strip-heading">
+  <div>
+    <p class="eyebrow">Part of something bigger</p>
+    <h2 id="strip-heading">One of the Izar Connect family</h2>
+    <p>Kutitap shares a home, and a joint internship, with its sister organisations.</p>
+  </div>
+  <ul class="family-list">
+    <?php foreach (IZAR_FAMILY as $member): ?>
+      <li style="--tile: <?= $member['color'] ?>"><?= htmlspecialchars($member['name']) ?></li>
+    <?php endforeach; ?>
+  </ul>
+  <a class="btn btn-secondary" href="/izar-connect.php">Meet the family</a>
 </section>
 
 <?php require __DIR__ . '/includes/whats-next.php'; ?>

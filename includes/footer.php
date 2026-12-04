@@ -5,8 +5,8 @@
   <div class="container footer-inner">
     <div>
       <p class="footer-brand"><span aria-hidden="true">✦</span> <?= SITE_NAME ?></p>
-      <p>Making sure your digital dreams become reality.</p>
-      <p><em>Sa Kutitap, ikaw ang bida!</em></p>
+      <p>A talent-centric agency for live streamers.</p>
+      <p>Part of the <a href="/izar-connect.php">Izar Connect</a> family.</p>
     </div>
 
     <nav aria-label="Footer">

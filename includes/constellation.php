@@ -1,8 +1,8 @@
 <?php
-// The six initiatives as a constellation: stars joined by lines.
+// The five Kutitap spaces as a constellation: stars joined by lines.
 // The picture is decoration only (aria-hidden); the list underneath has the names.
-// Needs includes/initiatives-list.php loaded first.
-$stars = [[40, 92], [140, 40], [250, 104], [350, 30], [460, 88], [560, 44]];
+// Needs includes/izar-family.php loaded first.
+$stars = [[50, 90], [175, 38], [300, 100], [425, 34], [550, 84]];
 ?>
 <div class="constellation">
   <svg viewBox="0 0 600 140" aria-hidden="true" focusable="false">
@@ -16,8 +16,8 @@ $stars = [[40, 92], [140, 40], [250, 104], [350, 30], [460, 88], [560, 44]];
     <?php endforeach; ?>
   </svg>
   <ol>
-    <?php foreach (INITIATIVES as $i => $initiative): ?>
-      <li><a href="/initiatives.php#initiative-<?= $i + 1 ?>"><?= htmlspecialchars($initiative['name']) ?></a></li>
+    <?php foreach (KUTITAP_SPACES as $space): ?>
+      <li><a href="#<?= $space['id'] ?>"><?= htmlspecialchars($space['name']) ?></a></li>
     <?php endforeach; ?>
   </ol>
 </div>

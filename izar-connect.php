@@ -129,9 +129,9 @@ $newTab = '<span class="visually-hidden"> (opens izarconnect.com in a new tab)</
       <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a>
     </article>
     <article class="card">
-      <h3>Creator training</h3>
-      <p>Kutitap service 02: Train Like It’s Your TikTok Debut.</p>
-      <a href="/services.php#service-02">See creator training →</a>
+      <h3>Streamer support</h3>
+      <p>Not looking for an internship? See how Kutitap helps streamers grow.</p>
+      <a href="/about.php#how-we-help">How we help →</a>
     </article>
   </div>
   <p class="note">Internship details on this page come from izarconnect.com and may change. Izar Connect’s official pages always have the latest information.</p>

@@ -6,7 +6,7 @@ require_once __DIR__ . '/init.php';
 //   $pageDescription - (optional) text for the meta description, about 150 characters
 //   $pageNoIndex     - (optional) true = ask search engines not to list this page (e.g. 404)
 $pageTitle       = $pageTitle ?? 'Home';
-$pageDescription = $pageDescription ?? 'Kutitap Collective trains, manages and supports Filipino live streamers and content creators. Sa Kutitap, ikaw ang bida!';
+$pageDescription = $pageDescription ?? 'Kutitap Collective is a talent-centric agency that nurtures and represents live streamers.';
 $pageNoIndex     = $pageNoIndex ?? false;
 
 // The menu comes from SITE_PAGES in includes/init.php (also used by sitemap.xml)
@@ -44,7 +44,7 @@ $fullTitle = $pageTitle . ' | ' . SITE_NAME;
   <meta property="og:image" content="<?= htmlspecialchars(siteUrl()) ?>/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Kutitap Collective: Sa Kutitap, ikaw ang bida!">
+  <meta property="og:image:alt" content="Kutitap Collective: a talent-centric agency for live streamers">
   <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons: SVG for modern browsers, .ico for older ones, PNG for phone home screens -->

@@ -18,7 +18,7 @@ require __DIR__ . '/includes/header.php';
   <h2 id="try-these">Try one of these instead</h2>
   <div class="btn-group">
     <a class="btn btn-primary" href="/">Go to the home page</a>
-    <a class="btn btn-outline" href="/services.php">See our services</a>
+    <a class="btn btn-outline" href="/kutitap-world.php">Explore Kutitap World</a>
     <a class="btn btn-outline" href="/contact.php">Contact us</a>
   </div>
 </section>

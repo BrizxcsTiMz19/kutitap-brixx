@@ -311,7 +311,6 @@ section { padding-block: 2.75rem; }
 /* Welcome section under the title screen */
 .welcome { align-items: center; }
 .welcome-heading { font-size: clamp(2.2rem, 6vw, 3.1rem); }
-.hero-text > p { font-size: 1.15rem; max-width: 34em; }
 
 /* "✦ Talent development for live streamers & creators" */
 .chip {
@@ -326,28 +325,6 @@ section { padding-block: 2.75rem; }
   font-size: 0.9rem;
   font-weight: 700;
 }
-
-/* Violet panel next to the hero: the three key facts.
-   Flat colour and no big shadow on purpose: a gradient + blurred shadow here
-   took budget phones 3 seconds to draw (Lighthouse "total blocking time"). */
-.fact-panel {
-  margin: 0;
-  padding: 1.5rem;
-  list-style: none;
-  background: var(--color-primary);
-  color: var(--color-on-dark);
-  border-radius: var(--radius);
-  border-bottom: 6px solid var(--color-accent);
-}
-.fact-panel li { padding-block: 0.85rem; }
-.fact-panel li + li { border-top: 1px solid rgba(255, 255, 255, 0.2); }
-.fact-panel strong {
-  display: block;
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  color: var(--color-accent);
-}
-.fact-panel a { color: var(--color-on-dark); }
 
 .page-header {
   padding-block: 2.5rem 1.5rem;
@@ -366,13 +343,6 @@ section { padding-block: 2.75rem; }
 .eyebrow::before { content: "✦ "; }
 
 /* "Basta, one goal lang talaga: tulungan ka." */
-.tagline {
-  font-family: var(--font-heading);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--color-primary);
-}
-
 /* Full-width violet band, e.g. "Abangan!" */
 .cta-band {
   background: linear-gradient(120deg, var(--color-primary), var(--color-deep));
@@ -430,23 +400,6 @@ section { padding-block: 2.75rem; }
   font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-muted);
-}
-
-/* Lists of names shown as chips (the six initiatives) */
-.pill-list {
-  list-style: none;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.pill-list li {
-  padding: 0.35rem 0.85rem;
-  background: var(--color-soft);
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.95rem;
 }
 
 /* Lists with a tick */
@@ -742,7 +695,7 @@ textarea { min-height: 8rem; resize: vertical; }
   to   { opacity: 1;    transform: none; }
 }
 
-/* ---- Constellation: six initiatives as stars joined by lines ---- */
+/* ---- Constellation: the five Kutitap spaces as stars joined by lines ---- */
 .constellation {
   margin-block: 1rem 2rem;
   padding: 1.5rem;
@@ -828,40 +781,282 @@ textarea { min-height: 8rem; resize: vertical; }
 .hub-tile .hub-tag { font-size: 0.85rem; font-weight: 700; color: var(--tile, var(--color-accent)); }
 .hub-tile a { margin-top: auto; font-weight: 700; color: var(--color-on-dark); }
 
-/* ---- Kutitap world: Kutitap's spaces as cards with a big icon ---- */
-.space-grid { display: grid; gap: var(--space); margin-top: 1.25rem; }
-.space-card {
+/* ---- Channel guide: each Kutitap space is a "stream screen" tile ---- */
+.channel-grid {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 1rem;
-  align-items: start;
-  padding: 1.25rem;
+  gap: var(--space);
+}
+.channel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-left: 4px solid var(--color-accent);
   border-radius: var(--radius);
   transition: transform 0.2s ease;
 }
-.space-card:hover { transform: translateY(-4px); }
-.space-card:hover .space-icon { animation: wiggle 0.5s ease; }
-.space-card h3 { margin: 0 0 0.3rem; font-size: 1.15rem; }
-.space-card p { margin: 0 0 0.5rem; }
-.space-card a { font-weight: 700; }
-.space-icon {
+.channel:hover { transform: translateY(-4px); }
+.channel-screen,
+.feature-screen {
+  position: relative;
   display: grid;
   place-items: center;
-  width: 3rem;
-  height: 3rem;
-  font-size: 1.5rem;
-  background: var(--color-soft);
+  aspect-ratio: 16 / 9;
+  background: var(--color-ink);
+  border-bottom: 4px solid var(--ch);
+  color: var(--color-on-dark);
+}
+.channel-icon { font-size: 2.75rem; }
+.channel-screen { aspect-ratio: 5 / 2; }          /* phones: a shorter screen */
+.channel:hover .channel-icon { animation: wiggle 0.5s ease; }
+.channel-no {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ch);
+}
+.channel-kind {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.6rem;
+  padding: 0.15rem 0.6rem;
+  background: var(--ch);
+  color: var(--color-ink);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.channel-body { display: flex; flex-direction: column; flex: 1; padding: 1.25rem; }
+.channel-body h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.channel-body p { margin: 0 0 0.75rem; }
+.channel-body a { margin-top: auto; font-weight: 700; }
+
+/* ---- Home: "Kutitap pass", a ticket-style card with the key facts ---- */
+.lead { font-size: 1.15rem; max-width: 34em; }
+.pass {
+  position: relative;
+  padding: 1.5rem;
+  background: var(--color-primary);
+  color: var(--color-on-dark);
+  border-top: 6px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+.pass::before,
+.pass::after {                /* the two "punched holes" of a ticket */
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: -0.75rem;
+  background: var(--color-bg);
   border-radius: 50%;
+}
+.pass::before { left: -0.75rem; }
+.pass::after  { right: -0.75rem; }
+.pass-top {
+  margin: 0 0 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+.pass dl { margin: 0; display: grid; gap: 0.75rem; }
+.pass dl div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.35);
+}
+.pass dt { font-size: 0.9rem; font-weight: 700; color: #DAD5F2; }
+.pass dd { margin: 0; font-weight: 700; }
+.pass a { color: var(--color-on-dark); }
+.pass-code {
+  margin: 1rem 0 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: var(--color-accent);
+}
+
+/* ---- Home: "Nurture" and "Represent" ---- */
+.duo { display: grid; gap: var(--space); }
+.duo-card {
+  padding: 1.75rem 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.duo-card-alt { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-on-dark); }
+.duo-card-alt h3 { color: var(--color-on-dark); }
+.duo-word {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 8vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+.duo-card-alt .duo-word { color: var(--color-accent); }
+
+/* ---- Home: Izar Connect family strip ---- */
+.family-strip { display: grid; gap: 1.25rem; align-items: center; }
+.family-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.family-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.family-list li::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--tile);
+  border-radius: 50%;
+}
+.family-strip .btn { justify-self: start; }
+
+/* ---- Kutitap World: one section per space, screen + text ---- */
+.feature {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+  border-top: 2px dashed var(--color-border);
+}
+.feature h2 { margin-top: 0; }
+.feature-screen { border-radius: var(--radius); border-bottom-width: 6px; }
+.feature-icon { font-size: 4rem; }
+.feature-quote {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.link-row { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.link-row a {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.link-row a:hover { background: var(--color-primary); color: var(--color-on-dark); }
+.status-list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.status-list li { display: flex; align-items: center; gap: 0.75rem; }
+.badge {
+  padding: 0.1rem 0.6rem;
+  background: var(--color-soft);
+  color: var(--color-primary);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.event-facts { margin: 0; display: grid; gap: 0.6rem; }
+.event-facts dt { font-size: 0.85rem; font-weight: 700; color: var(--color-muted); }
+.event-facts dd { margin: 0; font-weight: 700; }
+
+/* ---- About: steps, promise quote, countries, space links ---- */
+.steps { list-style: none; counter-reset: step; margin: 1.5rem 0 0; padding: 0; display: grid; gap: var(--space); }
+.step {
+  counter-increment: step;
+  padding: 1.5rem 1.25rem 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  border-radius: var(--radius);
+}
+.step::before {
+  content: "Step " counter(step);
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+.step h3 { margin: 0 0 0.35rem; font-size: 1.15rem; }
+.step p { margin: 0; }
+.quote-card {
+  margin: 0;
+  padding: 1.75rem 1.5rem;
+  background: var(--color-ink);
+  color: var(--color-on-dark);
+  border-radius: var(--radius);
+}
+.quote-card p {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.quote-card p::before { content: "✦ "; color: var(--color-accent); }
+.quote-card footer { font-size: 0.9rem; font-weight: 700; color: var(--color-accent); }
+.country-grid { display: grid; gap: var(--space); }
+.country {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 1rem;
+  align-content: start;
+  padding: 1.5rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+}
+.country > :not(.country-code) { grid-column: 2; }
+.country-code {
+  grid-row: 1 / span 3;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  border-radius: 50%;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.country h3 { margin: 0 0 0.25rem; }
+.country p { margin: 0 0 0.5rem; }
+.space-links { list-style: none; margin: 1rem 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.space-links a {
+  display: inline-flex;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--ch);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
 }
 
 
 /* ---------- 10. Tablet (600px and up) ---------- */
 @media (min-width: 600px) {
   .card-grid { grid-template-columns: repeat(2, 1fr); }
-  .hub-grid, .space-grid { grid-template-columns: repeat(2, 1fr); }
+  .hub-grid, .channel-grid, .duo, .country-grid, .steps { grid-template-columns: repeat(2, 1fr); }
+  .channel-screen { aspect-ratio: 16 / 9; }
 }
 
 
@@ -883,7 +1078,14 @@ textarea { min-height: 8rem; resize: vertical; }
   .card-grid { grid-template-columns: repeat(3, 1fr); }
   .hub { padding: 2.5rem; }
   .hub-grid { grid-template-columns: repeat(4, 1fr); }
-  .space-grid { grid-template-columns: repeat(3, 1fr); }
+  .channel-grid { grid-template-columns: repeat(6, 1fr); }
+  .channel { grid-column: span 2; }                   /* 3 tiles on the first row... */
+  .channel:nth-child(n + 4) { grid-column: span 3; }  /* ...and 2 wider ones below */
+  .steps { grid-template-columns: repeat(4, 1fr); }
+  .family-strip { grid-template-columns: 1fr 1fr auto; gap: 2rem; }
+  .feature { grid-template-columns: 2fr 3fr; gap: 2.5rem; }
+  .feature:nth-of-type(odd) { grid-template-columns: 3fr 2fr; }
+  .feature:nth-of-type(odd) .feature-screen { order: 2; }
 
   .footer-inner {
     grid-template-columns: 1fr 1fr;
