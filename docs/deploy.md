@@ -1,5 +1,11 @@
 # Deploy checklist: kutitap-brixx → free host (Plan B)
 
+> ✅ **Live on Vercel (4 Dec 2026): https://kutitap-brixx.vercel.app**
+> InfinityFree was down, so the site moved to Vercel (free Hobby plan, connected to GitHub).
+> Every `git push` to `main` updates the live site automatically. HTTPS is built in.
+> The contact form is switched off on Vercel (it can't keep saved messages); the page shows an email link.
+> The InfinityFree / TinkerHost steps below are kept for a PHP host with FTP later.
+
 Follow from top to bottom. Tick each box as you go: `[ ]` → `[x]`.
 This file is in `docs/`, which is **never uploaded**.
 
