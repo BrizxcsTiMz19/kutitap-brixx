@@ -30,15 +30,12 @@ require __DIR__ . '/includes/initiatives-list.php';
   </div>
 </section>
 
-<section class="split" aria-labelledby="mission-heading">
-  <div>
-    <p class="eyebrow">Our mission</p>
-    <h2 id="mission-heading">One goal, whatever the name</h2>
-    <p>To be your guide and partner in this wild, wonderful digital journey and in leadership training.</p>
-  </div>
-  <div class="highlight">
-    <p class="tagline">Basta, one goal lang talaga: tulungan ka.</p>
-  </div>
+<section aria-labelledby="mission-heading">
+  <p class="eyebrow">Our mission</p>
+  <h2 id="mission-heading">Six stars, one sky</h2>
+  <p>To be your guide and partner in this wild, wonderful digital journey and in leadership training.</p>
+  <?php require __DIR__ . '/includes/constellation.php'; ?>
+  <p class="tagline">Basta, one goal lang talaga: tulungan ka.</p>
 </section>
 
 <?php require __DIR__ . '/includes/whats-next.php'; ?>

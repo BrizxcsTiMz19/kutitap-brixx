@@ -4,6 +4,7 @@
 //   2. Contact form checks (same rules as contact.php)
 //   3. Back-to-top button
 //   4. Scroll reveal: cards fade up as they scroll into view
+//   5. Header gets a shadow once you scroll down
 //
 // Remember: these JavaScript checks are only for convenience.
 // The real protection is the PHP validation in contact.php,
@@ -204,7 +205,7 @@
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
   // Not the hero: it should be visible straight away
-  const items = document.querySelectorAll('main section:not(.hero) .card, main .highlight, main .cta-band, main section:not(.hero) .fact-panel');
+  const items = document.querySelectorAll('main section:not(.hero) .card, main .highlight, main .cta-band, main section:not(.hero) .fact-panel, main .constellation');
 
   // IntersectionObserver tells us when an item enters the screen,
   // without checking positions on every scroll (which would slow the page).
@@ -223,4 +224,23 @@
     item.style.setProperty('--delay', (i % 3) * 0.08 + 's');
     observer.observe(item);
   });
+})();
+
+
+/* ---------- 5. Header shadow on scroll ---------- */
+// A tiny invisible marker sits at the very top of the page. When it scrolls out
+// of view, the header gets the "is-scrolled" class (shadow + smaller logo).
+// IntersectionObserver avoids reading the scroll position on every scroll event.
+(function () {
+  const header = document.querySelector('.site-header');
+  if (!header || !('IntersectionObserver' in window)) return;
+
+  const marker = document.createElement('div');
+  marker.setAttribute('aria-hidden', 'true');
+  marker.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;';
+  document.body.prepend(marker);
+
+  new IntersectionObserver(function (entries) {
+    header.classList.toggle('is-scrolled', !entries[0].isIntersecting);
+  }).observe(marker);
 })();

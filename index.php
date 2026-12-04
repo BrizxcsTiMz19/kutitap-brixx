@@ -8,10 +8,21 @@ require __DIR__ . '/includes/initiatives-list.php';
 <!-- Kutitap Collective information: owner to approve before launch -->
 
 <section class="hero">
+  <!-- Night sky (decoration only): two twinkling star layers and sparkles.
+       (Drifting glows were tried too, but with the stars they slowed budget phones.) -->
+  <div class="stars" aria-hidden="true"></div>
+  <div class="stars layer-2" aria-hidden="true"></div>
   <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
   <div class="hero-text">
     <p class="chip"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE NA!</span> Talent development for live streamers &amp; creators</p>
-    <h1>Sa Kutitap, ikaw ang <span class="marker">bida</span>!</h1>
+    <h1>
+      <?php
+      // Each word in its own span so they can appear one after another (see .word in style.css)
+      $words = ['Sa', 'Kutitap,', 'ikaw', 'ang', '<span class="marker">bida</span>!'];
+      foreach ($words as $i => $word): ?>
+        <span class="word" style="--i: <?= $i ?>"><?= $word ?></span>
+      <?php endforeach; ?>
+    </h1>
     <p>Hala, finally! We’re so glad you’re here. Kutitap Collective helps Filipino live streamers and
        content creators build careers that last, with training, management and a community that has your back.</p>
     <div class="btn-group">
@@ -68,15 +79,12 @@ require __DIR__ . '/includes/initiatives-list.php';
 <section aria-labelledby="family-heading">
   <p class="eyebrow">The Kutitap family</p>
   <h2 id="family-heading">Many names, one mission</h2>
+  <p>You might know us through one of these six initiatives:</p>
+  <?php require __DIR__ . '/includes/constellation.php'; ?>
   <div class="card-grid">
     <article class="card">
       <h3>Our initiatives</h3>
-      <p>You might know us through one of these:</p>
-      <ul class="pill-list">
-        <?php foreach (INITIATIVES as $initiative): ?>
-          <li><?= htmlspecialchars($initiative['name']) ?></li>
-        <?php endforeach; ?>
-      </ul>
+      <p>Different names, the same team and the same goal: helping you shine.</p>
       <a href="/initiatives.php">Explore our initiatives →</a>
     </article>
     <article class="card">
