@@ -16,6 +16,7 @@ return [
     // How contact messages are delivered:
     //   'file' = save to a file (good for local testing and free hosts that block mail())
     //   'mail' = send with PHP mail()
+    'formspree_form_id' => '',   // optional: Formspree form ID (letters and numbers) to email messages
     'mail_mode' => 'file',
 
     // Who receives contact messages

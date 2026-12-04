@@ -24,7 +24,7 @@ Vercel runs this site through the community PHP runtime (`vercel-php`):
 
 - `vercel.json` sends CSS, JS and images straight to the browser and every other address to `api/index.php`.
 - `api/index.php` runs only the pages on its list; everything else gets the 404 page.
-- The contact form is switched off on Vercel (it can't keep saved messages there) and shows an email link instead.
+- The contact form emails messages through Formspree when the Vercel environment variable `FORMSPREE_FORM_ID` is set. Without it, the page shows an email link instead (Vercel can't keep saved messages).
 
 To deploy: sign in at vercel.com with GitHub → **Add New → Project** → import `kutitap-brixx` → **Deploy**.
 Every `git push` to `main` updates the live site automatically.

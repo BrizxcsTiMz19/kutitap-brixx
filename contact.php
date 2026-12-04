@@ -11,17 +11,26 @@
 //   6. Post/Redirect/Get: refreshing won't send the message twice
 //   7. Rate limit: one message per minute from the same address
 //   8. Protected session cookie (HttpOnly, SameSite, Secure)
+//
+// On Vercel (no sessions or saved files) steps 1 and 6 use a cookie and
+// ?sent=1 instead of the session, step 7 is left to Formspree, and messages
+// are emailed through Formspree instead of saved to a file.
 // ============================================================
 
 require_once __DIR__ . '/includes/init.php';
 $config = require __DIR__ . '/includes/load-config.php';
 
-// Vercel forgets saved files between visits, so messages (and the session
-// and rate-limit records) can't be kept there. On Vercel the page shows a
-// notice and an email link instead of the form. Everywhere else the form works.
-$formAvailable = !ON_VERCEL;
+// Formspree (formspree.io) emails each message to you. Used when its form ID is set:
+// on Vercel as the environment variable FORMSPREE_FORM_ID, or in config.php as 'formspree_form_id'.
+$formspreeId = (string) (getenv('FORMSPREE_FORM_ID') ?: ($config['formspree_form_id'] ?? ''));
 
-if ($formAvailable) {
+// Vercel forgets saved files between visits, so there it can't use PHP sessions,
+// save messages to a file or keep the rate-limit record. On Vercel the form
+// therefore needs Formspree; without it the page shows an email link instead.
+$canStoreFiles = !ON_VERCEL;
+$formAvailable = $canStoreFiles || $formspreeId !== '';
+
+if ($formAvailable && $canStoreFiles) {
     // SECURITY 8: protect the session cookie BEFORE session_start() (review fix #4)
     //   httponly - JavaScript can't read the cookie (protects it if a script is ever injected)
     //   samesite - the browser won't send it with forms posted from other sites (extra CSRF defence)
@@ -52,14 +61,35 @@ $topics = [
 const MAX_NAME     = 100;
 const MAX_MESSAGE  = 3000;
 const WAIT_SECONDS = 60;     // minimum time between messages from one address
+const THANK_YOU    = 'Thank you! Your message has been sent. We will reply within a few days.';
 
 // Where saved messages and the rate-limit record are kept.
 // On the live site, set 'messages_dir' in config.php to a folder OUTSIDE htdocs (review fix #2).
 $messagesDir = $config['messages_dir'] ?? __DIR__ . '/messages';
 
-// SECURITY 1: create one CSRF token per visitor session.
-if ($formAvailable && empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+// SECURITY 1: create one CSRF token per visitor.
+$csrfToken = '';
+if ($formAvailable && $canStoreFiles) {
+    // Normal hosts: keep the token in the visitor's session
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    $csrfToken = $_SESSION['csrf_token'];
+} elseif ($formAvailable) {
+    // Vercel (no sessions): keep the token in a protected cookie and in the form.
+    // Another website can't read or set our cookie, so it can't send a matching
+    // pair ("double-submit cookie").
+    $csrfToken = textValue($_COOKIE, 'kt_csrf');
+    if (!preg_match('/^[a-f0-9]{64}$/', $csrfToken)) {
+        $csrfToken = bin2hex(random_bytes(32));
+        setcookie('kt_csrf', $csrfToken, [
+            'expires'  => 0,
+            'path'     => '/',
+            'secure'   => true,
+            'httponly' => true,
+            'samesite' => 'Strict',
+        ]);
+    }
 }
 
 $errors = [];        // field name => error message
@@ -81,7 +111,7 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $old['message'] = trim(textValue($_POST, 'message'));
 
     // SECURITY 1: check the token. hash_equals() compares safely (no timing leaks).
-    if (!hash_equals($_SESSION['csrf_token'], textValue($_POST, 'csrf_token'))) {
+    if ($csrfToken === '' || !hash_equals($csrfToken, textValue($_POST, 'csrf_token'))) {
         $errors['form'] = 'Your session expired. Please try sending the form again.';
     }
 
@@ -89,9 +119,7 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
     // Its name doesn't look like anything browsers autofill (review fix #8).
     // If it has a value, a bot filled it in: pretend it worked, but send nothing.
     if (textValue($_POST, 'kt_hp_field') !== '') {
-        $_SESSION['flash'] = 'Thank you! Your message has been sent.';
-        header('Location: /contact.php');
-        exit;
+        redirectWithThankYou($canStoreFiles);
     }
 
     // SECURITY 3: validate every field on the server.
@@ -125,14 +153,15 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // SECURITY 7: rate limit (review fix #3). Checked last, so people still
     // see their field errors first.
+    // On Vercel there is nowhere to keep the record; Formspree limits sending there.
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'unknown';
-    if (!$errors && secondsSinceLastMessage($messagesDir, $ip) < WAIT_SECONDS) {
+    if (!$errors && $canStoreFiles && secondsSinceLastMessage($messagesDir, $ip) < WAIT_SECONDS) {
         $errors['form'] = 'You just sent a message. Please wait a minute before sending another.';
     }
 
     // No errors: deliver the message
     if (!$errors) {
-        $sent = deliverMessage($config, $messagesDir, [
+        $sent = deliverMessage($config, $formspreeId, $messagesDir, [
             'time'    => date('c'),
             'name'    => $old['name'],
             'email'   => $old['email'],
@@ -142,21 +171,23 @@ if ($formAvailable && $_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         if ($sent) {
-            recordMessageTime($messagesDir, $ip);
-            // SECURITY 6: Post/Redirect/Get. Store the thank-you note in the session,
-            // redirect, and show it once. Refreshing the page won't resend the form.
-            $_SESSION['flash'] = 'Thank you! Your message has been sent. We will reply within a few days.';
-            $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // fresh token for next time
-            header('Location: /contact.php');
-            exit;
+            if ($canStoreFiles) {
+                recordMessageTime($messagesDir, $ip);
+                $_SESSION['csrf_token'] = bin2hex(random_bytes(32)); // fresh token for next time
+            }
+            redirectWithThankYou($canStoreFiles);
         }
         $sendFailed = true;
     }
 }
 
 // Show the thank-you message once, then forget it
-$flash = $_SESSION['flash'] ?? '';
-unset($_SESSION['flash']);
+if ($canStoreFiles) {
+    $flash = $_SESSION['flash'] ?? '';
+    unset($_SESSION['flash']);
+} else {
+    $flash = textValue($_GET, 'sent') === '1' ? THANK_YOU : '';
+}
 
 
 // ------------------------------------------------------------
@@ -236,11 +267,65 @@ function readRateFile(string $file): array
 }
 
 /**
- * Sends or saves the message depending on config 'mail_mode'.
- * Returns true if it worked.
+ * SECURITY 6: Post/Redirect/Get. Redirect after sending, so refreshing the page
+ * won't send the form again. The thank-you note is kept in the session, or on
+ * Vercel (no sessions) passed as ?sent=1.
  */
-function deliverMessage(array $config, string $dir, array $msg): bool
+function redirectWithThankYou(bool $useSession): never
 {
+    if ($useSession) {
+        $_SESSION['flash'] = THANK_YOU;
+        header('Location: /contact.php');
+    } else {
+        header('Location: /contact.php?sent=1');
+    }
+    exit;
+}
+
+/**
+ * Sends the message to Formspree, which emails it to you.
+ * Returns true if Formspree accepted it.
+ */
+function sendToFormspree(string $formId, array $msg): bool
+{
+    // A form ID is letters and numbers only: refuse anything else
+    if (!preg_match('/^[A-Za-z0-9]+$/', $formId)) {
+        return false;
+    }
+    $ch = curl_init('https://formspree.io/f/' . $formId);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => json_encode([
+            'name'     => $msg['name'],
+            'email'    => $msg['email'],   // Formspree uses it as the reply-to address
+            'topic'    => $msg['topic'],
+            'message'  => $msg['message'],
+            '_subject' => 'Kutitap website: ' . $msg['topic'],
+        ], JSON_UNESCAPED_UNICODE),
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'Accept: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_TIMEOUT        => 10,
+    ]);
+    curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+    if ($status < 200 || $status >= 300) {
+        error_log("Formspree refused the message (HTTP $status)");
+        return false;
+    }
+    return true;
+}
+
+/**
+ * Sends or saves the message: Formspree if a form ID is set, otherwise
+ * depending on config 'mail_mode'. Returns true if it worked.
+ */
+function deliverMessage(array $config, string $formspreeId, string $dir, array $msg): bool
+{
+    if ($formspreeId !== '') {
+        return sendToFormspree($formspreeId, $msg);
+    }
+
     if (($config['mail_mode'] ?? 'file') === 'mail') {
         $subject = 'Kutitap website: ' . $msg['topic'];
         $body    = "Name: {$msg['name']}\nEmail: {$msg['email']}\nTopic: {$msg['topic']}\n\n{$msg['message']}\n";
@@ -302,7 +387,7 @@ require __DIR__ . '/includes/header.php';
 
   <!-- novalidate: we show our own error messages (PHP here, JavaScript in main.js) -->
   <form class="form" id="contact-form" method="post" action="/contact.php" novalidate>
-    <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token']) ?>">
+    <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
     <!-- SECURITY 2: honeypot. Hidden from people and screen readers; bots fill it in. -->
     <div class="hp-field" aria-hidden="true">
