@@ -54,16 +54,12 @@ $fullTitle = $pageTitle . ' | ' . SITE_NAME;
   <meta name="theme-color" content="#1B1530">
 
   <!-- Fonts: Space Grotesk 700 (headings), DM Sans 400/700 (body) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- media="print" + onload: the font file loads in the background without blocking the page.
-       Text shows straight away in the fallback font, then switches when the font arrives.
-       (Lighthouse fix: "render-blocking resources") -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap"
-        media="print" onload="this.media='all'">
-  <noscript>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Space+Grotesk:wght@700&display=swap">
-  </noscript>
+  <!-- The font files live on our own site (assets/fonts, @font-face in style.css).
+       "preload" starts downloading them straight away, so they are usually ready before
+       the first paint. Loading them from Google Fonts made the text switch fonts after
+       the page appeared, and that re-layout froze phones for a moment (Lighthouse "TBT"). -->
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-grotesk-700-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- asset() adds ?v=<last changed time>, so browsers fetch the new file after every change
        even though .htaccess tells them to cache it -->

@@ -5,6 +5,25 @@
    ========================================================== */
 
 
+/* ---------- 0. Fonts (files in assets/fonts, preloaded in header.php) ----------
+   Latin letters only, which keeps the files small. DM Sans is a "variable" font:
+   one file has every weight from 100 to 1000. Both fonts are free (SIL Open Font Licence). */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+  src: url("../fonts/dm-sans-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/space-grotesk-700-latin.woff2") format("woff2");
+}
+
+
 /* ---------- 1. Variables (change the look here) ---------- */
 :root {
   /* Colours (every text pair passes WCAG AA) */

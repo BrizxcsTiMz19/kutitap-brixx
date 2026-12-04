@@ -54,7 +54,7 @@ Ratios calculated with the WCAG 2 relative-luminance formula.
 | Headings | **Poppins** | 600 | Round and friendly, easy to read on small screens |
 | Body | **Nunito Sans** | 400, 700 | Soft and very readable at small sizes |
 
-- Load from Google Fonts with only these 3 weights (keeps it light on mobile data), using `display=swap`.
+- Self-hosted in `assets/fonts` (Latin subset, woff2) and preloaded in `header.php`. Loading them from Google Fonts made the text re-layout after the page appeared, which cost about 0.2–0.5 s of blocking time on the About page.
 - Fallback: `system-ui, sans-serif`, so text still shows if fonts fail to load.
 - Sizes: body 1rem (16px), line-height 1.6; h1 2rem on phone → 2.75rem on desktop; h2 1.5rem → 2rem.
 
