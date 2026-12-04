@@ -451,3 +451,18 @@ document.querySelectorAll('[data-tabs]').forEach(function (box) {
 
   numbers.forEach(function (el) { observer.observe(el); });
 })();
+
+/* ---------- 9. Copy the email address (Contact page) ---------- */
+// The button is hidden until JavaScript runs, because it can't work without it.
+(function () {
+  const btn = document.querySelector(".copy-btn[data-copy]");
+  if (!btn || !navigator.clipboard) return;
+  const label = btn.textContent;
+  btn.hidden = false;
+  btn.addEventListener("click", function () {
+    navigator.clipboard.writeText(btn.dataset.copy).then(function () {
+      btn.textContent = "Copied ✓";
+      setTimeout(function () { btn.textContent = label; }, 2000);
+    });
+  });
+})();

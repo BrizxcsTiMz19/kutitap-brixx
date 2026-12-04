@@ -2458,6 +2458,191 @@ a.ticket strong::after { content: " →"; color: var(--color-primary); }
   .orbit-planet { animation: none; }
 }
 
+/* ---- Contact: "Other ways" as an envelope, a pass and two stamps ---- */
+.mailroom { display: grid; gap: 1.25rem; margin-top: 1.25rem; align-items: stretch; }
+.mailroom h3 { margin: 0.25rem 0 0.5rem; }
+.envelope {
+  position: relative;
+  overflow: hidden;
+  padding: 3.75rem 1.5rem 1.5rem;
+  background: #FFF6D6;
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0 var(--color-primary);
+}
+.envelope-flap {                     /* the folded triangle at the top */
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3rem;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.envelope-stamp {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.9rem;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 3rem;
+  font-size: 1.2rem;
+  color: var(--color-accent);
+  background: var(--color-primary);
+  outline: 2px dotted var(--color-primary);
+  outline-offset: 2px;
+  transform: rotate(6deg);
+}
+.envelope h3 { font-size: clamp(1.05rem, 4vw, 1.35rem); overflow-wrap: anywhere; }
+.copy-btn {
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-on-dark);
+  background: var(--color-ink);
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.copy-btn[hidden] { display: none; }
+.copy-btn:hover { background: var(--color-primary); }
+.pass-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.5rem 1.5rem;
+  color: var(--color-on-dark);
+  background: var(--color-primary);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0 #A799FF;
+}
+.pass-card h3 { color: var(--color-on-dark); }
+.pass-card a { margin-top: auto; font-weight: 700; color: var(--color-accent); }
+.pass-top {
+  align-self: flex-start;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  background: #A799FF;
+  border-radius: 999px;
+}
+.pass-holes {                        /* a punched row along the edge, like a lanyard pass */
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 0.6rem;
+  background: var(--color-bg);
+  border-radius: 999px;
+}
+.stamps-card {
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-ink);
+  border-radius: 1rem;
+  box-shadow: 5px 5px 0 var(--color-accent);
+}
+.reg-stamps { list-style: none; margin: 0.75rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+.reg-stamp { display: flex; align-items: center; gap: 0.9rem; }
+.reg-stamp b {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: var(--ch);
+  border: 3px double var(--ch);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+}
+.reg-stamp:nth-child(2) b { transform: rotate(10deg); }
+.reg-stamp a, .reg-stamp span { font-size: 0.95rem; }
+.reg-stamp a { display: inline-block; padding-block: 0.4rem; }
+
+/* ---- Contact: two little live clocks ---- */
+.mini-clocks { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.mini-clock { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; }
+.mini-clock .city-sky { font-size: 2.2rem; }
+.mini-clock h3 { margin: 0; font-size: 1rem; }
+.mini-country { font-weight: 400; opacity: 0.8; }
+.mini-clock .city-time { margin: 0.2rem 0 0; font-size: 2rem; }
+
+/* ---- Contact: FAQ as a stream chat ---- */
+.chat-window {
+  max-width: 48rem;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  background: var(--color-ink);
+  border-radius: 1.25rem;
+}
+.chat-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.75rem 1.25rem;
+  font-weight: 700;
+  color: var(--color-on-dark);
+  background: #2A2346;
+}
+.chat-hint { margin-left: auto; font-size: 0.8rem; font-weight: 400; opacity: 0.75; }
+.chat-faq { margin: 0; padding: 1rem; gap: 0.6rem; max-width: none; }
+.chat-faq .faq-item { background: transparent; border: 0; border-radius: 0; }
+.chat-faq .faq-item summary {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.25rem;
+  color: var(--color-on-dark);
+}
+.chat-faq .faq-item summary::after { margin-left: auto; color: var(--color-accent); }
+.chat-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.4rem;
+  height: 2.4rem;
+  font-size: 1.2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+}
+.chat-q {
+  padding: 0.6rem 0.9rem;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0.2rem 1rem 1rem 1rem;
+  transition: background 0.15s ease;
+}
+.chat-faq .faq-item summary:hover .chat-q { background: rgba(255, 255, 255, 0.14); }
+.chat-faq .faq-item[open] .chat-q { background: rgba(167, 153, 255, 0.25); }
+.chat-faq .faq-item summary:focus-visible { outline-color: var(--color-accent); }
+.chat-answer {
+  margin: 0.4rem 0 0.6rem 1.5rem;
+  padding: 0.75rem 1rem;
+  color: var(--color-ink);
+  background: var(--color-accent);
+  border-radius: 1rem 0.2rem 1rem 1rem;
+}
+.chat-mod {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  padding: 0 0.45rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-accent);
+  background: var(--color-ink);
+  border-radius: 0.3rem;
+}
+.chat-faq .faq-item .chat-answer p { padding: 0; color: var(--color-ink); }
+.chat-answer a { color: var(--color-ink); font-weight: 700; }
+
 /* Speed: the browser skips styling and laying out page sections until they are near the screen.
    The first screen (title and welcome) is left alone so it shows straight away. */
 main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero):not(.loop-band):not(.word-entry):not(.about-hero):not(.guide-hero):not(.events-hero):not(.izar-hero):not(.no-cv) {   /* no-cv: shadows or tilted cards poke outside */   /* loop-band: its corner star and shadow poke outside */
@@ -2470,6 +2655,10 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .card-grid { grid-template-columns: repeat(2, 1fr); }
   .hub-grid, .channel-grid, .country-grid, .steps, .ticket-row, .form-row { grid-template-columns: repeat(2, 1fr); }
   .footer-inner { grid-template-columns: 1fr 1fr; }
+  .mailroom { grid-template-columns: 1.3fr 1fr; }
+  .mailroom .stamps-card { grid-column: 1 / -1; }
+  .mini-clocks { grid-template-columns: 1fr 1fr; }
+  .chat-answer { margin-left: 3.4rem; }
   .track-grid { grid-template-columns: repeat(2, 1fr); }
   .intern-facts { grid-template-columns: repeat(4, 1fr); }
   .kitchen-row { grid-template-columns: repeat(3, 1fr); }
@@ -2513,6 +2702,8 @@ main > section:not(.title-screen):not(.welcome):not(.page-header):not(.join-hero
   .guide-hero { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
   .goal-grid { grid-template-columns: repeat(3, 1fr); }
   .events-hero { grid-template-columns: 1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
+  .mailroom { grid-template-columns: 1.4fr 1fr 1fr; }
+  .mailroom .stamps-card { grid-column: auto; }
   .izar-hero { grid-template-columns: 1.1fr 1fr; gap: 3rem; padding-block: 4rem 4.5rem; }
   .track-grid { grid-template-columns: repeat(3, 1fr); }
   .arena-banner { grid-template-columns: 2fr 3fr; padding: 1.75rem 2rem; }

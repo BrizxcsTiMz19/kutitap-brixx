@@ -430,7 +430,7 @@ $faq = [
     ['How do the internships work?',
      'They run through the Izar Connect Institute, together with Izar Connect. <a href="/izar-connect.php">Read about the joint internship</a>.'],
     ['When is the next Lakas ng Lima or Weekend Palooza?',
-     'Both are still to be announced. Choose “Just keep me updated” on the form and we’ll let you know. <a href="/events.php">See past events</a>.'],
+     'Both are still to be announced. Pick “Keep me updated” on the form and we’ll let you know. <a href="/events.php">See past events</a>.'],
     ['What happens after I send the form?',
      'Your message goes to the Kutitap team only, and we reply to the email you gave. <a href="/privacy.php">How we handle your details</a>.'],
 ];
@@ -626,42 +626,83 @@ $topicChips = [
   </div>
 </section>
 
-<section aria-labelledby="get-in-touch">
+<!-- OTHER WAYS: an envelope, an internship pass and two "registered" stamps -->
+<section class="no-cv" aria-labelledby="get-in-touch">
   <p class="eyebrow">Other ways</p>
   <h2 id="get-in-touch">Prefer email or just checking us out?</h2>
-  <div class="card-grid">
-    <article class="card">
+  <div class="mailroom">
+    <article class="envelope">
+      <span class="envelope-flap" aria-hidden="true"></span>
+      <span class="envelope-stamp" aria-hidden="true">✦</span>
       <p class="label">Email</p>
       <h3><a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a></h3>
       <p>For streamers, partners and anyone with a question about Kutitap.</p>
+      <button type="button" class="copy-btn" data-copy="<?= SITE_EMAIL ?>" hidden>Copy address</button>
     </article>
-    <article class="card">
-      <p class="label">Internships</p>
+
+    <article class="pass-card">
+      <p class="pass-top"><span aria-hidden="true">🎓</span> Internships</p>
       <h3>Izar Connect Institute</h3>
       <p>Internships and training, run with Izar Connect.</p>
       <a href="/izar-connect.php">About the joint internship →</a>
+      <span class="pass-holes" aria-hidden="true"></span>
     </article>
-    <article class="card">
+
+    <article class="stamps-card">
       <p class="label">Registered</p>
       <h3>Philippines &amp; United Kingdom</h3>
-      <ul>
-        <li>Securities and Exchange Commission (SEC)</li>
-        <li><a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House · Company no. 15636941<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      <ul class="reg-stamps">
+        <li class="reg-stamp" style="--ch: #4F46E5">
+          <b aria-hidden="true">PH</b>
+          <span>Securities and Exchange Commission (SEC)</span>
+        </li>
+        <li class="reg-stamp" style="--ch: #DB2777">
+          <b aria-hidden="true">UK</b>
+          <a href="<?= COMPANIES_HOUSE_URL ?>" target="_blank" rel="noopener">Companies House · Company no. 15636941<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </li>
       </ul>
     </article>
   </div>
 </section>
 
+<!-- WHO'S AWAKE: live clocks for the two cities (main.js keeps them ticking) -->
+<section aria-labelledby="awake-heading">
+  <p class="eyebrow">Two time zones</p>
+  <h2 id="awake-heading">Who’s awake right now?</h2>
+  <p>Our crew works from Manila and London, so your message lands with someone in one of these two time zones.</p>
+  <div class="mini-clocks">
+    <?php foreach ([['Manila', 'Philippines', 'Asia/Manila'], ['London', 'United Kingdom', 'Europe/London']] as [$city, $country, $zone]):
+        $now = new DateTimeImmutable('now', new DateTimeZone($zone));
+        $hour = (int) $now->format('G');
+        $isDay = $hour >= 6 && $hour < 18; ?>
+      <article class="city mini-clock <?= $isDay ? 'is-day' : 'is-night' ?>" data-zone="<?= $zone ?>">
+        <span class="city-sky" aria-hidden="true"><?= $isDay ? '☀️' : '🌙' ?></span>
+        <div>
+          <h3><?= $city ?> <span class="mini-country">· <?= $country ?></span></h3>
+          <p class="city-time"><time class="city-clock"><?= $now->format('g:i A') ?></time></p>
+        </div>
+      </article>
+    <?php endforeach; ?>
+  </div>
+</section>
+
+<!-- FAQ as a stream chat: viewers ask, the crew answers -->
 <section id="faq" aria-labelledby="faq-heading">
   <p class="eyebrow">Before you ask</p>
   <h2 id="faq-heading">Quick answers</h2>
-  <div class="faq">
-    <?php foreach ($faq as [$q, $a]): ?>
-      <details class="faq-item">
-        <summary><?= e($q) ?></summary>
-        <p><?= $a ?></p>
-      </details>
-    <?php endforeach; ?>
+  <div class="chat-window">
+    <p class="chat-bar" aria-hidden="true"><span class="live-dot">LIVE</span> Stream chat <span class="chat-hint">tap a question</span></p>
+    <div class="faq chat-faq">
+      <?php foreach ($faq as $i => [$q, $a]): ?>
+        <details class="faq-item">
+          <summary><span class="chat-avatar" aria-hidden="true"><?= ['🙋', '🧒', '🌏', '🎓', '🎮', '📨'][$i % 6] ?></span><span class="chat-q"><?= e($q) ?></span></summary>
+          <div class="chat-answer">
+            <span class="chat-mod" aria-hidden="true">✦ Kutitap crew</span>
+            <p><?= $a ?></p>
+          </div>
+        </details>
+      <?php endforeach; ?>
+    </div>
   </div>
 </section>
 
