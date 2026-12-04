@@ -366,7 +366,7 @@ section { padding-block: 2.75rem; }
 /* "Basta, one goal lang talaga: tulungan ka." */
 /* Full-width violet band, e.g. "Abangan!" */
 .cta-band {
-  background: linear-gradient(120deg, var(--color-primary), var(--color-deep));
+  background: var(--color-primary);   /* flat colour: a big gradient here was slow to draw on phones */
   color: var(--color-on-dark);
   border-radius: var(--radius);
   padding: 2.25rem 1.5rem;
