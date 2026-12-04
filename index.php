@@ -8,10 +8,9 @@ require __DIR__ . '/includes/initiatives-list.php';
 <!-- Kutitap Collective information: owner to approve before launch -->
 
 <section class="hero">
-  <!-- Night sky (decoration only): two twinkling star layers and sparkles.
-       (Drifting glows were tried too, but with the stars they slowed budget phones.) -->
-  <div class="stars" aria-hidden="true"></div>
-  <div class="stars layer-2" aria-hidden="true"></div>
+  <!-- Night sky (decoration only): 14 tiny twinkling dots and a few sparkles.
+       Small separate dots are much lighter for phones than big painted star layers. -->
+  <div class="stars" aria-hidden="true"><?= str_repeat('<i></i>', 14) ?></div>
   <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
   <div class="hero-text">
     <p class="chip"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE NA!</span> Talent development for live streamers &amp; creators</p>
