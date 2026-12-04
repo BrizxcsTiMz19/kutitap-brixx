@@ -3,6 +3,7 @@
 //   1. Mobile menu toggle
 //   2. Contact form checks (same rules as contact.php)
 //   3. Back-to-top button
+//   4. Scroll reveal: cards fade up as they scroll into view
 //
 // Remember: these JavaScript checks are only for convenience.
 // The real protection is the PHP validation in contact.php,
@@ -190,5 +191,36 @@
     // Move keyboard focus to the top too, so Tab continues from the start
     const logo = document.querySelector('.logo');
     if (logo) logo.focus({ preventScroll: true });
+  });
+})();
+
+
+/* ---------- 4. Scroll reveal ---------- */
+// Cards and bands fade up as they scroll into view.
+// Skipped if the visitor asked their device to reduce motion, or the browser
+// is too old for IntersectionObserver: then everything simply stays visible.
+(function () {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+  // Not the hero: it should be visible straight away
+  const items = document.querySelectorAll('main section:not(.hero) .card, main .highlight, main .cta-band, main section:not(.hero) .fact-panel');
+
+  // IntersectionObserver tells us when an item enters the screen,
+  // without checking positions on every scroll (which would slow the page).
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);   // animate once only
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  items.forEach(function (item, i) {
+    item.classList.add('reveal');
+    // Small delay per column so cards in a row appear one after another
+    item.style.setProperty('--delay', (i % 3) * 0.08 + 's');
+    observer.observe(item);
   });
 })();

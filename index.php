@@ -8,9 +8,10 @@ require __DIR__ . '/includes/initiatives-list.php';
 <!-- Kutitap Collective information: owner to approve before launch -->
 
 <section class="hero">
+  <div class="sparkles" aria-hidden="true"><span>✦</span><span>✦</span><span>✦</span><span>✦</span><span>✦</span></div>
   <div class="hero-text">
-    <p class="chip"><span aria-hidden="true">✦</span> Talent development for live streamers &amp; creators</p>
-    <h1>Sa Kutitap, ikaw ang bida!</h1>
+    <p class="chip"><span class="live-badge"><span class="live-dot" aria-hidden="true"></span>LIVE NA!</span> Talent development for live streamers &amp; creators</p>
+    <h1>Sa Kutitap, ikaw ang <span class="marker">bida</span>!</h1>
     <p>Hala, finally! We’re so glad you’re here. Kutitap Collective helps Filipino live streamers and
        content creators build careers that last, with training, management and a community that has your back.</p>
     <div class="btn-group">
