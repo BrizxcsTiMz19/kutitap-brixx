@@ -501,9 +501,11 @@ $topicChips = [
   <?php if ($formAvailable): ?>
   <form class="form" id="contact-form" method="post" action="/contact.php" novalidate>
   <?php else: ?>
-  <!-- data-mailto: main.js turns the answers into an email. Without JavaScript, the browser's own mailto form takes over. -->
-  <form class="form" id="contact-form" method="post" action="mailto:<?= SITE_EMAIL ?>" enctype="text/plain"
-        data-mailto="<?= SITE_EMAIL ?>" novalidate>
+  <!-- data-mailto: main.js turns the answers into an email. (A mailto: action would count as
+       an insecure form, so the action stays on our own page and JavaScript does the work.) -->
+  <noscript><p class="alert alert-info">JavaScript is off, so this form can’t open your email app.
+    Please email <a href="mailto:<?= SITE_EMAIL ?>"><?= SITE_EMAIL ?></a> directly.</p></noscript>
+  <form class="form" id="contact-form" method="post" action="/contact.php" data-mailto="<?= SITE_EMAIL ?>" novalidate>
   <?php endif; ?>
     <input type="hidden" name="csrf_token" value="<?= e($csrfToken) ?>">
 
