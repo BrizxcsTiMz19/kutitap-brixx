@@ -319,7 +319,24 @@
 })();
 
 
-/* ---------- 6. Day tabs (Palooza agenda on the Events page) ---------- */
+/* ---------- 6. "Hear it" buttons (home page word card) ---------- */
+// Uses the browser's built-in speech, if it has one. Otherwise the button stays hidden.
+(function () {
+  if (!('speechSynthesis' in window)) return;
+  document.querySelectorAll('[data-say]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      const voice = new SpeechSynthesisUtterance(button.dataset.say);
+      voice.lang = 'fil-PH';     // Filipino, if the device has that voice
+      voice.rate = 0.8;
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(voice);
+    });
+  });
+})();
+
+
+/* ---------- 7. Day tabs (Palooza agenda on the Events page) ---------- */
 // Without JavaScript every day shows, one after another. With it, the days become
 // tabs: click or use the arrow keys, and only the chosen day shows.
 document.querySelectorAll('[data-tabs]').forEach(function (box) {
@@ -353,7 +370,7 @@ document.querySelectorAll('[data-tabs]').forEach(function (box) {
 });
 
 
-/* ---------- 7. Count-up numbers (home page) ---------- */
+/* ---------- 8. Count-up numbers (home page) ---------- */
 // The real number is already in the HTML. When it scrolls into view we briefly
 // count up from 0 to it. Skipped for people who prefer less motion.
 (function () {

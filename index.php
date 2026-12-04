@@ -69,6 +69,33 @@ require __DIR__ . '/includes/izar-family.php';
   </div>
 </div>
 
+<!-- WORD OF THE DAY: what "kutitap" means, as a dictionary entry -->
+<section class="word-entry" aria-labelledby="word-heading">
+  <div class="word-card">
+    <p class="word-tag">Word of the day <span aria-hidden="true">✦</span> Filipino</p>
+    <div class="word-head">
+      <h2 id="word-heading" lang="fil">ku·ti·tap</h2>
+      <!-- main.js shows this button only if the browser can speak -->
+      <button type="button" class="say-btn" data-say="kutitap" hidden>
+        <span aria-hidden="true">🔊</span> Hear it
+      </button>
+    </div>
+    <p class="word-sound">/koo-tee-tap/ · <i>verb</i></p>
+    <ol class="word-defs">
+      <li>To twinkle; to flicker with a small, bright light, like a star.</li>
+      <li><i>(at Kutitap)</i> The spark a creator has before anyone else notices it.</li>
+    </ol>
+    <p class="word-example">“Small channel, big <b>kutitap</b>.”</p>
+  </div>
+  <div class="word-side">
+    <p class="eyebrow">Why the name</p>
+    <p class="word-side-big">A twinkle is small, but you can see it from far away.</p>
+    <p>That’s every streamer we meet. Our job is to help that light get brighter, steadier and easier to find.</p>
+  </div>
+</section>
+
+<div class="star-divider" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
+
 <!-- SERVICES: a game-style "level up" path -->
 <section id="level-up" aria-labelledby="levels-heading">
   <p class="eyebrow">What we do</p>
@@ -119,6 +146,33 @@ require __DIR__ . '/includes/izar-family.php';
   </ul>
 </section>
 
+<!-- SPARK TO SHINE: the idea behind Kutitap in three stages, on a night sky -->
+<section class="shine-band" aria-labelledby="shine-heading">
+  <div class="stars" aria-hidden="true"><?= str_repeat('<i></i>', 14) ?></div>
+  <p class="eyebrow">How a creator grows</p>
+  <h2 id="shine-heading">From spark to shine</h2>
+  <ol class="shine-steps">
+    <li class="shine-step">
+      <span class="shine-icon shine-spark" aria-hidden="true">✧</span>
+      <h3>Spark</h3>
+      <p>You go live for the first time. A few people stay. Something clicks.</p>
+    </li>
+    <li class="shine-step">
+      <span class="shine-icon shine-star" aria-hidden="true">✦</span>
+      <h3>Star</h3>
+      <p>With training and a team behind you, your stream finds its voice and its regulars.</p>
+    </li>
+    <li class="shine-step">
+      <span class="shine-icon shine-group" aria-hidden="true"><i>✦</i><i>✦</i><i>✦</i></span>
+      <h3>Constellation</h3>
+      <p>You shine alongside other creators, and help the next spark find its way.</p>
+    </li>
+  </ol>
+  <blockquote class="shine-quote">
+    <p>“Every big star started as a small twinkle.”</p>
+  </blockquote>
+</section>
+
 <!-- EVENTS: two ticket-style teasers -->
 <section aria-labelledby="calendar-heading">
   <p class="eyebrow">On the calendar</p>
@@ -142,6 +196,8 @@ require __DIR__ . '/includes/izar-family.php';
     </a>
   </div>
 </section>
+
+<div class="star-divider" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
 
 <!-- IZAR CONNECT: a short strip linking to the family page -->
 <section class="family-strip" aria-labelledby="strip-heading">
