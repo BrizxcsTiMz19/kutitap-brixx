@@ -22,7 +22,7 @@ $config = require __DIR__ . '/includes/load-config.php';
 
 // Formspree (formspree.io) emails each message to you. Used when its form ID is set:
 // on Vercel as the environment variable FORMSPREE_FORM_ID, or in config.php as 'formspree_form_id'.
-$formspreeId = (string) (getenv('FORMSPREE_FORM_ID') ?: ($config['formspree_form_id'] ?? ''));
+$formspreeId = envValue('FORMSPREE_FORM_ID') ?: trim((string) ($config['formspree_form_id'] ?? ''));
 
 // Vercel forgets saved files between visits, so there it can't use PHP sessions,
 // save messages to a file or keep the rate-limit record. On Vercel the form
@@ -308,7 +308,7 @@ function sendToFormspree(string $formId, array $msg): bool
     ]);
     curl_exec($ch);
     $status = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-    curl_close($ch);
+    // (No curl_close: since PHP 8.0 the connection closes by itself.)
     if ($status < 200 || $status >= 300) {
         error_log("Formspree refused the message (HTTP $status)");
         return false;

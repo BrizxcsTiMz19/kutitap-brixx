@@ -6,6 +6,19 @@ date_default_timezone_set('Asia/Manila');
 
 // On the live site, never show PHP errors to visitors (they can reveal file paths).
 // Errors still go to the server's error log. Locally we keep showing them, to help fix bugs.
+/**
+ * Reads a setting from the environment (e.g. Vercel → Settings → Environment Variables).
+ * Different servers hand these to PHP in different places, so check all of them.
+ */
+function envValue(string $name): string
+{
+    $value = getenv($name);
+    if ($value === false || $value === '') {
+        $value = $_ENV[$name] ?? $_SERVER[$name] ?? '';
+    }
+    return trim((string) $value);
+}
+
 // ON_VERCEL: true when the site runs on Vercel (Vercel sets the VERCEL variable).
 // Vercel runs PHP behind the scenes on "localhost", so check it first.
 define('ON_VERCEL', getenv('VERCEL') !== false);
