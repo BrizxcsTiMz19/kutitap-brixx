@@ -278,7 +278,7 @@
   if (reduceMotion || !('IntersectionObserver' in window)) return;
 
   // Not the title screen: it should be visible straight away
-  const items = document.querySelectorAll('main section:not(.title-screen) .card, main .highlight, main .cta-band, main .constellation, main .hub-tile, main .channel, main .feature, main .step, main .country, main .pass, main .levels, main .level, main .ticket, main .quest li, main .scoreboard, main .stats, main .door-grid, main .rule-grid, main .ready-card, main .agenda, main .fact-chips');
+  const items = document.querySelectorAll('main section:not(.title-screen) .card, main .highlight, main .cta-band, main .hub-tile, main .channel, main .feature, main .step, main .country, main .pass, main .levels, main .level, main .ticket, main .quest li, main .scoreboard, main .stats, main .door-grid, main .rule-grid, main .ready-card, main .agenda, main .fact-chips');
 
   // IntersectionObserver tells us when an item enters the screen,
   // without checking positions on every scroll (which would slow the page).
@@ -356,6 +356,38 @@
   }
   tick();
   setInterval(tick, 30000);
+})();
+
+
+/* ---------- 6c. Programmes channel bar ---------- */
+// The bar sticks just under the header, so tell CSS how tall the header is.
+// Then light up the channel whose section is on screen.
+(function () {
+  const header = document.querySelector(".site-header");
+  const setHeaderHeight = () => document.documentElement.style.setProperty("--header-h", header.offsetHeight + "px");
+  if (header) { setHeaderHeight(); window.addEventListener("resize", setHeaderHeight); }
+
+  const links = document.querySelectorAll(".channel-bar a");
+  if (!links.length || !("IntersectionObserver" in window)) return;
+  const byId = {};
+  links.forEach(function (link) { byId[link.hash.slice(1)] = link; });
+
+  const list = links[0].closest("ul");
+  // A section counts as "current" when it crosses the middle of the screen
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      links.forEach(function (link) { link.removeAttribute("aria-current"); });
+      const link = byId[entry.target.id];
+      link.setAttribute("aria-current", "true");
+      // keep the lit channel in view inside the bar (phones), without moving the page
+      list.scrollTo({ left: link.offsetLeft - 16, behavior: "smooth" });
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  Object.keys(byId).forEach(function (id) {
+    const section = document.getElementById(id);
+    if (section) observer.observe(section);
+  });
 })();
 
 
